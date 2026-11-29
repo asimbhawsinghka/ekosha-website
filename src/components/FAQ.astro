@@ -50,7 +50,7 @@ const faqs = [
   },
   {
     q: 'How is eKosha different from a password manager?',
-    a: 'A password manager stores login credentials. eKosha stores structured financial records — account numbers, policy details, property information, nominees and valuations — organised so your family can find and understand what exists when it matters most.',
+    a: 'A password manager stores login credentials. eKosha stores structured financial records — account numbers, policy details, property information, nominees and renewal dates — organised so your family can find and understand what exists when it matters most.',
   },
   {
     q: 'Can eKosha fill in an asset from a document?',
@@ -94,7 +94,7 @@ const faqStructuredData = {
     <div class="space-y-3">
       {faqs.map(faq => (
         <details class="group bg-brand-bg rounded-xl border border-brand-navy/10 overflow-hidden" data-faq={faq.q}>
-          <summary class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer list-none font-semibold text-brand-navy hover:text-brand-gold transition-colors">
+          <summary class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer list-none font-semibold text-brand-navy hover:text-brand-goldInk transition-colors">
             {faq.q}
             <svg
               class="w-5 h-5 shrink-0 transition-transform duration-200 group-open:rotate-180 text-brand-muted"
