@@ -4,10 +4,11 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 ---
 <Layout
+  alternates={{ en: '/delete-account/', hi: '/hi/delete-account/' }}
   title="Delete Your Account — eKosha"
   description="How to delete your eKosha account and exactly what data is removed or retained, in line with the DPDP Act 2023."
 >
-  <Nav />
+  <Nav altHref="/hi/delete-account/" />
   <main class="max-w-3xl mx-auto px-6 py-24">
     <h1 class="text-3xl sm:text-4xl font-bold text-brand-navy mb-2">Delete Your Account</h1>
     <p class="text-brand-muted mb-10 text-sm">Last updated: July 4, 2026</p>

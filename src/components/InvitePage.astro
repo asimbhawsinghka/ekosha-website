@@ -1,0 +1,224 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from './Nav.astro';
+import Footer from './Footer.astro';
+import type { Lang } from '../i18n/lang';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const isHi = lang === 'hi';
+const t = isHi
+  ? { title: 'eKosha ऐप पाएँ — eKosha', description: 'eKosha डाउनलोड करें — भारतीय परिवारों के लिए वित्तीय संपत्तियों को सहेजने, व्यवस्थित रखने और साझा करने की निजी, एन्क्रिप्टेड जगह।', h1: 'eKosha ऐप पाएँ', sub: 'आपके परिवार की आर्थिक तैयारी — एन्क्रिप्टेड, व्यवस्थित और साझा करने में आसान।', getIt: 'यहाँ से पाएँ', soon: 'जल्द आ रहा है', orWeb: 'या वेब पर eKosha का उपयोग जारी रखें', contWeb: 'eKosha वेब ऐप पर जाएँ', iosH: 'अपने iPhone पर eKosha इंस्टॉल करें', iosP: 'iOS पर eKosha इंस्टॉल होने वाले वेब ऐप की तरह काम करता है। इसे Safari में खोलें, फिर होम स्क्रीन में जोड़ें:', s1a: 'Safari में ', s1b: ' खोलें।', s2a: 'टूलबार में शेयर आइकन', s2b: 'पर टैप करें।', s3a: 'नीचे स्क्रॉल करें और ', s3b: 'होम स्क्रीन में जोड़ें', s3c: ' पर टैप करें, फिर ', s3d: 'जोड़ें', s3e: ' पर टैप करें।', openSafari: 'Safari में eKosha खोलें' }
+  : { title: 'Get the eKosha App — eKosha', description: 'Download eKosha, the private encrypted vault for Indian families to store, organise and share financial assets.', h1: 'Get the eKosha App', sub: "Your family's financial vault — encrypted, organised, and easy to share.", getIt: 'Get it on', soon: 'Coming soon on', orWeb: 'Or continue using eKosha on the web', contWeb: 'Continue to eKosha Web App', iosH: 'Install eKosha on your iPhone', iosP: 'eKosha works as an installable web app on iOS. Open it in Safari, then add it to your Home Screen:', s1a: 'Open ', s1b: ' in Safari.', s2a: 'Tap the Share icon', s2b: 'in the toolbar.', s3a: 'Scroll down and tap ', s3b: 'Add to Home Screen', s3c: ', then tap ', s3d: 'Add', s3e: '.', openSafari: 'Open eKosha in Safari' };
+
+const APP_URL = 'https://app.ekosha.co.in';
+const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.ekosha.app';
+// The Play Store listing for com.ekosha.app is live.
+const PLAY_STORE_LIVE = true;
+// TODO: flip to true once an iOS app + App Store listing exist, and set the
+// real App Store URL alongside this flag — until then iOS visitors are shown
+// "Add to Home Screen" (PWA) instructions instead.
+const APP_STORE_LIVE = false;
+const APP_STORE_URL = 'https://apps.apple.com/app/id0000000000';
+---
+
+<Layout
+  lang={lang}
+  alternates={{ en: '/invite/', hi: '/hi/invite/' }}
+  title={t.title}
+  description={t.description}
+  noindex={true}
+>
+  <!--
+    Android visitors skip straight to the live Play Store listing — no need
+    to show them the badge first. Falls back to the web app if
+    PLAY_STORE_LIVE is ever flipped back to false.
+    This runs before Nav/main render to avoid a flash of the default block.
+  -->
+  <!--
+    Campaign attribution: only utm_* params are forwarded to Play as the
+    install `referrer` (Play Console then reports installs per source). The
+    invite `token` is deliberately NOT forwarded — it must not leak into
+    Play's referrer. The web-app fallback is left untouched (no referrer).
+  -->
+  <script is:inline define:vars={{ redirectUrl: PLAY_STORE_LIVE ? PLAY_STORE_URL : APP_URL, isPlay: PLAY_STORE_LIVE }}>
+    window.__ekoshaStoreUrl = function (base) {
+      try {
+        var src = new URLSearchParams(window.location.search);
+        var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+        var out = new URLSearchParams();
+        keys.forEach(function (k) {
+          var v = src.get(k);
+          if (v) out.set(k, v.slice(0, 100));
+        });
+        var qs = out.toString();
+        if (!qs) return base;
+        return base + (base.indexOf('?') === -1 ? '?' : '&') + 'referrer=' + encodeURIComponent(qs);
+      } catch (e) {
+        return base;
+      }
+    };
+    if (/Android/.test(navigator.userAgent)) {
+      window.location.replace(isPlay ? window.__ekoshaStoreUrl(redirectUrl) : redirectUrl);
+    }
+  </script>
+  <Nav lang={lang} altHref={isHi ? '/invite/' : '/hi/invite/'} />
+  <main class="bg-brand-bg min-h-screen">
+    <div class="max-w-2xl mx-auto px-6 py-24 text-center">
+
+      <img src="/images/logo.png" alt="eKosha" class="h-16 w-16 mx-auto rounded-2xl shadow-md mb-6" />
+
+      <h1 class="text-3xl sm:text-4xl font-bold text-brand-navy mb-3">{t.h1}</h1>
+      <p class="text-brand-muted text-lg mb-12 max-w-md mx-auto">
+        {t.sub}
+      </p>
+
+      <!--
+        Platform-aware invite flow. Both branches are rendered server-side
+        (build-time PLAY_STORE_LIVE / APP_STORE_LIVE flags), and exactly one
+        is revealed client-side once the UA is known — default to the
+        non-iOS branch (the majority of visitors) so there's no layout
+        flash, then swap to iOS if detected. See script below.
+      -->
+
+      <!-- Non-iOS (Android + desktop): a single relevant store badge, never the other platform's -->
+      <div id="default-block">
+        <div class="flex justify-center mb-8">
+          {PLAY_STORE_LIVE ? (
+            <a
+              href={PLAY_STORE_URL}
+              data-cta="invite_play_store"
+              class="flex items-center gap-3 bg-brand-navy text-white rounded-xl px-6 py-3.5 hover:bg-opacity-90 transition-all shadow-lg"
+            >
+              <svg class="w-7 h-7 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-8m0 8l-3.5-3.5M12 16l3.5-3.5M4 20h16" />
+              </svg>
+              <span class="text-left">
+                <span class="block text-[10px] uppercase tracking-wide text-white/60">{t.getIt}</span>
+                <span class="block text-base font-semibold leading-tight">Google Play</span>
+              </span>
+            </a>
+          ) : (
+            <span
+              aria-disabled="true"
+              class="flex items-center gap-3 bg-white text-brand-muted border border-brand-muted/20 rounded-xl px-6 py-3.5 opacity-60 cursor-not-allowed"
+            >
+              <svg class="w-7 h-7 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-8m0 8l-3.5-3.5M12 16l3.5-3.5M4 20h16" />
+              </svg>
+              <span class="text-left">
+                <span class="block text-[10px] uppercase tracking-wide">{t.soon}</span>
+                <span class="block text-base font-semibold leading-tight">Google Play</span>
+              </span>
+            </span>
+          )}
+        </div>
+
+        <p class="text-brand-muted text-sm mb-3">{t.orWeb}</p>
+        <a
+          href={APP_URL}
+          data-cta="invite_continue_web"
+          class="inline-flex items-center justify-center bg-brand-gold text-brand-navy font-semibold px-6 py-3 rounded-xl hover:bg-opacity-90 transition-all"
+        >
+          {t.contWeb}
+        </a>
+      </div>
+
+      <!-- iOS: live App Store badge once available, otherwise "Add to Home Screen" (PWA) instructions -->
+      <div id="ios-block" class="hidden">
+        {APP_STORE_LIVE ? (
+          <div>
+            <div class="flex justify-center mb-8">
+              <a
+                href={APP_STORE_URL}
+                data-cta="invite_app_store"
+                class="flex items-center gap-3 bg-brand-navy text-white rounded-xl px-6 py-3.5 hover:bg-opacity-90 transition-all shadow-lg"
+              >
+                <svg class="w-7 h-7 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-8m0 8l-3.5-3.5M12 16l3.5-3.5M4 20h16" />
+                </svg>
+                <span class="text-left">
+                  <span class="block text-[10px] uppercase tracking-wide text-white/60">{t.getIt}</span>
+                  <span class="block text-base font-semibold leading-tight">App Store</span>
+                </span>
+              </a>
+            </div>
+            <p class="text-brand-muted text-sm mb-3">{t.orWeb}</p>
+            <a
+              href={APP_URL}
+              data-cta="invite_continue_web"
+              class="inline-flex items-center justify-center bg-brand-gold text-brand-navy font-semibold px-6 py-3 rounded-xl hover:bg-opacity-90 transition-all"
+            >
+              {t.contWeb}
+            </a>
+          </div>
+        ) : (
+          <div class="text-left bg-white rounded-2xl border border-brand-muted/15 shadow-sm p-8 max-w-md mx-auto">
+            <h2 class="text-xl font-bold text-brand-navy mb-2">{t.iosH}</h2>
+            <p class="text-brand-muted text-sm mb-6">
+              {t.iosP}
+            </p>
+            <ol class="space-y-4 mb-6">
+              <li class="flex items-start gap-3">
+                <span class="shrink-0 w-6 h-6 rounded-full bg-brand-navy text-white text-xs font-bold flex items-center justify-center">1</span>
+                <span class="text-sm text-brand-text pt-0.5">
+                  {t.s1a}<strong>app.ekosha.co.in</strong>{t.s1b}
+                </span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="shrink-0 w-6 h-6 rounded-full bg-brand-navy text-white text-xs font-bold flex items-center justify-center">2</span>
+                <span class="text-sm text-brand-text pt-0.5 flex items-center gap-2 flex-wrap">
+                  {t.s2a}
+                  <svg class="w-5 h-5 text-brand-navy shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0L8 8m4-4l4 4M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4" />
+                  </svg>
+                  {t.s2b}
+                </span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="shrink-0 w-6 h-6 rounded-full bg-brand-navy text-white text-xs font-bold flex items-center justify-center">3</span>
+                <span class="text-sm text-brand-text pt-0.5">
+                  {t.s3a}<strong>{t.s3b}</strong>{t.s3c}<strong>{t.s3d}</strong>{t.s3e}
+                </span>
+              </li>
+            </ol>
+            <a
+              href={APP_URL}
+              data-cta="invite_ios_open_webapp"
+              class="block w-full text-center bg-brand-gold text-brand-navy font-semibold py-3 rounded-xl hover:bg-opacity-90 transition-all"
+            >
+              {t.openSafari}
+            </a>
+          </div>
+        )}
+      </div>
+
+    </div>
+  </main>
+  <Footer lang={lang} />
+
+  <script is:inline>
+    // The token is for analytics attribution only — the backend's invite-acceptance
+    // logic matches the recipient by email, so nothing here blocks or branches on it.
+    const token = new URLSearchParams(window.location.search).get('token');
+    if (token) sessionStorage.setItem('invite_token', token);
+
+    // Desktop / non-redirected visitors: tag the Play badge with the same utm referrer.
+    var playBadge = document.querySelector('[data-cta="invite_play_store"]');
+    if (playBadge && window.__ekoshaStoreUrl) {
+      playBadge.setAttribute('href', window.__ekoshaStoreUrl(playBadge.getAttribute('href')));
+    }
+
+    // iPadOS 13+ reports as "Macintosh" but exposes touch support, unlike a
+    // real Mac — that combination is the standard way to distinguish it.
+    var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    if (isIOS) {
+      document.getElementById('default-block').classList.add('hidden');
+      document.getElementById('ios-block').classList.remove('hidden');
+    }
+  </script>
+</Layout>

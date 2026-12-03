@@ -1,5 +1,60 @@
 ---
+import type { Lang } from '../i18n/lang';
+import { localHref } from '../i18n/lang';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const isHi = lang === 'hi';
 const APP_URL = 'https://app.ekosha.co.in';
+const t = isHi
+  ? {
+      pill: 'निजी · एन्क्रिप्टेड · परिवार पहले',
+      h1a: 'आपके परिवार की आर्थिक सुरक्षा —',
+      h1b: 'व्यवस्थित और सुरक्षित।',
+      body: 'eKosha भारतीय परिवारों के लिए एक निजी, एन्क्रिप्टेड जगह है जहाँ वे अपनी ज़रूरी वित्तीय जानकारी — बैंक खाते, FD, म्यूचुअल फंड, अचल संपत्ति, बीमा और नॉमिनी का ब्योरा — व्यवस्थित रखते हैं और अपने भरोसेमंद लोगों के साथ साझा करते हैं, ताकि ज़रूरत के समय कुछ भी छूट न जाए। टाइपिंग से बचने के लिए कोई दस्तावेज़ या स्टेटमेंट आयात करें।',
+      cta: 'शुरू करें — यह मुफ़्त है',
+      login: 'लॉग इन',
+      fine: 'क्रेडिट कार्ड की ज़रूरत नहीं · मुफ़्त प्लान उपलब्ध · Android और वेब',
+      greet: 'सुप्रभात, आशा',
+      ready: 'आपका परिवार 7 में से 5 चरण तैयार है',
+      next: 'अगला: चुनें कि आपकी पॉलिसी में कौन नामित है',
+      attention: 'ध्यान देने योग्य',
+      lic: 'LIC जीवन बीमा',
+      overdue: 'प्रीमियम की तारीख़ 3 दिन पहले निकल चुकी',
+      assets: 'आपकी संपत्तियाँ',
+      sbi: 'SBI बचत खाता',
+      sbiMeta: 'बैंक खाता · 1 व्यक्ति के साथ साझा',
+      hdfc: 'HDFC इक्विटी म्यूचुअल फंड',
+      hdfcMeta: 'म्यूचुअल फंड · नॉमिनी जोड़ा गया',
+      flat: 'परिवार का फ़्लैट',
+      flatMeta: 'अचल संपत्ति · सह-स्वामी जोड़ा गया',
+      priv: 'निजी · केवल आपके चुने हुए लोगों के साथ साझा',
+    }
+  : {
+      pill: 'Private · Encrypted · Family-first',
+      h1a: "Your family's financial safety net —",
+      h1b: 'organised and secure.',
+      body: 'eKosha is a private, encrypted place for Indian families to organise the financial information they depend on — bank accounts, FDs, mutual funds, property, insurance and nominee details — and share it with the people they trust, so nothing important is lost when it matters most. Import a document or statement to skip the typing.',
+      cta: "Get Started — it's free",
+      login: 'Log In',
+      fine: 'No credit card required · Free plan available · Android & Web',
+      greet: 'Good morning, Asha',
+      ready: 'Your family is 5 of 7 steps ready',
+      next: 'Next: choose who is named on your policy',
+      attention: 'Needs attention',
+      lic: 'LIC Life Insurance',
+      overdue: 'Premium overdue by 3 days',
+      assets: 'Your assets',
+      sbi: 'SBI Savings Account',
+      sbiMeta: 'Bank account · Shared with 1 person',
+      hdfc: 'HDFC Equity Mutual Fund',
+      hdfcMeta: 'Mutual fund · Nominee added',
+      flat: 'Family flat',
+      flatMeta: 'Property · Co-owner added',
+      priv: 'Private · Shared only with people you choose',
+    };
 ---
 <section
   class="relative overflow-hidden"
@@ -32,43 +87,39 @@ const APP_URL = 'https://app.ekosha.co.in';
         <!-- Pill badge -->
         <div class="inline-flex items-center gap-2 bg-white/8 text-white text-xs font-semibold px-3.5 py-1.5 rounded-full mb-7 border border-brand-gold/30">
           <span class="w-1.5 h-1.5 rounded-full bg-brand-gold inline-block"></span>
-          Private · Encrypted · Family-first
+          {t.pill}
         </div>
 
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6 tracking-tight">
-          Your family's financial safety net —{' '}
-          <span class="text-brand-gold">organised and secure.</span>
+          {t.h1a}{' '}
+          <span class="text-brand-gold">{t.h1b}</span>
         </h1>
 
         <p class="text-lg text-white/65 leading-relaxed mb-9 max-w-lg">
-          eKosha is a private, encrypted place for Indian families to organise the
-          financial information they depend on — bank accounts, FDs, mutual funds,
-          property, insurance and nominee details — and share it with the people they
-          trust, so nothing important is lost when it matters most. Import a
-          document or statement to skip the typing.
+          {t.body}
         </p>
 
         <!-- CTAs -->
         <div class="flex flex-col sm:flex-row gap-4 mb-8">
           <a
-            href="/invite/"
+            href={localHref(lang, '/invite/')}
             data-cta="hero_get_started"
             class="inline-flex items-center justify-center bg-brand-gold text-brand-navy font-bold px-7 py-3.5 rounded-xl hover:bg-opacity-90 transition-all shadow-lg text-base"
           >
-            Get Started — it's free
+            {t.cta}
           </a>
           <a
             href={APP_URL}
             data-cta="hero_login"
             class="inline-flex items-center justify-center border border-white/25 text-white font-medium px-7 py-3.5 rounded-xl hover:bg-white/8 transition-all text-base"
           >
-            Log In
+            {t.login}
           </a>
         </div>
 
         <!-- Fine print -->
         <p class="text-xs text-white/35">
-          No credit card required · Free plan available · Android &amp; Web
+          {t.fine}
         </p>
       </div>
 
@@ -79,38 +130,38 @@ const APP_URL = 'https://app.ekosha.co.in';
         <div class="w-80 bg-white rounded-2xl shadow-2xl overflow-hidden border border-white/10" aria-hidden="true">
           <!-- Canopy header -->
           <div class="px-5 pt-4 pb-5" style="background: linear-gradient(135deg, #0D3B66 0%, #0E2240 100%);">
-            <p class="text-white/55 text-xs font-medium mb-1">Good morning, Asha</p>
-            <p class="text-white text-lg font-bold tracking-tight">Your family is 5 of 7 steps ready</p>
+            <p class="text-white/55 text-xs font-medium mb-1">{t.greet}</p>
+            <p class="text-white text-lg font-bold tracking-tight">{t.ready}</p>
             <div class="flex items-center gap-1.5 mt-3">
               {Array.from({ length: 7 }).map((_, i) => (
                 <span class={`h-2 flex-1 rounded-full ${i < 5 ? 'bg-brand-gold' : 'bg-white/20'}`}></span>
               ))}
             </div>
-            <p class="text-white/70 text-xs mt-2">Next: choose who is named on your policy</p>
+            <p class="text-white/70 text-xs mt-2">{t.next}</p>
           </div>
 
           <div class="px-5 py-4">
-            <p class="text-xs font-bold tracking-widest text-brand-goldInk uppercase mb-2">Needs attention</p>
+            <p class="text-xs font-bold tracking-widest text-brand-goldInk uppercase mb-2">{t.attention}</p>
             <!-- Attention row -->
             <div class="flex items-center gap-3 rounded-xl bg-tone-attentionStrong-bg px-3 py-2.5 mb-4">
               <span class="w-9 h-9 rounded-xl bg-white/70 text-tone-attentionStrong-fg flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 4.5-3.2 7.9-8 9-4.8-1.1-8-4.5-8-9V7l8-4z"/></svg>
               </span>
               <div class="min-w-0">
-                <p class="text-sm font-semibold text-brand-text truncate">LIC Life Insurance</p>
-                <p class="text-xs font-semibold text-tone-attentionStrong-fg">Premium overdue by 3 days</p>
+                <p class="text-sm font-semibold text-brand-text truncate">{t.lic}</p>
+                <p class="text-xs font-semibold text-tone-attentionStrong-fg">{t.overdue}</p>
               </div>
             </div>
 
-            <p class="text-xs font-bold tracking-widest text-brand-goldInk uppercase mb-2">Your assets</p>
+            <p class="text-xs font-bold tracking-widest text-brand-goldInk uppercase mb-2">{t.assets}</p>
             <div class="space-y-3">
               <div class="flex items-center gap-3">
                 <span class="w-9 h-9 rounded-xl bg-tone-info-bg text-tone-info-fg flex items-center justify-center shrink-0">
                   <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10l9-6 9 6M5 10v8m4-8v8m6-8v8m4-8v8M3 20h18"/></svg>
                 </span>
                 <div class="min-w-0 flex-1">
-                  <p class="text-sm font-semibold text-brand-text truncate">SBI Savings Account</p>
-                  <p class="text-xs text-brand-muted">Bank account · Shared with 1 person</p>
+                  <p class="text-sm font-semibold text-brand-text truncate">{t.sbi}</p>
+                  <p class="text-xs text-brand-muted">{t.sbiMeta}</p>
                 </div>
               </div>
               <div class="flex items-center gap-3">
@@ -118,8 +169,8 @@ const APP_URL = 'https://app.ekosha.co.in';
                   <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19V9m6 10V5m6 14v-7m4 7H2"/></svg>
                 </span>
                 <div class="min-w-0 flex-1">
-                  <p class="text-sm font-semibold text-brand-text truncate">HDFC Equity Mutual Fund</p>
-                  <p class="text-xs text-brand-muted">Mutual fund · Nominee added</p>
+                  <p class="text-sm font-semibold text-brand-text truncate">{t.hdfc}</p>
+                  <p class="text-xs text-brand-muted">{t.hdfcMeta}</p>
                 </div>
               </div>
               <div class="flex items-center gap-3">
@@ -127,8 +178,8 @@ const APP_URL = 'https://app.ekosha.co.in';
                   <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-8 9 8M5 10v10h14V10"/></svg>
                 </span>
                 <div class="min-w-0 flex-1">
-                  <p class="text-sm font-semibold text-brand-text truncate">Family flat</p>
-                  <p class="text-xs text-brand-muted">Property · Co-owner added</p>
+                  <p class="text-sm font-semibold text-brand-text truncate">{t.flat}</p>
+                  <p class="text-xs text-brand-muted">{t.flatMeta}</p>
                 </div>
               </div>
             </div>
@@ -139,7 +190,7 @@ const APP_URL = 'https://app.ekosha.co.in';
             <svg class="w-4 h-4 text-brand-goldInk shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
             </svg>
-            <span class="text-xs font-semibold text-brand-navy">Private · Shared only with people you choose</span>
+            <span class="text-xs font-semibold text-brand-navy">{t.priv}</span>
           </div>
         </div>
       </div>

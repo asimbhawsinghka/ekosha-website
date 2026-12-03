@@ -10,11 +10,12 @@ export default defineConfig({
   integrations: [
     tailwind(),
     sitemap({
+      i18n: { defaultLocale: 'en', locales: { en: 'en-IN', hi: 'hi-IN' } },
       // Keep noindex pages (404, the /invite/ conversion page, thin tag pages)
       // out of the sitemap so Search Console is not told to crawl them.
       filter: (page) => {
         const path = new URL(page).pathname;
-        if (path === '/404/' || path === '/404' || path === '/invite/') return false;
+        if (['/404/', '/404', '/invite/', '/hi/404/', '/hi/invite/'].includes(path)) return false;
         const tag = path.match(/^\/blog\/tag\/([^/]+)\/?$/);
         return !(tag && thinTags.has(tag[1]));
       },

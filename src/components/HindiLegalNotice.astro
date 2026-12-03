@@ -1,0 +1,15 @@
+---
+/**
+ * Notice shown on Hindi legal pages (privacy, terms, delete account): the Hindi text is a
+ * convenience translation and the English page is the authoritative version.
+ */
+interface Props {
+  /** Path of the English version of the page. */
+  enHref: string;
+}
+const { enHref } = Astro.props;
+---
+<p class="mb-8 rounded-xl border border-brand-gold/30 bg-brand-gold/10 px-4 py-3 text-sm text-brand-navy leading-relaxed">
+  यह पृष्ठ सुविधा के लिए हिन्दी अनुवाद है। किसी भी अंतर की स्थिति में
+  <a href={enHref} hreflang="en-IN" lang="en" class="underline decoration-brand-gold decoration-2 underline-offset-2">अंग्रेज़ी संस्करण (English)</a> मान्य होगा।
+</p>

@@ -1,0 +1,19 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout lang="hi" title="पृष्ठ नहीं मिला — eKosha" description="आप जो पृष्ठ ढूँढ रहे हैं वह मौजूद नहीं है।" noindex={true}>
+  <main class="min-h-screen bg-brand-navy flex flex-col items-center justify-center px-6 text-center">
+    <div class="text-brand-gold text-8xl font-bold mb-4">404</div>
+    <h1 class="text-3xl sm:text-4xl font-bold text-white mb-4">पृष्ठ नहीं मिला</h1>
+    <p class="text-white/60 text-lg mb-8 max-w-md">
+      आप जो पृष्ठ ढूँढ रहे हैं वह मौजूद नहीं है या कहीं और ले जाया गया है।
+    </p>
+    <a
+      href="/hi/"
+      class="inline-block bg-brand-gold text-brand-navy font-semibold px-8 py-3 rounded-lg hover:opacity-90 transition"
+    >
+      होम पर वापस जाएँ
+    </a>
+  </main>
+</Layout>

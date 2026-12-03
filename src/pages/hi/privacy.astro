@@ -1,0 +1,205 @@
+---
+// Hindi draft of /privacy/ (policy v1.2). Keep in step with the English page; the English version governs.
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import HindiLegalNotice from '../../components/HindiLegalNotice.astro';
+
+const dot = 'text-brand-goldInk font-bold shrink-0';
+const th = 'text-left px-4 py-2 font-semibold text-brand-navy border border-brand-navy/10';
+const td = 'px-4 py-2 border border-brand-navy/10';
+
+const dataRows = [
+  ['पहचान संबंधी डेटा', 'पूरा नाम, जन्म तिथि, लिंग', 'आपकी प्रोफ़ाइल बनाना और बनाए रखना'],
+  ['संपर्क डेटा', 'ईमेल पता, फ़ोन नंबर', 'खाते का प्रमाणीकरण, नोटिफ़िकेशन'],
+  ['संपत्ति का डेटा', 'वित्तीय खातों का ब्योरा, बीमा पॉलिसियाँ, संपत्ति के रिकॉर्ड, नॉमिनी और सह-स्वामी का ब्योरा', 'मूल सेवा — संपत्ति वॉल्ट'],
+  ['आपके संलग्न किए दस्तावेज़', 'पॉलिसी PDF, दस्तावेज़ की फ़ोटो, स्टेटमेंट', 'जिस संपत्ति के हैं उसके साथ रखे जाते हैं; एन्क्रिप्टेड रूप में सहेजे जाते हैं'],
+  ['आपके आयात किए दस्तावेज़', 'कोई दस्तावेज़ या म्यूचुअल फंड / डीमैट स्टेटमेंट जिसे आप "दस्तावेज़ से आयात" के लिए चुनते हैं', 'प्रविष्टि पहले से भरने के लिए एक बार पढ़ा जाता है, जिसे आप जाँचते हैं। स्टेटमेंट फ़ाइलें और उनके पासवर्ड सहेजे नहीं जाते'],
+  ['उपयोग का डेटा', 'सुविधाओं का उपयोग, स्क्रीन व्यू, सत्र के समय', 'ऐप का प्रदर्शन सुधारना — केवल आपकी वैकल्पिक एनालिटिक्स सहमति से, PostHog के माध्यम से एकत्र किया जाता है'],
+  ['प्रदर्शन और डायग्नोस्टिक डेटा', 'ऐप शुरू होने का समय, स्क्रीन रेंडर होने का समय, नेटवर्क अनुरोध की देरी', 'ऐप के प्रदर्शन और स्थिरता की निगरानी और सुधार — केवल आपकी वैकल्पिक एनालिटिक्स सहमति से, Firebase Performance Monitoring के माध्यम से एकत्र किया जाता है'],
+  ['डिवाइस का डेटा', 'डिवाइस का प्रकार, OS संस्करण', 'क्रैश रिपोर्टिंग, संगतता'],
+];
+const processors = [
+  ['Google Firebase (डेटाबेस, एप्लिकेशन सर्वर)', 'भारत (मुंबई)', 'आपके खाते और संपत्तियों का डेटा सहेजना और eKosha चलाना'],
+  ['Google Firebase (प्रमाणीकरण, क्रैश रिपोर्टिंग, पुश मैसेजिंग, प्रदर्शन और डायग्नोस्टिक निगरानी)', 'संयुक्त राज्य अमेरिका', 'साइन-इन, स्थिरता, नोटिफ़िकेशन; प्रदर्शन निगरानी वैकल्पिक और सहमति पर आधारित है'],
+  ['Google Gemini', 'भारत के बाहर (Google द्वारा तय)', 'AI से दस्तावेज़ पढ़ना — केवल तब जब आप इसका उपयोग करना चुनें'],
+  ['Resend', 'संयुक्त राज्य अमेरिका', 'लेन-देन संबंधी ईमेल भेजना'],
+  ['RevenueCat', 'संयुक्त राज्य अमेरिका', 'ऐप के अंदर सब्सक्रिप्शन प्रबंधन (Android)'],
+  ['Razorpay', 'भारत', 'वेब पर सब्सक्रिप्शन भुगतान'],
+  ['PostHog', 'यूरोपीय संघ (फ़्रैंकफ़र्ट, जर्मनी)', 'प्रोडक्ट एनालिटिक्स (वैकल्पिक, सहमति पर आधारित)'],
+];
+---
+<Layout
+  lang="hi"
+  title="गोपनीयता नीति — eKosha"
+  description="जानें कि eKosha DPDP अधिनियम 2023 के अनुसार आपकी व्यक्तिगत जानकारी कैसे एकत्र करता है, उपयोग करता है और उसकी रक्षा करता है।"
+  alternates={{ en: '/privacy/', hi: '/hi/privacy/' }}
+>
+  <Nav lang="hi" altHref="/privacy/" />
+  <main class="max-w-3xl mx-auto px-6 py-24">
+    <h1 class="text-3xl sm:text-4xl font-bold text-brand-navy mb-2">गोपनीयता नीति</h1>
+    <p class="text-brand-muted mb-1 text-sm">अंतिम अपडेट: 24 नवंबर 2026</p>
+    <p class="text-brand-muted mb-6 text-sm">प्रभावी तिथि: 24 नवंबर 2026 &nbsp;·&nbsp; नीति संस्करण: 1.2</p>
+    <HindiLegalNotice enHref="/privacy/" />
+
+    <section class="mb-10">
+      <h2 class="text-xl font-semibold text-brand-navy mb-3">eKosha के बारे में</h2>
+      <p class="text-brand-text leading-relaxed">
+        eKosha ("हम", "हमारा") एक पारिवारिक वित्तीय तैयारी ऐप है जो आपको ज़रूरी वित्तीय जानकारी व्यवस्थित रखने और अपने भरोसेमंद लोगों के साथ साझा करने में मदद करता है।
+        हम <strong>डिजिटल व्यक्तिगत डेटा संरक्षण अधिनियम, 2023 (DPDP अधिनियम)</strong> और अन्य लागू कानूनों के अनुसार आपके व्यक्तिगत डेटा की रक्षा के लिए प्रतिबद्ध हैं।
+      </p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-xl font-semibold text-brand-navy mb-3">1. हम कौन-सा डेटा एकत्र करते हैं</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-brand-text border-collapse">
+          <thead>
+            <tr class="bg-brand-bg">
+              <th class={th}>श्रेणी</th><th class={th}>उदाहरण</th><th class={th}>उद्देश्य</th>
+            </tr>
+          </thead>
+          <tbody>
+            {dataRows.map((r, i) => (
+              <tr class={i % 2 ? 'bg-brand-bg/50' : ''}>
+                <td class={td}>{r[0]}</td><td class={td}>{r[1]}</td><td class={td}>{r[2]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-xl font-semibold text-brand-navy mb-3">2. हम आपके डेटा का उपयोग कैसे करते हैं</h2>
+      <p class="text-brand-text leading-relaxed mb-3">हम आपके डेटा को केवल उन्हीं उद्देश्यों के लिए प्रोसेस करते हैं जिनके लिए आपने सहमति दी है:</p>
+      <ol class="list-decimal list-inside space-y-2 text-brand-text text-sm leading-relaxed">
+        <li><strong>प्रोफ़ाइल और संपत्ति का डेटा</strong> — eKosha सेवा प्रदान करने, चलाने और बनाए रखने के लिए।</li>
+        <li><strong>सीमा-पार स्थानांतरण</strong> — आपका डेटाबेस और एप्लिकेशन सर्वर Google Firebase पर <strong>भारत (मुंबई)</strong> में होस्ट किए जाते हैं। कुछ सहायक सेवाएँ सीमित डेटा भारत के बाहर प्रोसेस करती हैं: संयुक्त राज्य अमेरिका में (Resend, RevenueCat, और Google की प्रमाणीकरण, क्रैश रिपोर्टिंग व प्रदर्शन सेवाएँ), यूरोपीय संघ — फ़्रैंकफ़र्ट, जर्मनी में (PostHog), और केवल तब जब आप AI से दस्तावेज़ पढ़ना चुनें, Google की Gemini सेवा द्वारा। खंड 3 और 4 देखें।</li>
+        <li><strong>एनालिटिक्स</strong> <em>(वैकल्पिक)</em> — यह समझने के लिए कि उपयोगकर्ता ऐप का उपयोग कैसे करते हैं, और सुविधाओं व प्रदर्शन को बेहतर बनाने के लिए। इसमें दो तरह का डेटा आता है, दोनों इसी एक वैकल्पिक सहमति के अधीन:
+          <ul class="list-disc list-inside mt-2 ml-4 space-y-1">
+            <li><strong>उपयोग एनालिटिक्स</strong>, <strong>PostHog</strong> (EU क्लाउड) के माध्यम से — सुविधाओं के उपयोग की घटनाएँ और स्क्रीन व्यू।</li>
+            <li><strong>प्रदर्शन और डायग्नोस्टिक्स</strong>, <strong>Firebase Performance Monitoring</strong> (Google, संयुक्त राज्य अमेरिका) के माध्यम से — ऐप शुरू होने का समय, स्क्रीन रेंडर होने का समय और नेटवर्क अनुरोध की देरी जैसे तकनीकी माप।</li>
+          </ul>
+          इनमें कभी भी आपका नाम, ईमेल, संपत्तियों के नाम या वित्तीय मान शामिल नहीं होते। पहली बार सहमति देते समय आप इस उद्देश्य को अस्वीकार कर सकते हैं, और किसी भी समय <strong>सेटिंग्स → गोपनीयता और डेटा</strong> में इसे वापस ले सकते हैं; PostHog और Firebase Performance दोनों के लिए डेटा एकत्र करना तुरंत रुक जाता है।</li>
+        <li><strong>मार्केटिंग नोटिफ़िकेशन</strong> <em>(वैकल्पिक)</em> — आपको नई सुविधाओं, सुझावों और प्रचार की जानकारी देने के लिए।</li>
+        <li><strong>AI से दस्तावेज़ पढ़ना</strong> <em>(केवल जब आप इसका उपयोग करें)</em> — जब आप कोई फ़ोटो या PDF (म्यूचुअल फंड या डीमैट स्टेटमेंट के अलावा) आयात करना चुनते हैं, तो उसकी सामग्री एक बार प्रशिक्षण-निषेध समझौते के तहत Google की Gemini सेवा को भेजी जाती है, प्रविष्टि फ़ॉर्म पहले से भरने के लिए उपयोग की जाती है, और वहाँ सहेजी नहीं जाती। आपके जाँचने और पुष्टि करने तक कुछ भी सहेजा नहीं जाता। पहली बार उपयोग से पहले आपसे अनुमति माँगी जाती है और आप इसे सेटिंग्स में बंद कर सकते हैं।</li>
+      </ol>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-xl font-semibold text-brand-navy mb-3">3. डेटा साझाकरण और प्रोसेसर</h2>
+      <p class="text-brand-text leading-relaxed mb-4">
+        हम आपका डेटा केवल निम्नलिखित प्रोसेसरों के साथ, और केवल आवश्यक सीमा तक साझा करते हैं। हर सेवा केवल एक काम करती है। हम आपका व्यक्तिगत डेटा किसी तीसरे पक्ष को <strong>नहीं</strong> बेचते, और हम विज्ञापन नहीं दिखाते।
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-brand-text border-collapse">
+          <thead>
+            <tr class="bg-brand-bg">
+              <th class={th}>प्रोसेसर</th><th class={th}>देश</th><th class={th}>उद्देश्य</th>
+            </tr>
+          </thead>
+          <tbody>
+            {processors.map((r, i) => (
+              <tr class={i % 2 ? 'bg-brand-bg/50' : ''}>
+                <td class={td}>{r[0]}</td><td class={td}>{r[1]}</td><td class={td}>{r[2]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-xl font-semibold text-brand-navy mb-3">4. सीमा-पार डेटा स्थानांतरण</h2>
+      <p class="text-brand-text leading-relaxed">
+        आपके खाते और संपत्तियों का डेटा Google Firebase पर <strong>भारत (मुंबई)</strong> में सहेजा जाता है। निम्नलिखित सेवाएँ सीमित डेटा भारत के बाहर प्रोसेस करती हैं:
+      </p>
+      <ul class="space-y-2 text-sm text-brand-text mt-3 mb-3">
+        <li class="flex gap-2"><span class={dot}>·</span><span><strong>संयुक्त राज्य अमेरिका</strong> — Google की प्रमाणीकरण, क्रैश रिपोर्टिंग, पुश मैसेजिंग और वैकल्पिक, सहमति पर आधारित प्रदर्शन व डायग्नोस्टिक सेवाएँ, Resend (ईमेल), और RevenueCat (सब्सक्रिप्शन)।</span></li>
+        <li class="flex gap-2"><span class={dot}>·</span><span><strong>यूरोपीय संघ (फ़्रैंकफ़र्ट, जर्मनी)</strong> — PostHog (वैकल्पिक, सहमति पर आधारित एनालिटिक्स), जो EU के भीतर प्रोसेस होता है और हमारे द्वारा संयुक्त राज्य अमेरिका को स्थानांतरित नहीं किया जाता।</span></li>
+        <li class="flex gap-2"><span class={dot}>·</span><span><strong>भारत के बाहर (स्थान Google द्वारा तय)</strong> — Google Gemini, केवल तब जब आप AI से दस्तावेज़ पढ़ना चुनें।</span></li>
+      </ul>
+      <p class="text-brand-text leading-relaxed">
+        ये स्थानांतरण ऑनबोर्डिंग के दौरान दी गई आपकी स्पष्ट सहमति के अंतर्गत आते हैं। लागू सुरक्षा उपायों में संविदात्मक खंड और डेटा प्रोसेसरों द्वारा लागू अंतरराष्ट्रीय डेटा संरक्षण मानकों का पालन शामिल है।
+      </p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-xl font-semibold text-brand-navy mb-3">5. डेटा प्रतिधारण</h2>
+      <p class="text-brand-text leading-relaxed">
+        हम आपका डेटा तब तक रखते हैं जब तक आपका खाता सक्रिय है, और खाता हटाने के बाद अधिकतम <strong>30 दिन</strong> तक (रद्द करने की छूट अवधि)।
+        सहमति से संबंधित ऑडिट लॉग लागू कानून की आवश्यकता के अनुसार <strong>7 वर्ष</strong> तक रखे जाते हैं।
+      </p>
+      <p class="text-brand-text leading-relaxed mt-3">
+        एनालिटिक्स और प्रदर्शन डेटा क्रमशः हमारे PostHog प्रोजेक्ट और Firebase Performance Monitoring की प्रतिधारण सेटिंग्स के अनुसार रखा जाता है।
+        यदि आप एनालिटिक्स सहमति वापस लेते हैं, तो आगे कोई एनालिटिक्स या प्रदर्शन डेटा एकत्र नहीं किया जाता; पहले एकत्र किए गए एनालिटिक्स या प्रदर्शन डेटा को हटाने का अनुरोध करने के लिए हमारे शिकायत निवारण अधिकारी से संपर्क करें (खंड 9 देखें)।
+      </p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-xl font-semibold text-brand-navy mb-3">6. DPDP अधिनियम 2023 के अंतर्गत आपके अधिकार</h2>
+      <p class="text-brand-text leading-relaxed mb-3">डेटा प्रिंसिपल के रूप में आपको ये अधिकार प्राप्त हैं:</p>
+      <ul class="space-y-2 text-sm text-brand-text">
+        <li class="flex gap-2"><span class={dot}>·</span><span><strong>सूचना का अधिकार</strong> — जानें कि हमारे पास आपका कौन-सा डेटा है।</span></li>
+        <li class="flex gap-2"><span class={dot}>·</span><span><strong>सुधार का अधिकार</strong> — गलत या अधूरे डेटा को सुधारने का अनुरोध करें।</span></li>
+        <li class="flex gap-2"><span class={dot}>·</span><span><strong>मिटाने का अधिकार</strong> — अपने व्यक्तिगत डेटा को हटाने का अनुरोध करें (कानूनी होल्ड दायित्वों के अधीन)।</span></li>
+        <li class="flex gap-2"><span class={dot}>·</span><span><strong>शिकायत निवारण का अधिकार</strong> — हमारे शिकायत निवारण अधिकारी के पास शिकायत दर्ज करें।</span></li>
+        <li class="flex gap-2"><span class={dot}>·</span><span><strong>नामांकन का अधिकार</strong> — अपनी मृत्यु या अक्षमता की स्थिति में अपनी ओर से अधिकारों का उपयोग करने के लिए किसी व्यक्ति को नामित करें।</span></li>
+        <li class="flex gap-2"><span class={dot}>·</span><span><strong>सहमति वापस लेने का अधिकार</strong> — किसी भी वैकल्पिक सहमति को कभी भी वापस लें। एनालिटिक्स के लिए आप यह <strong>सेटिंग्स → गोपनीयता और डेटा</strong> में खुद कर सकते हैं; डेटा एकत्र करना तुरंत रुक जाता है।</span></li>
+      </ul>
+      <p class="text-brand-text text-sm mt-3">इन अधिकारों का उपयोग करने के लिए कृपया हमारे शिकायत निवारण अधिकारी से संपर्क करें (खंड 9 देखें)।</p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-xl font-semibold text-brand-navy mb-3">7. डेटा सुरक्षा</h2>
+      <p class="text-brand-text leading-relaxed mb-3">हम ये सुरक्षा उपाय लागू करते हैं:</p>
+      <ul class="space-y-2 text-sm text-brand-text">
+        <li class="flex gap-2"><span class={dot}>·</span><span>संवेदनशील संपत्ति ब्योरे, संपत्तियों के शीर्षक और संलग्न दस्तावेज़ों का सहेजे जाने से पहले AES-256-GCM एन्क्रिप्शन।</span></li>
+        <li class="flex gap-2"><span class={dot}>·</span><span>नाम और ईमेल पते जैसे संपर्क विवरण अलग से एन्क्रिप्ट किए जाते हैं।</span></li>
+        <li class="flex gap-2"><span class={dot}>·</span><span>सुरक्षा नियम जो हर अनुरोध पर जाँचते हैं कि आप कौन हैं, ताकि रिकॉर्ड केवल आपके लिए और उन लोगों के लिए खुलें जिनके साथ आपने उन्हें साझा किया है।</span></li>
+        <li class="flex gap-2"><span class={dot}>·</span><span>मोबाइल डिवाइस पर PIN / बायोमेट्रिक लॉक।</span></li>
+        <li class="flex gap-2"><span class={dot}>·</span><span>महत्वपूर्ण कार्यों और बदलावों के ऑडिट लॉग।</span></li>
+      </ul>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-xl font-semibold text-brand-navy mb-3">8. बच्चों का डेटा</h2>
+      <p class="text-brand-text leading-relaxed">
+        eKosha <strong>18 वर्ष या उससे अधिक</strong> आयु के उपयोगकर्ताओं के लिए है। हम जान-बूझकर नाबालिगों का व्यक्तिगत डेटा एकत्र नहीं करते।
+      </p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-xl font-semibold text-brand-navy mb-3">9. शिकायत निवारण अधिकारी</h2>
+      <p class="text-brand-text leading-relaxed">
+        DPDP अधिनियम 2023 की धारा 13 के अनुसार हमने एक शिकायत निवारण अधिकारी नियुक्त किया है। आप उनसे यहाँ संपर्क कर सकते हैं:
+      </p>
+      <div class="mt-3 text-sm text-brand-text space-y-1">
+        <p><strong>ईमेल:</strong> <a href="mailto:grievance@ekosha.co.in" class="text-brand-goldInk underline">grievance@ekosha.co.in</a></p>
+        <p><strong>पदनाम:</strong> गोपनीयता टीम, eKosha</p>
+        <p><strong>उत्तर का समय:</strong> आपकी शिकायत मिलने के 30 दिनों के भीतर।</p>
+      </div>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-xl font-semibold text-brand-navy mb-3">10. इस नीति में बदलाव</h2>
+      <p class="text-brand-text leading-relaxed">
+        इस नीति में किसी भी महत्वपूर्ण बदलाव की सूचना हम ऐप के माध्यम से देंगे। सूचना के बाद उपयोग जारी रखना अद्यतन नीति की स्वीकृति माना जाएगा।
+        जहाँ कानून की आवश्यकता होगी, हम नई सहमति माँगेंगे।
+      </p>
+      <p class="text-brand-text leading-relaxed mt-3">
+        इस संस्करण (<strong>1.2</strong>) में बताया गया है कि आपका डेटाबेस और एप्लिकेशन सर्वर भारत (मुंबई) में होस्ट किए जाते हैं, भारत के बाहर सीमित डेटा प्रोसेस करने वाली सेवाओं की सूची सुधारी गई है, और इस नीति में Razorpay (वेब भुगतान), Google Gemini (AI से दस्तावेज़ पढ़ना, केवल जब आप इसे चुनें), तथा दस्तावेज़ संलग्न करना और स्टेटमेंट आयात जोड़े गए हैं। क्योंकि सीमा-पार प्रकटीकरण बदला है, सभी उपयोगकर्ताओं से eKosha का उपयोग जारी रखने से पहले ऐप में अद्यतन सहमति की समीक्षा करने और उसे स्वीकार करने को कहा जाता है।
+      </p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-xl font-semibold text-brand-navy mb-3">11. हमसे संपर्क करें</h2>
+      <p class="text-brand-text leading-relaxed">
+        गोपनीयता से जुड़े प्रश्नों के लिए हमें{' '}
+        <a href="mailto:privacy@ekosha.co.in" class="text-brand-goldInk underline">privacy@ekosha.co.in</a> पर ईमेल करें।
+      </p>
+    </section>
+  </main>
+  <Footer lang="hi" />
+</Layout>

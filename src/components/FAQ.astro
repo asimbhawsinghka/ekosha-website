@@ -1,5 +1,12 @@
 ---
-const faqs = [
+import type { Lang } from '../i18n/lang';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const isHi = lang === 'hi';
+const faqsEn = [
   {
     q: 'Is my financial data safe?',
     a: 'Your information is protected in layers. Asset details, titles and attached documents are encrypted before they are stored, access is checked on every request so only you and the people you choose can open them, and on your phone you can add a PIN or biometric lock. Your data is hosted on Google Firebase in Mumbai, and you decide who sees each asset.',
@@ -61,10 +68,60 @@ const faqs = [
     a: 'Upload your CAMS, KFintech, NSDL or CDSL statement and enter its password. You choose which schemes or holdings to import and eKosha creates one asset for each. Only names and identifiers are imported, not values or transactions, and the statement and its password are not stored. The Free plan includes 2 imports in total; Premium includes 12 a month.',
   },
   {
+    q: 'Is eKosha available in Hindi?',
+    a: 'Yes. Choose हिन्दी under Language in Settings and the whole app switches to Hindi straight away, with no restart. On a fresh install eKosha starts in your phone\'s language if it is Hindi or English. What you type yourself, such as asset names and notes, stays exactly as you wrote it, and emails and notifications are still sent in English.',
+  },
+  {
+    q: 'Can I search for an asset?',
+    a: 'Yes. Type a bank, insurer or asset name on the Home screen and every matching entry appears, so you do not have to scroll. Searching happens on your device over information the app has already unlocked for you. Nothing you type is sent anywhere or stored. Account and policy numbers are deliberately not searchable.',
+  },
+  {
+    q: 'I do not know my branch IFSC code. Can eKosha help?',
+    a: 'Yes. When you add a bank account, choose Find branch and pick the bank, state, city and branch in turn. eKosha fills in the IFSC code. If you already know the code you can type it as before.',
+  },
+  {
+    q: 'How do I add a mutual fund without typing the whole name?',
+    a: 'Search for the scheme by name and pick it from the list. eKosha fills in the fund house, scheme name, scheme code, plan and option for you. You can also import a CAMS, KFintech, NSDL or CDSL statement to add many holdings at once.',
+  },
+  {
+    q: 'Is there help inside the app?',
+    a: 'Yes. Under Settings, Help and about, a plain-language Help page answers common questions in English and Hindi, lets you replay the quick tour, and lets you send us a message.',
+  },
+  {
     q: 'Can I attach documents to an asset?',
     a: 'Yes. Attach policy PDFs, deed photos or statements (up to 5 per asset) to the asset they belong to. Family members you have shared that asset with can view them. The Free plan includes 25 MB of space and Premium includes 1 GB.',
   },
 ];
+
+// Hindi draft. Pairs are matched to the English list by position; the length check below guards drift.
+const faqsHi = [
+  { q: 'क्या मेरा वित्तीय डेटा सुरक्षित है?', a: 'आपकी जानकारी कई परतों में सुरक्षित रहती है। संपत्ति का ब्योरा, शीर्षक और संलग्न दस्तावेज़ सहेजे जाने से पहले एन्क्रिप्ट किए जाते हैं, हर अनुरोध पर जाँच होती है ताकि केवल आप और आपके चुने हुए लोग ही उन्हें खोल सकें, और फ़ोन पर आप PIN या बायोमेट्रिक लॉक लगा सकते हैं। आपका डेटा मुंबई में Google Firebase पर रखा जाता है, और हर संपत्ति कौन देखे, यह आप तय करते हैं।' },
+  { q: 'क्या अजनबी मेरी जानकारी देख सकते हैं?', a: 'नहीं। आपकी जानकारी केवल आपको और आपके चुने हुए परिवारजनों, नॉमिनी या सह-स्वामियों को दिखती है। eKosha के अन्य उपयोगकर्ता उसे नहीं देख सकते, और आप किसी भी समय पहुँच बदल या हटा सकते हैं।' },
+  { q: 'आप मेरा डेटा किसके साथ साझा करते हैं?', a: 'हम आपका डेटा नहीं बेचते और विज्ञापन नहीं दिखाते। कुछ भरोसेमंद सेवाएँ एक-एक काम करती हैं: Google Firebase आपका डेटा मुंबई में होस्ट करता है, Resend ईमेल भेजता है, RevenueCat और Razorpay सब्सक्रिप्शन भुगतान सँभालते हैं, PostHog हमें वैकल्पिक उपयोग-आँकड़े देता है, और Google Gemini कोई दस्तावेज़ तभी पढ़ता है जब आप उसे आयात करना चुनें। पूरी सूची हमारी गोपनीयता नीति में है।' },
+  { q: 'मेरे अपलोड किए दस्तावेज़ों का क्या होता है?', a: 'संपत्ति से जोड़े गए दस्तावेज़ सहेजे जाने से पहले एन्क्रिप्ट किए जाते हैं, और उन्हें आप तथा वे परिवारजन देख सकते हैं जिनके साथ आपने वह संपत्ति साझा की है। प्रविष्टि पहले से भरने के लिए आयात किए गए दस्तावेज़ एक बार पढ़े जाते हैं। म्यूचुअल फंड और डीमैट स्टेटमेंट तथा उनके पासवर्ड सहेजे नहीं जाते, और AI से पढ़ना तभी होता है जब आप इसे चुनें और अनुमति दें।' },
+  { q: 'क्या मैं सब कुछ हटा सकता/सकती हूँ?', a: 'हाँ। आप सेटिंग्स से किसी भी समय अपना खाता हटा सकते हैं, और हमारे खाता-हटाएँ पेज पर साफ़ बताया गया है कि क्या-क्या हटाया जाता है।' },
+  { q: 'मेरी संपत्तियाँ कौन देख सकता है?', a: 'केवल आप — और वे लोग जिनके साथ आप साझा करना चुनें। पहुँच संपत्ति के स्तर पर आप तय करते हैं। आप जिसे आमंत्रित करते हैं, वह केवल वही देखता है जो आप अनुमति दें, देखने भर की या बदलाव की अनुमति के साथ।' },
+  { q: 'पासवर्ड या PIN भूल जाऊँ तो क्या करूँ?', a: 'साइन-इन पेज पर पासवर्ड रीसेट करें चुनें, अपना खाते का ईमेल डालें और हम नया पासवर्ड बनाने का लिंक भेज देंगे। अगर आपने Google से साइन इन किया था, तो फिर से Google का उपयोग करें। पासवर्ड रीसेट करने से आपकी संपत्तियों या साझाकरण पर कोई असर नहीं पड़ता। अगर आप ऐप का PIN भूल जाएँ, तो PIN भूल गए चुनें और अपने खाते में दोबारा साइन इन करके पुष्टि करें कि यह आप ही हैं, फिर नया PIN बनाएँ।' },
+  { q: 'क्या eKosha ऑफ़लाइन काम करता है?', a: 'पहले लोड की गई संपत्तियाँ आप ऑफ़लाइन देख सकते हैं। संपत्तियाँ जोड़ने या बदलने और परिवारजनों के साथ सिंक करने के लिए इंटरनेट चाहिए। कनेक्शन लौटते ही आपका डेटा अपने-आप सिंक हो जाता है।' },
+  { q: 'क्या eKosha बीमा प्रीमियम और FD की परिपक्वता की याद दिलाएगा?', a: 'हाँ। संपत्ति में प्रीमियम की तारीख़, पॉलिसी की समाप्ति या परिपक्वता की तारीख़ जोड़ें और eKosha आपको 7, 3 और 1 दिन पहले, और देय दिन पर याद दिलाता है। स्वास्थ्य और जीवन बीमा, फ़िक्स्ड डिपॉज़िट, PPF, भविष्य निधि और पेंशन खाते तथा लघु बचत योजनाएँ इसमें शामिल हैं। जो कुछ बकाया है, वह तब तक आपके आगामी नवीनीकरण पेज पर रहता है जब तक आप तारीख़ अपडेट न कर दें। रिमाइंडर मुफ़्त प्लान में शामिल हैं।' },
+  { q: 'क्या हर संपत्ति के लिए अलग नोटिफ़िकेशन आएगा?', a: 'नहीं। अगर एक ही दिन कई नवीनीकरण पड़ते हैं, तो आपको एक छोटा सारांश नोटिफ़िकेशन मिलता है, हर संपत्ति का अलग नहीं, और वह आपकी लॉक स्क्रीन पर खाते का ब्योरा कभी नहीं दिखाता। आप सेटिंग्स में रिमाइंडर, सुझाव और अपडेट के लिए पुश या ईमेल चालू-बंद कर सकते हैं, और किसी एक प्रविष्टि के रिमाइंडर म्यूट कर सकते हैं। म्यूट करने का असर केवल आप पर पड़ता है — सह-स्वामी को उसका रिमाइंडर तब भी मिलता है।' },
+  { q: 'क्या मोबाइल ऐप है?', a: 'हाँ। eKosha नेटिव Android ऐप के रूप में और किसी भी ब्राउज़र से चलने वाले पूरी सुविधाओं वाले वेब ऐप के रूप में उपलब्ध है। दोनों रीयल टाइम में सिंक रहते हैं।' },
+  { q: 'अगर मैं खुद न कर पाऊँ तो क्या मेरा परिवार eKosha खोल सकता है?', a: 'हाँ — eKosha इसी के लिए बना है। जिन परिवारजनों के साथ आपने संपत्तियाँ साझा की हैं, वे अपनी अनुमति वाला दृश्य किसी भी समय खोल सकते हैं। आपात पहुँच की प्रक्रियाओं के लिए प्रीमियम प्लान में उत्तराधिकार आवंटन और नॉमिनी-विशिष्ट साझाकरण शामिल हैं।' },
+  { q: 'eKosha पासवर्ड मैनेजर से कैसे अलग है?', a: 'पासवर्ड मैनेजर लॉगिन जानकारी रखता है। eKosha संरचित वित्तीय रिकॉर्ड रखता है — खाता संख्याएँ, पॉलिसी का ब्योरा, संपत्ति की जानकारी, नॉमिनी और नवीनीकरण की तारीख़ें — इस तरह व्यवस्थित कि ज़रूरत के समय आपका परिवार आसानी से समझ सके कि क्या मौजूद है।' },
+  { q: 'क्या eKosha किसी दस्तावेज़ से संपत्ति भर सकता है?', a: 'हाँ। कोई पॉलिसी, स्टेटमेंट या अन्य दस्तावेज़ चुनें और eKosha फ़ॉर्म के लिए ब्योरा सुझाता है, हर सुझाए गए फ़ील्ड को चिह्नित करके। आपके जाँचने और पुष्टि करने तक कुछ भी सहेजा नहीं जाता, और पहली बार उपयोग से पहले ऐप आपसे अनुमति माँगता है। मुफ़्त प्लान में कुल 3 बार और प्रीमियम में हर महीने 20 बार यह सुविधा मिलती है।' },
+  { q: 'म्यूचुअल फंड और डीमैट स्टेटमेंट आयात कैसे काम करता है?', a: 'अपना CAMS, KFintech, NSDL या CDSL स्टेटमेंट अपलोड करें और उसका पासवर्ड डालें। आप चुनते हैं कि कौन-सी स्कीम या होल्डिंग आयात करनी हैं और eKosha हर एक के लिए एक संपत्ति बना देता है। केवल नाम और पहचान संख्याएँ आयात होती हैं, रकम या लेन-देन नहीं, और स्टेटमेंट तथा उसका पासवर्ड सहेजा नहीं जाता। मुफ़्त प्लान में कुल 2 आयात और प्रीमियम में हर महीने 12 आयात शामिल हैं।' },
+  { q: 'क्या eKosha हिन्दी में उपलब्ध है?', a: 'हाँ। सेटिंग्स में भाषा के अंतर्गत हिन्दी चुनें और पूरा ऐप तुरंत, बिना दोबारा चालू किए, हिन्दी में बदल जाता है। नई इंस्टॉल पर, अगर आपके फ़ोन की भाषा हिन्दी या अंग्रेज़ी है तो eKosha उसी में शुरू होता है। आप जो खुद लिखते हैं, जैसे संपत्तियों के नाम और नोट, वह वैसा ही रहता है जैसा आपने लिखा, और ईमेल व नोटिफ़िकेशन अभी भी अंग्रेज़ी में भेजे जाते हैं।' },
+  { q: 'क्या मैं किसी संपत्ति को खोज सकता/सकती हूँ?', a: 'हाँ। होम स्क्रीन पर किसी बैंक, बीमा कंपनी या संपत्ति का नाम लिखें और मिलती-जुलती सभी प्रविष्टियाँ दिख जाती हैं, इसलिए आपको स्क्रॉल नहीं करना पड़ता। खोज आपके डिवाइस पर, ऐप द्वारा पहले से खोली गई जानकारी पर चलती है। आप जो लिखते हैं वह कहीं भेजा या सहेजा नहीं जाता। खाता और पॉलिसी संख्याएँ जान-बूझकर खोज में शामिल नहीं हैं।' },
+  { q: 'मुझे अपनी शाखा का IFSC कोड नहीं पता। क्या eKosha मदद कर सकता है?', a: 'हाँ। बैंक खाता जोड़ते समय शाखा खोजें चुनें और बारी-बारी से बैंक, राज्य, शहर और शाखा चुनें। eKosha IFSC कोड भर देता है। अगर आपको कोड पहले से पता है, तो आप उसे पहले की तरह खुद भी लिख सकते हैं।' },
+  { q: 'पूरा नाम टाइप किए बिना म्यूचुअल फंड कैसे जोड़ूँ?', a: 'स्कीम को नाम से खोजें और सूची से चुनें। eKosha फंड हाउस, स्कीम का नाम, स्कीम कोड, प्लान और विकल्प आपके लिए भर देता है। एक साथ कई होल्डिंग जोड़ने के लिए आप CAMS, KFintech, NSDL या CDSL स्टेटमेंट भी आयात कर सकते हैं।' },
+  { q: 'क्या ऐप के अंदर मदद उपलब्ध है?', a: 'हाँ। सेटिंग्स में हेल्प और जानकारी के अंतर्गत सरल भाषा वाला हेल्प पेज आम सवालों के जवाब अंग्रेज़ी और हिन्दी में देता है, आपको छोटा टूर दोबारा देखने देता है और हमें संदेश भेजने की सुविधा देता है।' },
+  { q: 'क्या मैं संपत्ति से दस्तावेज़ जोड़ सकता/सकती हूँ?', a: 'हाँ। पॉलिसी PDF, दस्तावेज़ की फ़ोटो या स्टेटमेंट (प्रति संपत्ति अधिकतम 5) उसी संपत्ति से जोड़ें जिसके वे हैं। जिन परिवारजनों के साथ आपने वह संपत्ति साझा की है, वे उन्हें देख सकते हैं। मुफ़्त प्लान में 25 MB जगह और प्रीमियम में 1 GB जगह मिलती है।' },
+];
+if (faqsHi.length !== faqsEn.length) throw new Error('Hindi FAQ out of sync with English');
+const faqs = isHi ? faqsHi : faqsEn;
+const t = isHi
+  ? { h2: 'अक्सर पूछे जाने वाले सवाल', sub: 'eKosha के बारे में वह सब जो आपको जानना चाहिए।' }
+  : { h2: 'Frequently Asked Questions', sub: 'Everything you need to know about eKosha.' };
 
 // FAQPage structured data so these Q&As are eligible for FAQ rich results.
 const faqStructuredData = {
@@ -82,9 +139,9 @@ const faqStructuredData = {
   <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-5">
       <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-4 tracking-tight">
-        Frequently Asked Questions
+        {t.h2}
       </h2>
-      <p class="text-brand-muted text-lg">Everything you need to know about eKosha.</p>
+      <p class="text-brand-muted text-lg">{t.sub}</p>
     </div>
     <!-- Gold rule -->
     <div class="flex justify-center mb-14">
@@ -92,8 +149,8 @@ const faqStructuredData = {
     </div>
 
     <div class="space-y-3">
-      {faqs.map(faq => (
-        <details class="group bg-brand-bg rounded-xl border border-brand-navy/10 overflow-hidden" data-faq={faq.q}>
+      {faqs.map((faq, i) => (
+        <details class="group bg-brand-bg rounded-xl border border-brand-navy/10 overflow-hidden" data-faq={faqsEn[i].q}>
           <summary class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer list-none font-semibold text-brand-navy hover:text-brand-goldInk transition-colors">
             {faq.q}
             <svg
