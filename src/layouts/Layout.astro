@@ -6,6 +6,10 @@ interface Props {
   description?: string;
   image?: string;
   noindex?: boolean;
+  /** Page language; Hindi pages live under /hi/. */
+  lang?: 'en' | 'hi';
+  /** Paths of the English and Hindi versions, when both exist (emits hreflang). */
+  alternates?: { en: string; hi: string };
 }
 
 const {
@@ -13,7 +17,11 @@ const {
   description = 'eKosha helps Indian families stay financially prepared — a private, encrypted place to organise the assets, nominees and financial information your family depends on, and share it with the people you trust.',
   image = '/og-image.png',
   noindex = false,
+  lang = 'en',
+  alternates,
 } = Astro.props;
+const isHi = lang === 'hi';
+const htmlLang = isHi ? 'hi-IN' : 'en-IN';
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
@@ -39,7 +47,7 @@ const structuredData = {
       '@id': `${siteURL}/#website`,
       url: `${siteURL}/`,
       name: 'eKosha',
-      inLanguage: 'en-IN',
+      inLanguage: htmlLang,
       publisher: { '@id': `${siteURL}/#organization` },
     },
     {
@@ -58,7 +66,7 @@ const structuredData = {
 };
 ---
 <!doctype html>
-<html lang="en-IN" class="scroll-smooth">
+<html lang={htmlLang} class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -72,6 +80,13 @@ const structuredData = {
     <meta name="description" content={description} />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <link rel="canonical" href={canonicalURL} />
+    {alternates && (
+      <>
+        <link rel="alternate" hreflang="en-IN" href={new URL(alternates.en, Astro.site)} />
+        <link rel="alternate" hreflang="hi-IN" href={new URL(alternates.hi, Astro.site)} />
+        <link rel="alternate" hreflang="x-default" href={new URL(alternates.en, Astro.site)} />
+      </>
+    )}
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -83,7 +98,7 @@ const structuredData = {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="eKosha — help your family stay financially prepared" />
     <meta property="og:site_name" content="eKosha" />
-    <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale" content={isHi ? 'hi_IN' : 'en_IN'} />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -99,6 +114,22 @@ const structuredData = {
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    {isHi && (
+      <>
+        <link
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
+        <!-- Devanagari needs looser spacing than the English type scale: tight tracking
+             and leading-tight collide matras and conjuncts. -->
+        <style is:global>
+          html[lang='hi-IN'] body { font-family: 'Noto Sans Devanagari', Inter, system-ui, sans-serif; }
+          html[lang='hi-IN'] * { letter-spacing: normal !important; }
+          html[lang='hi-IN'] h1, html[lang='hi-IN'] h2, html[lang='hi-IN'] h3 { line-height: 1.4; }
+          html[lang='hi-IN'] p, html[lang='hi-IN'] li, html[lang='hi-IN'] td { line-height: 1.75; }
+        </style>
+      </>
+    )}
 
     <!-- Structured data -->
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />

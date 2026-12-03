@@ -10,6 +10,7 @@ export default defineConfig({
   integrations: [
     tailwind(),
     sitemap({
+      i18n: { defaultLocale: 'en', locales: { en: 'en-IN', hi: 'hi-IN' } },
       // Keep noindex pages (404, the /invite/ conversion page, thin tag pages)
       // out of the sitemap so Search Console is not told to crawl them.
       filter: (page) => {

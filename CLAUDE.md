@@ -171,6 +171,19 @@ Define as a local constant `const APP_URL = 'https://app.ekosha.co.in'` in each 
   EU endpoint in local dev. Config via `PUBLIC_POSTHOG_KEY` / `PUBLIC_POSTHOG_HOST` env vars (see
   `.env.example`); empty key → analytics no-ops. Set in Netlify env vars.
 
+### Hindi (/hi/)
+- Hindi lives at `/hi/` (homepage) and `/hi/security/`, as real static pages — no client-side translation, no
+  translation API, no key. Every homepage component and `SecurityPage.astro` takes a `lang` prop (`'en' | 'hi'`) and
+  holds its English and Hindi copy side by side (`xxxEn` / `xxxHi`); list pairs are length-checked at build time, so
+  adding an English card or FAQ without its Hindi twin fails the build. Helpers: `src/i18n/lang.ts`.
+- **Adding or changing copy: update both languages in the same commit.** Use the app's reviewed Hindi terms
+  (नॉमिनी, सह-स्वामी, साझा, नवीनीकरण, बकाया, म्यूचुअल फंड); see `ekosha_flutter_native/lib/l10n/app_hi.arb`.
+- Hindi copy is a **draft pending native-speaker review**. Privacy, terms, delete-account and the blog stay English
+  only; Hindi nav/footer labels say "(English)" for them. Emails and push notifications are English in the app too.
+- `Layout.astro` takes `lang` and `alternates` (emits `hreflang` en-IN / hi-IN / x-default, `og:locale`, Noto Sans
+  Devanagari and looser Devanagari spacing). The sitemap integration emits hreflang alternates via its `i18n` option.
+  The nav language switcher shows only when a page passes `altHref`.
+
 ### SEO
 - `Layout.astro` holds per-page `title`/`description`/`image`/`noindex` props, canonical URL,
   Open Graph + Twitter tags, and a site-wide JSON-LD `@graph` (Organization + WebSite +

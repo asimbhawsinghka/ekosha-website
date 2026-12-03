@@ -1,0 +1,32 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Hero from '../../components/Hero.astro';
+import Problem from '../../components/Problem.astro';
+import Features from '../../components/Features.astro';
+import Reminders from '../../components/Reminders.astro';
+import HowItWorks from '../../components/HowItWorks.astro';
+import Security from '../../components/Security.astro';
+import Pricing from '../../components/Pricing.astro';
+import FAQ from '../../components/FAQ.astro';
+import Footer from '../../components/Footer.astro';
+---
+<Layout
+  lang="hi"
+  title="eKosha — आपके परिवार की आर्थिक सुरक्षा, व्यवस्थित और सुरक्षित"
+  description="eKosha भारतीय परिवारों को आर्थिक रूप से तैयार रहने में मदद करता है — संपत्तियों, नॉमिनी और वित्तीय जानकारी को व्यवस्थित रखने और भरोसेमंद लोगों के साथ साझा करने की एक निजी, एन्क्रिप्टेड जगह।"
+  alternates={{ en: '/', hi: '/hi/' }}
+>
+  <Nav lang="hi" altHref="/" />
+  <main>
+    <Hero lang="hi" />
+    <Problem lang="hi" />
+    <Features lang="hi" />
+    <Reminders lang="hi" />
+    <HowItWorks lang="hi" />
+    <Security lang="hi" />
+    <Pricing lang="hi" />
+    <FAQ lang="hi" />
+  </main>
+  <Footer lang="hi" />
+</Layout>

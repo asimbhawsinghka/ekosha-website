@@ -1,5 +1,12 @@
 ---
-const freeFeatures = [
+import type { Lang } from '../i18n/lang';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const isHi = lang === 'hi';
+const freeEn = [
   'Up to 5 assets (any type)',
   '1 share (nominees, co-owners & explicit shares)',
   'Android & Web access',
@@ -9,7 +16,7 @@ const freeFeatures = [
   'AES-256 encryption',
 ];
 
-const premiumFeatures = [
+const premEn = [
   'Up to 50 assets (any type)',
   'Up to 10 shares (nominees, co-owners & explicit shares)',
   'All asset types',
@@ -18,15 +25,38 @@ const premiumFeatures = [
   'Renewal reminders & Upcoming renewals page',
   'Priority support',
 ];
+const freeHi = [
+  'अधिकतम 5 संपत्तियाँ (किसी भी प्रकार की)',
+  '1 साझाकरण (नॉमिनी, सह-स्वामी और सीधे साझाकरण)',
+  'Android और वेब पहुँच',
+  'नवीनीकरण रिमाइंडर और आगामी नवीनीकरण पेज',
+  '25 MB संलग्न दस्तावेज़',
+  '3 AI दस्तावेज़-फ़िल और 2 स्टेटमेंट आयात (एक बार)',
+  'AES-256 एन्क्रिप्शन',
+];
+const premHi = [
+  'अधिकतम 50 संपत्तियाँ (किसी भी प्रकार की)',
+  'अधिकतम 10 साझाकरण (नॉमिनी, सह-स्वामी और सीधे साझाकरण)',
+  'सभी संपत्ति प्रकार',
+  '1 GB संलग्न दस्तावेज़',
+  'हर महीने 20 AI दस्तावेज़-फ़िल और 12 स्टेटमेंट आयात',
+  'नवीनीकरण रिमाइंडर और आगामी नवीनीकरण पेज',
+  'प्राथमिकता सहायता',
+];
+const freeFeatures = isHi ? freeHi : freeEn;
+const premiumFeatures = isHi ? premHi : premEn;
+const t = isHi
+  ? { h2: 'सरल, ईमानदार मूल्य', sub: 'मुफ़्त शुरू करें। ज़रूरत बढ़ने पर अपग्रेड करें। कोई छिपा शुल्क नहीं।', free: 'फ़्री', freeFor: 'शुरुआत करने वालों के लिए', forever: '/ हमेशा', freeCta: 'मुफ़्त शुरू करें', popular: 'सबसे लोकप्रिय', prem: 'eKosha प्रीमियम', premFor: 'उन परिवारों के लिए जिन्हें सब कुछ चाहिए', monthly: 'मासिक', annual: 'वार्षिक', perMonth: '/ माह', perYear: '/ वर्ष', save: '₹289 बचाएँ', cancel: 'कभी भी रद्द करें', premCta: 'प्रीमियम लें' }
+  : { h2: 'Simple, Honest Pricing', sub: 'Start free. Upgrade when you need more. No hidden fees.', free: 'Free', freeFor: 'For individuals getting started', forever: '/ forever', freeCta: 'Get Started Free', popular: 'Most Popular', prem: 'eKosha Premium', premFor: 'For families who need everything', monthly: 'Monthly', annual: 'Annual', perMonth: '/ month', perYear: '/ year', save: 'Save ₹289', cancel: 'Cancel anytime', premCta: 'Get Premium' };
 ---
 <section id="pricing" class="bg-brand-bg py-24">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-5">
       <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-4 tracking-tight">
-        Simple, Honest Pricing
+        {t.h2}
       </h2>
       <p class="text-brand-muted max-w-xl mx-auto text-lg">
-        Start free. Upgrade when you need more. No hidden fees.
+        {t.sub}
       </p>
     </div>
     <!-- Gold rule -->
@@ -38,11 +68,11 @@ const premiumFeatures = [
 
       <!-- Free plan -->
       <div class="bg-white rounded-2xl p-8 shadow-sm border border-brand-navy/10">
-        <h3 class="text-lg font-bold text-brand-navy mb-1">Free</h3>
-        <p class="text-brand-muted text-sm mb-6">For individuals getting started</p>
+        <h3 class="text-lg font-bold text-brand-navy mb-1">{t.free}</h3>
+        <p class="text-brand-muted text-sm mb-6">{t.freeFor}</p>
         <div class="mb-8">
           <span class="text-4xl font-extrabold text-brand-navy">₹0</span>
-          <span class="text-brand-muted text-sm ml-1">/ forever</span>
+          <span class="text-brand-muted text-sm ml-1">{t.forever}</span>
         </div>
         <ul class="space-y-3 mb-8 text-sm text-brand-text">
           {freeFeatures.map(f => (
@@ -59,7 +89,7 @@ const premiumFeatures = [
           data-cta="pricing_free"
           class="block w-full text-center border-2 border-brand-navy text-brand-navy font-semibold py-3 rounded-xl hover:bg-brand-navy hover:text-white transition-all duration-150"
         >
-          Get Started Free
+          {t.freeCta}
         </a>
       </div>
 
@@ -71,13 +101,13 @@ const premiumFeatures = [
         <!-- Most Popular badge -->
         <div class="absolute top-0 left-1/2 -translate-x-1/2 translate-y-2">
           <span class="bg-brand-gold text-brand-navy text-xs font-bold px-4 py-1.5 rounded-full shadow-lg whitespace-nowrap">
-            Most Popular
+            {t.popular}
           </span>
         </div>
 
         <div class="px-8 pb-8 pt-8">
-          <h3 class="text-lg font-bold text-white mb-1">eKosha Premium</h3>
-          <p class="text-white/55 text-sm mb-4">For families who need everything</p>
+          <h3 class="text-lg font-bold text-white mb-1">{t.prem}</h3>
+          <p class="text-white/55 text-sm mb-4">{t.premFor}</p>
 
           <!-- Monthly / Annual toggle -->
           <div class="flex items-center gap-1 bg-white/10 rounded-full p-1 mb-6 w-fit">
@@ -85,30 +115,30 @@ const premiumFeatures = [
               id="pricing-monthly-btn"
               class="pricing-toggle-btn text-xs font-semibold px-4 py-1.5 rounded-full transition-all duration-150 bg-brand-gold text-brand-navy"
             >
-              Monthly
+              {t.monthly}
             </button>
             <button
               id="pricing-annual-btn"
               class="pricing-toggle-btn text-xs font-semibold px-4 py-1.5 rounded-full transition-all duration-150 text-white/70"
             >
-              Annual
+              {t.annual}
             </button>
           </div>
 
           <!-- Monthly price -->
           <div id="pricing-monthly" class="mb-2">
             <span class="text-4xl font-extrabold text-white">₹99</span>
-            <span class="text-white/55 text-sm ml-1">/ month</span>
+            <span class="text-white/55 text-sm ml-1">{t.perMonth}</span>
           </div>
 
           <!-- Annual price -->
           <div id="pricing-annual" class="mb-2 hidden">
             <span class="text-4xl font-extrabold text-white">₹899</span>
-            <span class="text-white/55 text-sm ml-1">/ year</span>
-            <span class="ml-2 text-xs font-semibold bg-brand-gold/20 text-brand-gold px-2 py-0.5 rounded-full">Save ₹289</span>
+            <span class="text-white/55 text-sm ml-1">{t.perYear}</span>
+            <span class="ml-2 text-xs font-semibold bg-brand-gold/20 text-brand-gold px-2 py-0.5 rounded-full">{t.save}</span>
           </div>
 
-          <p class="text-white/40 text-xs mb-8">Cancel anytime</p>
+          <p class="text-white/40 text-xs mb-8">{t.cancel}</p>
 
           <ul class="space-y-3 mb-8 text-sm text-white/75">
             {premiumFeatures.map(f => (
@@ -125,7 +155,7 @@ const premiumFeatures = [
             data-cta="pricing_premium"
             class="block w-full text-center bg-brand-gold text-brand-navy font-bold py-3 rounded-xl hover:bg-opacity-90 transition-all duration-150 shadow-lg"
           >
-            Get Premium
+            {t.premCta}
           </a>
         </div>
       </div>

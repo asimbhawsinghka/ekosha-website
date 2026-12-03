@@ -1,5 +1,17 @@
 ---
+import type { Lang } from '../i18n/lang';
+import { localHref } from '../i18n/lang';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const isHi = lang === 'hi';
 const year = new Date().getFullYear();
+// Legal pages and the blog are English only for now; Hindi labels say so.
+const t = isHi
+  ? { heading: 'आज ही अपने परिवार की आर्थिक तैयारी शुरू करें।', sub: 'उन भारतीय परिवारों में शामिल हों जो आगे आने वाली हर स्थिति के लिए eKosha से तैयार रहते हैं।', cta: 'मुफ़्त शुरू करें', logoAlt: 'eKosha — परिवार की आर्थिक तैयारी', app: 'ऐप पाएँ', blog: 'ब्लॉग (English)', security: 'सुरक्षा', privacy: 'गोपनीयता नीति (English)', terms: 'सेवा की शर्तें (English)', del: 'खाता हटाएँ (English)', rights: 'सर्वाधिकार सुरक्षित।' }
+  : { heading: "Start building your family's financial safety net today.", sub: 'Join Indian families who use eKosha to stay financially prepared for whatever comes next.', cta: 'Get Started Free', logoAlt: 'eKosha — secure family financial vault', app: 'Get the App', blog: 'Blog', security: 'Security', privacy: 'Privacy Policy', terms: 'Terms of Service', del: 'Delete Account', rights: 'All rights reserved.' };
 ---
 <footer class="bg-brand-navy">
 
@@ -7,18 +19,17 @@ const year = new Date().getFullYear();
   <div class="border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
       <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">
-        Start building your family's financial safety net today.
+        {t.heading}
       </h2>
       <p class="text-white/60 text-lg mb-8 max-w-xl mx-auto">
-        Join Indian families who use eKosha to stay financially prepared for
-        whatever comes next.
+        {t.sub}
       </p>
       <a
         href="/invite/"
         data-cta="footer_get_started"
         class="inline-flex items-center justify-center bg-brand-gold text-brand-navy font-bold px-8 py-4 rounded-xl text-base hover:bg-opacity-90 transition-all shadow-lg"
       >
-        Get Started Free
+        {t.cta}
       </a>
     </div>
   </div>
@@ -28,19 +39,19 @@ const year = new Date().getFullYear();
     <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
 
       <!-- Logo -->
-      <a href="/" class="flex items-center gap-2.5">
-        <img src="/images/logo.png" alt="eKosha — secure family financial vault" class="h-7 w-auto bg-white rounded-full p-0.5 opacity-90" />
+      <a href={localHref(lang, '/')} class="flex items-center gap-2.5">
+        <img src="/images/logo.png" alt={t.logoAlt} class="h-7 w-auto bg-white rounded-full p-0.5 opacity-90" />
         <span class="text-lg font-bold text-white">eKosha</span>
       </a>
 
       <!-- Links -->
       <nav class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-white/60">
-        <a href="/invite/" data-cta="footer_get_app" class="hover:text-white transition-colors">Get the App</a>
-        <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
-        <a href="/security/" class="hover:text-white transition-colors">Security</a>
-        <a href="/privacy/" class="hover:text-white transition-colors">Privacy Policy</a>
-        <a href="/terms/" class="hover:text-white transition-colors">Terms of Service</a>
-        <a href="/delete-account/" class="hover:text-white transition-colors">Delete Account</a>
+        <a href="/invite/" data-cta="footer_get_app" class="hover:text-white transition-colors">{t.app}</a>
+        <a href="/blog/" class="hover:text-white transition-colors">{t.blog}</a>
+        <a href={localHref(lang, '/security/')} class="hover:text-white transition-colors">{t.security}</a>
+        <a href="/privacy/" class="hover:text-white transition-colors">{t.privacy}</a>
+        <a href="/terms/" class="hover:text-white transition-colors">{t.terms}</a>
+        <a href="/delete-account/" class="hover:text-white transition-colors">{t.del}</a>
         <a href="mailto:support@ekosha.co.in" class="hover:text-white transition-colors">
           support@ekosha.co.in
         </a>
@@ -48,7 +59,7 @@ const year = new Date().getFullYear();
 
       <!-- Copyright -->
       <p class="text-white/40 text-xs">
-        &copy; {year} eKosha. All rights reserved.
+        &copy; {year} eKosha. {t.rights}
       </p>
 
     </div>

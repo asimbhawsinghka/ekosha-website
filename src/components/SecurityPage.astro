@@ -1,0 +1,194 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from './Nav.astro';
+import Footer from './Footer.astro';
+import type { Lang } from '../i18n/lang';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const isHi = lang === 'hi';
+
+const whoEn = [
+  { who: 'You', what: 'Everything you add.' },
+  { who: 'Family you share with', what: 'Only the assets you choose, with view or edit access, and an expiry date if you set one.' },
+  { who: 'Nominees and co-owners', what: 'Only the assets they are named on.' },
+  { who: 'Other eKosha users', what: 'Nothing.' },
+];
+const servicesEn = [
+  { name: 'Google Firebase', job: 'Hosts your account and asset data in Mumbai, India, and handles sign-in and notifications.' },
+  { name: 'Resend', job: 'Sends the emails you receive from eKosha.' },
+  { name: 'RevenueCat and Razorpay', job: 'Handle Premium subscription payments, on Android and on the web.' },
+  { name: 'PostHog', job: 'Optional, anonymised usage statistics that help us improve eKosha. You can switch this off in Settings.' },
+  { name: 'Google Gemini', job: 'Reads a document only if you choose to import one, once, under a no-training agreement. Nothing is saved until you confirm it.' },
+];
+const layersEn = [
+  { title: 'Scrambled before it is stored', body: 'Asset details, titles and attached documents are encrypted before they are stored, so they are never kept as plain text.' },
+  { title: 'Checked on every request', body: 'Each request is checked, so your information opens only for you and the people you have shared it with.' },
+  { title: 'A lock on your phone', body: 'On your phone, you can require a PIN or fingerprint to open the app.' },
+  { title: 'Trusted infrastructure', body: 'Your data is hosted on Google Firebase in Mumbai, India.' },
+];
+const whoHi = [
+  { who: 'आप', what: 'जो कुछ भी आप जोड़ते हैं।' },
+  { who: 'आपके साझा किए परिवारजन', what: 'केवल वही संपत्तियाँ जो आप चुनें, देखने या बदलाव की अनुमति के साथ, और आपकी तय की हुई समाप्ति तारीख़ तक।' },
+  { who: 'नॉमिनी और सह-स्वामी', what: 'केवल वे संपत्तियाँ जिनमें उनका नाम है।' },
+  { who: 'eKosha के अन्य उपयोगकर्ता', what: 'कुछ नहीं।' },
+];
+const servicesHi = [
+  { name: 'Google Firebase', job: 'आपके खाते और संपत्तियों का डेटा भारत के मुंबई में होस्ट करता है, और साइन-इन व नोटिफ़िकेशन सँभालता है।' },
+  { name: 'Resend', job: 'eKosha से आपको मिलने वाले ईमेल भेजता है।' },
+  { name: 'RevenueCat और Razorpay', job: 'प्रीमियम सब्सक्रिप्शन के भुगतान सँभालते हैं, Android पर और वेब पर।' },
+  { name: 'PostHog', job: 'वैकल्पिक, गुमनाम उपयोग-आँकड़े जो eKosha को बेहतर बनाने में मदद करते हैं। आप इन्हें सेटिंग्स में बंद कर सकते हैं।' },
+  { name: 'Google Gemini', job: 'कोई दस्तावेज़ केवल तभी, एक बार पढ़ता है जब आप उसे आयात करना चुनें, प्रशिक्षण-निषेध समझौते के तहत। आपके पुष्टि करने तक कुछ भी सहेजा नहीं जाता।' },
+];
+const layersHi = [
+  { title: 'सहेजने से पहले स्क्रैम्बल', body: 'संपत्ति का ब्योरा, शीर्षक और संलग्न दस्तावेज़ सहेजे जाने से पहले एन्क्रिप्ट किए जाते हैं, इसलिए वे कभी सादे पाठ के रूप में नहीं रखे जाते।' },
+  { title: 'हर अनुरोध पर जाँच', body: 'हर अनुरोध की जाँच होती है, इसलिए आपकी जानकारी केवल आपके लिए और उन लोगों के लिए खुलती है जिनके साथ आपने उसे साझा किया है।' },
+  { title: 'आपके फ़ोन पर ताला', body: 'फ़ोन पर आप ऐप खोलने के लिए PIN या फ़िंगरप्रिंट ज़रूरी कर सकते हैं।' },
+  { title: 'भरोसेमंद इन्फ़्रास्ट्रक्चर', body: 'आपका डेटा भारत के मुंबई में Google Firebase पर होस्ट किया जाता है।' },
+];
+const whoSees = isHi ? whoHi : whoEn;
+const services = isHi ? servicesHi : servicesEn;
+const layers = isHi ? layersHi : layersEn;
+const t = isHi
+  ? {
+      title: 'सुरक्षा और गोपनीयता — eKosha',
+      description: 'eKosha पर आपकी जानकारी कौन देख सकता है, वह कहाँ रखी जाती है, कौन-सी सेवाएँ हमें इसे चलाने में मदद करती हैं, और आप नियंत्रण में कैसे रहते हैं।',
+      h1: 'आपका डेटा, आपका नियंत्रण',
+      intro: 'eKosha इसलिए है कि आपका परिवार तैयार रहे, और इसकी शुरुआत आपकी जानकारी को निजी रखने से होती है। यहाँ बताया गया है कि कौन क्या देख सकता है, डेटा कहाँ रहता है और आप नियंत्रण में कैसे रहते हैं।',
+      whoH: 'कौन क्या देख सकता है', whoCap: 'कौन क्या देख सकता है',
+      layersH: 'कई परतों में सुरक्षित',
+      whereH: 'आपका डेटा कहाँ रहता है',
+      whereA: 'आपके खाते और संपत्तियों का डेटा भारत के ', whereB: 'मुंबई', whereC: ' में Google Firebase पर रखा जाता है। नीचे सूचीबद्ध कुछ सहायक सेवाएँ सीमित डेटा कहीं और प्रोसेस करती हैं। हर एक का स्थान ',
+      whereLink: 'गोपनीयता नीति', whereD: ' (अंग्रेज़ी में) में दिया गया है।',
+      noSellH: 'न बिक्री, न विज्ञापन, कुछ भरोसेमंद सहायक',
+      noSellP: 'हम आपका डेटा नहीं बेचते और कोई विज्ञापन नहीं दिखाते। नीचे की हर सेवा केवल एक काम करती है।',
+      yourCallH: 'हमेशा आपका फ़ैसला',
+      c1: 'केवल वही संपत्तियाँ साझा करें जो आप चुनें, देखने या बदलाव की अनुमति के साथ।',
+      c2: 'चाहें तो समाप्ति की तारीख़ तय करें, और जब चाहें पहुँच हटा दें।',
+      c3: 'सेटिंग्स में एनालिटिक्स और AI दस्तावेज़ पढ़ना चालू या बंद करें।',
+      c4: 'किसी भी समय अपना खाता हटाएँ। ', c4link: 'देखें क्या हटाया जाता है', c4end: ' (अंग्रेज़ी में)।',
+      techH: 'तकनीकी रुचि रखने वालों के लिए',
+      techP: 'संपत्ति का ब्योरा, शीर्षक और संलग्न दस्तावेज़ सहेजे जाने से पहले AES-256 से एन्क्रिप्ट किए जाते हैं, और संपर्क विवरण अलग से सुरक्षित रखे जाते हैं। सुरक्षा नियम हर अनुरोध पर साइन-इन उपयोगकर्ता की जाँच करते हैं।',
+      qH: 'सवाल हैं?',
+      q1: 'लिखें ', q2: ', या पढ़ें ', q3: 'गोपनीयता नीति', q4: ' और ', q5: 'सेवा की शर्तें', q6: ' (दोनों अंग्रेज़ी में)।',
+    }
+  : {
+      title: 'Security & Privacy — eKosha',
+      description: 'Who can see your information on eKosha, where it is stored, which services help us run it, and how you stay in control.',
+      h1: 'Your data, your control',
+      intro: 'eKosha exists to help your family stay prepared, and that starts with keeping your information private. Here is who can see what, where it lives and how you stay in control.',
+      whoH: 'Who can see what', whoCap: 'Who can see what', layersH: 'Protected in layers', whereH: 'Where your data lives',
+      noSellH: 'No selling, no ads, a few trusted helpers',
+      noSellP: 'We do not sell your data and we do not show advertising. Each service below does one job only.',
+      yourCallH: 'Always your call',
+      c1: 'Share only the assets you choose, with view or edit access.',
+      c2: 'Set an expiry date if you want one, and remove access whenever you like.',
+      c3: 'Switch analytics and AI document reading on or off in Settings.',
+      c4: 'Delete your account at any time. ', c4link: 'See what is removed', c4end: '.',
+      techH: 'For the technically curious',
+      techP: 'Asset details, titles and attached documents are encrypted with AES-256 before they are stored, and contact details are separately protected. Security rules check the signed-in user on every request.',
+      qH: 'Questions?',
+    };
+---
+<Layout
+  lang={lang}
+  title={t.title}
+  description={t.description}
+  alternates={{ en: '/security/', hi: '/hi/security/' }}
+>
+  <Nav lang={lang} altHref={isHi ? '/security/' : '/hi/security/'} />
+  <main class="max-w-3xl mx-auto px-6 py-24">
+    <h1 class="text-3xl sm:text-4xl font-bold text-brand-navy mb-3">{t.h1}</h1>
+    <div class="w-14 h-1 bg-brand-gold rounded-full mb-6"></div>
+    <p class="text-brand-muted text-lg leading-relaxed mb-12">
+      {t.intro}
+    </p>
+
+    <section class="mb-12">
+      <h2 class="text-xl font-semibold text-brand-navy mb-4">{t.whoH}</h2>
+      <div class="rounded-xl border border-brand-navy/10 overflow-hidden">
+        <table class="w-full text-sm">
+          <caption class="sr-only">{t.whoCap}</caption>
+          <tbody>
+            {whoSees.map((r, i) => (
+              <tr class={i > 0 ? 'border-t border-brand-navy/10' : ''}>
+                <th scope="row" class="text-left align-top px-4 py-3 font-semibold text-brand-navy w-48">{r.who}</th>
+                <td class="px-4 py-3 text-brand-text">{r.what}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-xl font-semibold text-brand-navy mb-4">{t.layersH}</h2>
+      <div class="grid sm:grid-cols-2 gap-4">
+        {layers.map(l => (
+          <div class="bg-brand-bg rounded-xl p-5 border border-brand-navy/8">
+            <h3 class="font-bold text-brand-navy text-sm mb-1">{l.title}</h3>
+            <p class="text-brand-muted text-sm leading-relaxed">{l.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-xl font-semibold text-brand-navy mb-3">{t.whereH}</h2>
+      <p class="text-brand-text leading-relaxed">
+        {isHi ? (
+          <>{t.whereA}<strong>{t.whereB}</strong>{t.whereC}<a href="/privacy/" class="text-brand-goldInk underline">{t.whereLink}</a>{t.whereD}</>
+        ) : (
+          <>Your account and asset data is stored on Google Firebase in <strong>Mumbai, India</strong>.
+          A few supporting services, listed below, process limited data elsewhere. The{' '}
+          <a href="/privacy/" class="text-brand-goldInk underline">Privacy Policy</a> gives the location of each.</>
+        )}
+      </p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-xl font-semibold text-brand-navy mb-3">{t.noSellH}</h2>
+      <p class="text-brand-text leading-relaxed mb-4">
+        {t.noSellP}
+      </p>
+      <ul class="space-y-3 text-sm text-brand-text">
+        {services.map(s => (
+          <li class="flex gap-2"><span class="text-brand-goldInk font-bold shrink-0">·</span><span><strong class="text-brand-navy">{s.name}.</strong> {s.job}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-xl font-semibold text-brand-navy mb-3">{t.yourCallH}</h2>
+      <ul class="space-y-2 text-sm text-brand-text">
+        <li class="flex gap-2"><span class="text-brand-goldInk font-bold shrink-0">·</span><span>{t.c1}</span></li>
+        <li class="flex gap-2"><span class="text-brand-goldInk font-bold shrink-0">·</span><span>{t.c2}</span></li>
+        <li class="flex gap-2"><span class="text-brand-goldInk font-bold shrink-0">·</span><span>{t.c3}</span></li>
+        <li class="flex gap-2"><span class="text-brand-goldInk font-bold shrink-0">·</span><span>{t.c4}<a href="/delete-account/" class="text-brand-goldInk underline">{t.c4link}</a>{t.c4end}</span></li>
+      </ul>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-xl font-semibold text-brand-navy mb-3">{t.techH}</h2>
+      <p class="text-brand-text text-sm leading-relaxed">
+        {t.techP}
+      </p>
+    </section>
+
+    <section class="mb-4">
+      <h2 class="text-xl font-semibold text-brand-navy mb-3">{t.qH}</h2>
+      <p class="text-brand-text leading-relaxed">
+        {isHi ? (
+          <>{t.q1}<a href="mailto:privacy@ekosha.co.in" class="text-brand-goldInk underline">privacy@ekosha.co.in</a>{t.q2}<a href="/privacy/" class="text-brand-goldInk underline">{t.q3}</a>{t.q4}<a href="/terms/" class="text-brand-goldInk underline">{t.q5}</a>{t.q6}</>
+        ) : (
+          <>Write to <a href="mailto:privacy@ekosha.co.in" class="text-brand-goldInk underline">privacy@ekosha.co.in</a>,
+          or read the <a href="/privacy/" class="text-brand-goldInk underline">Privacy Policy</a> and
+          <a href="/terms/" class="text-brand-goldInk underline">Terms of Service</a>.</>
+        )}
+      </p>
+    </section>
+  </main>
+  <Footer lang={lang} />
+</Layout>

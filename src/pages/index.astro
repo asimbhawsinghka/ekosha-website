@@ -12,18 +12,18 @@ import Pricing from '../components/Pricing.astro';
 import FAQ from '../components/FAQ.astro';
 import Footer from '../components/Footer.astro';
 ---
-<Layout>
-  <Nav />
+<Layout lang="en" alternates={{ en: '/', hi: '/hi/' }}>
+  <Nav lang="en" altHref="/hi/" />
   <main>
-    <Hero />
-    <Problem />
+    <Hero lang="en" />
+    <Problem lang="en" />
     <BlogCarousel />
-    <Features />
-    <Reminders />
-    <HowItWorks />
-    <Security />
-    <Pricing />
-    <FAQ />
+    <Features lang="en" />
+    <Reminders lang="en" />
+    <HowItWorks lang="en" />
+    <Security lang="en" />
+    <Pricing lang="en" />
+    <FAQ lang="en" />
   </main>
-  <Footer />
+  <Footer lang="en" />
 </Layout>

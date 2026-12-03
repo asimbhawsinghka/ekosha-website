@@ -1,5 +1,12 @@
 ---
-const problems = [
+import type { Lang } from '../i18n/lang';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const isHi = lang === 'hi';
+const problemsEn = [
   {
     icon: '📂',
     title: 'Documents scattered everywhere',
@@ -21,15 +28,41 @@ const problems = [
     body: 'Insurance premiums, FD maturities and PPF deadlines arrive once a year, across different institutions — and a missed one can mean a lapsed policy.',
   },
 ];
+const problemsHi = [
+  {
+    icon: '📂',
+    title: 'दस्तावेज़ हर जगह बिखरे हुए',
+    body: 'पॉलिसी के कागज़ दराज़ में, FD की रसीदें लॉकर में, पासबुक अलग-अलग फ़ाइलों में — कोई एक जगह नहीं जहाँ आपके परिवार को ज़रूरी सब कुछ मिल सके।',
+  },
+  {
+    icon: '❓',
+    title: 'किसी को पता नहीं कि आपके पास क्या है',
+    body: 'हर साल भारतीय संस्थाओं में बचत, जमा और बीमा की रकम बिना दावे के पड़ी रह जाती है — अक्सर सिर्फ़ इसलिए कि परिवार को उनके होने का पता ही नहीं था।',
+  },
+  {
+    icon: '🔒',
+    title: 'संवेदनशील जानकारी साझा करना जोखिम भरा लगता है',
+    body: 'WhatsApp पर खाता नंबर भेजना या दस्तावेज़ बिना ताले की दराज़ में रखना आपके परिवार को असली जोखिम में डालता है।',
+  },
+  {
+    icon: '⏰',
+    title: 'नवीनीकरण की तारीख़ें निकल जाती हैं',
+    body: 'बीमा प्रीमियम, FD की परिपक्वता और PPF की समय-सीमाएँ साल में एक बार, अलग-अलग संस्थाओं में आती हैं — और एक चूक का मतलब बंद हो चुकी पॉलिसी हो सकता है।',
+  },
+];
+const problems = isHi ? problemsHi : problemsEn;
+const t = isHi
+  ? { h2: 'जब कुछ अप्रत्याशित हो, तब आपके परिवार को अंदाज़ा नहीं लगाना पड़ना चाहिए।', sub: 'ज़्यादातर परिवारों के पास अपनी वित्तीय संपत्तियों का कोई एक सुरक्षित, व्यवस्थित रिकॉर्ड नहीं होता।' }
+  : { h2: "When the unexpected happens, your family shouldn't be left guessing.", sub: 'Most families have no single, safe, organised record of their financial assets.' };
 ---
 <section class="bg-brand-bg py-24">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-5">
       <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-4 tracking-tight">
-        When the unexpected happens, your family shouldn't be left guessing.
+        {t.h2}
       </h2>
       <p class="text-brand-muted max-w-2xl mx-auto text-lg">
-        Most families have no single, safe, organised record of their financial assets.
+        {t.sub}
       </p>
     </div>
     <!-- Gold rule -->

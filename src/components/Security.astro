@@ -1,5 +1,13 @@
 ---
-const securityCards = [
+import type { Lang } from '../i18n/lang';
+import { localHref } from '../i18n/lang';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const isHi = lang === 'hi';
+const cardsEn = [
   { icon: '🔐', title: 'Scrambled Before It Is Stored', body: 'Asset details and attached documents are encrypted before they are stored, so they are never kept as plain text.' },
   { icon: '🪪', title: 'Checked on Every Request', body: 'Each request is checked, so your information opens only for you and the people you have shared it with.' },
   { icon: '🤝', title: 'Always Your Call', body: 'Choose who sees which asset, set an expiry if you like, and take access back whenever you want.' },
@@ -7,12 +15,31 @@ const securityCards = [
   { icon: '🔏', title: 'PIN & Biometric Lock', body: 'On your phone, you can require a PIN or fingerprint to open the app, even if someone else uses your phone.' },
   { icon: '🚫', title: 'No Selling, No Ads', body: 'We do not sell your data or show ads. A few trusted services each do one job, and you can see the list.' },
 ];
-const whoSees = [
+const whoEn = [
   { who: 'You', what: 'Everything you add' },
   { who: 'Family you share with', what: 'Only the assets you choose, with view or edit access' },
   { who: 'Nominees and co-owners', what: 'Only the assets they are named on' },
   { who: 'Other eKosha users', what: 'Nothing' },
 ];
+const cardsHi = [
+  { icon: '🔐', title: 'सहेजने से पहले स्क्रैम्बल', body: 'संपत्ति का ब्योरा और संलग्न दस्तावेज़ सहेजे जाने से पहले एन्क्रिप्ट किए जाते हैं, इसलिए वे कभी सादे पाठ के रूप में नहीं रखे जाते।' },
+  { icon: '🪪', title: 'हर अनुरोध पर जाँच', body: 'हर अनुरोध की जाँच होती है, इसलिए आपकी जानकारी केवल आपके लिए और उन लोगों के लिए खुलती है जिनके साथ आपने उसे साझा किया है।' },
+  { icon: '🤝', title: 'हमेशा आपका फ़ैसला', body: 'चुनें कि कौन-सी संपत्ति कौन देखे, चाहें तो समाप्ति की तारीख़ तय करें, और जब चाहें पहुँच वापस ले लें।' },
+  { icon: '📍', title: 'मुंबई में होस्ट', body: 'आपके खाते और संपत्तियों का डेटा भारत में Google Firebase पर रखा जाता है।' },
+  { icon: '🔏', title: 'PIN और बायोमेट्रिक लॉक', body: 'फ़ोन पर आप ऐप खोलने के लिए PIN या फ़िंगरप्रिंट ज़रूरी कर सकते हैं, भले ही आपका फ़ोन कोई और इस्तेमाल करे।' },
+  { icon: '🚫', title: 'न बिक्री, न विज्ञापन', body: 'हम आपका डेटा नहीं बेचते और विज्ञापन नहीं दिखाते। कुछ भरोसेमंद सेवाएँ एक-एक काम करती हैं, और आप उनकी सूची देख सकते हैं।' },
+];
+const whoHi = [
+  { who: 'आप', what: 'जो कुछ भी आप जोड़ते हैं' },
+  { who: 'आपके साझा किए परिवारजन', what: 'केवल वही संपत्तियाँ जो आप चुनें, देखने या बदलाव की अनुमति के साथ' },
+  { who: 'नॉमिनी और सह-स्वामी', what: 'केवल वे संपत्तियाँ जिनमें उनका नाम है' },
+  { who: 'eKosha के अन्य उपयोगकर्ता', what: 'कुछ नहीं' },
+];
+const securityCards = isHi ? cardsHi : cardsEn;
+const whoSees = isHi ? whoHi : whoEn;
+const t = isHi
+  ? { h2: 'आप तय करते हैं कौन क्या देखे। और कोई नहीं।', sub: 'आपके परिवार की वित्तीय जानकारी कई परतों में सुरक्षित रहती है: सहेजे जाने से पहले स्क्रैम्बल, हर अनुरोध पर जाँच, और केवल उन्हीं लोगों के साथ साझा जिन्हें आप चुनें।', caption: 'कौन क्या देख सकता है', colWho: 'कौन', colWhat: 'वे क्या देख सकते हैं', b1: 'एन्क्रिप्टेड', b2: 'मुंबई में होस्ट', b3: 'साझाकरण आपके नियंत्रण में', more: 'देखें हम आपकी जानकारी को कैसे सुरक्षित रखते हैं →' }
+  : { h2: 'You decide who sees what. Nobody else does.', sub: "Your family's financial information is protected in layers: scrambled before it is stored, checked on every request, and shared only with the people you choose.", caption: 'Who can see what', colWho: 'Who', colWhat: 'What they can see', b1: 'Encrypted', b2: 'Hosted in Mumbai', b3: 'You Control Sharing', more: 'See how we protect your information →' };
 ---
 <section id="security" class="bg-white py-24">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -20,21 +47,20 @@ const whoSees = [
       <!-- Left: trust content -->
       <div>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-3 tracking-tight">
-          You decide who sees what. Nobody else does.
+          {t.h2}
         </h2>
         <div class="w-14 h-1 bg-brand-gold rounded-full mb-6"></div>
         <p class="text-brand-muted text-lg leading-relaxed mb-8">
-          Your family's financial information is protected in layers: scrambled before it is
-          stored, checked on every request, and shared only with the people you choose.
+          {t.sub}
         </p>
         <!-- Who can see what -->
         <div class="rounded-xl border border-brand-navy/10 overflow-hidden mb-8">
           <table class="w-full text-sm">
-            <caption class="sr-only">Who can see what</caption>
+            <caption class="sr-only">{t.caption}</caption>
             <thead class="bg-brand-bg">
               <tr>
-                <th scope="col" class="text-left px-4 py-2.5 font-semibold text-brand-navy">Who</th>
-                <th scope="col" class="text-left px-4 py-2.5 font-semibold text-brand-navy">What they can see</th>
+                <th scope="col" class="text-left px-4 py-2.5 font-semibold text-brand-navy">{t.colWho}</th>
+                <th scope="col" class="text-left px-4 py-2.5 font-semibold text-brand-navy">{t.colWhat}</th>
               </tr>
             </thead>
             <tbody>
@@ -52,23 +78,23 @@ const whoSees = [
             <svg class="w-3.5 h-3.5 text-brand-goldInk shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
               <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
             </svg>
-            Encrypted
+            {t.b1}
           </span>
           <span class="inline-flex items-center gap-2 bg-brand-gold/10 text-brand-navy text-sm font-semibold px-4 py-2 rounded-full border border-brand-gold/25">
             <svg class="w-3.5 h-3.5 text-brand-goldInk shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
               <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
             </svg>
-            Hosted in Mumbai
+            {t.b2}
           </span>
           <span class="inline-flex items-center gap-2 bg-brand-navy/8 text-brand-navy text-sm font-semibold px-4 py-2 rounded-full border border-brand-navy/15">
             <svg class="w-3.5 h-3.5 text-brand-goldInk shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
               <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
             </svg>
-            You Control Sharing
+            {t.b3}
           </span>
         </div>
-        <a href="/security/" data-cta="security_learn_more" class="inline-flex items-center font-semibold text-brand-navy underline decoration-brand-gold decoration-2 underline-offset-4 hover:text-brand-goldInk transition-colors">
-          See how we protect your information →
+        <a href={localHref(lang, '/security/')} data-cta="security_learn_more" class="inline-flex items-center font-semibold text-brand-navy underline decoration-brand-gold decoration-2 underline-offset-4 hover:text-brand-goldInk transition-colors">
+          {t.more}
         </a>
       </div>
       <!-- Right: 2×3 cards -->

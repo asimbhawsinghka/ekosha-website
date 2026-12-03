@@ -1,5 +1,12 @@
 ---
-const steps = [
+import type { Lang } from '../i18n/lang';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const isHi = lang === 'hi';
+const stepsEn = [
   {
     num: '01',
     badgeBg: 'bg-brand-navy',
@@ -22,16 +29,42 @@ const steps = [
     body: 'When something unexpected happens, your family knows exactly what you own, where it is, and how to claim it — without scrambling.',
   },
 ];
+const stepsHi = [
+  {
+    num: '01',
+    badgeBg: 'bg-brand-navy',
+    badgeText: 'text-white',
+    title: 'अपनी संपत्तियाँ जोड़ें',
+    body: 'बैंक खाते, निवेश, अचल संपत्ति और बीमा हर एक कुछ ही मिनट में जोड़ें। सूची से अपनी शाखा या फंड स्कीम चुनें, या कोई दस्तावेज़ या स्टेटमेंट आयात करके पहले से भरा ब्योरा जाँच लें।',
+  },
+  {
+    num: '02',
+    badgeBg: 'bg-brand-gold',
+    badgeText: 'text-brand-navy',
+    title: 'तय करें कौन क्या देखे',
+    body: 'भरोसेमंद परिवारजनों को पूरे वॉल्ट या केवल चुनी हुई संपत्तियों तक पहुँच दें — देखने भर की या बदलाव की अनुमति, आपके नियंत्रण में।',
+  },
+  {
+    num: '03',
+    badgeBg: 'bg-brand-navy',
+    badgeText: 'text-white',
+    title: 'ज़रूरत के समय वे तैयार रहेंगे',
+    body: 'जब कुछ अप्रत्याशित हो, तब आपके परिवार को पता होगा कि आपके पास क्या है, वह कहाँ है और उसका दावा कैसे करना है — बिना भागदौड़ के।',
+  },
+];
+const steps = isHi ? stepsHi : stepsEn;
+const t = isHi
+  ? { h2: 'कुछ ही मिनट में शुरू करें', sub: 'eKosha हर परिवारजन के लिए सरल बनाया गया है, चाहे उन्हें तकनीक की कितनी भी जानकारी हो।' }
+  : { h2: 'Set Up in Minutes', sub: 'eKosha is designed to be simple for every family member, regardless of technical experience.' };
 ---
 <section id="how-it-works" class="bg-brand-bg py-24">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-5">
       <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-4 tracking-tight">
-        Set Up in Minutes
+        {t.h2}
       </h2>
       <p class="text-brand-muted max-w-2xl mx-auto text-lg">
-        eKosha is designed to be simple for every family member, regardless of
-        technical experience.
+        {t.sub}
       </p>
     </div>
     <!-- Gold rule -->
