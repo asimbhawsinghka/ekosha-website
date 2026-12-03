@@ -107,6 +107,41 @@ const structuredData = {
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content="eKosha — help your family stay financially prepared" />
 
+    <!-- Language detection. Runs before first paint, only on English pages that have a Hindi twin:
+         a visitor whose first supported browser language is Hindi is sent to the Hindi page, unless they
+         have chosen a language with the nav switcher (remembered in localStorage). Anything else stays
+         English. Crawlers send English, so indexing is unaffected. Hindi pages never redirect. -->
+    {alternates && !isHi && (
+      <script is:inline define:vars={{ hiPath: alternates.hi }}>
+        (function () {
+          try {
+            var saved = null;
+            try { saved = localStorage.getItem('ekosha_lang'); } catch (e) {}
+            if (saved === 'en' || saved === 'hi') {
+              if (saved === 'hi') location.replace(hiPath + location.search + location.hash);
+              return;
+            }
+            var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+            for (var i = 0; i < prefs.length; i++) {
+              var primary = String(prefs[i] || '').toLowerCase().split('-')[0];
+              if (primary === 'en') return;
+              if (primary === 'hi') { location.replace(hiPath + location.search + location.hash); return; }
+            }
+          } catch (e) {}
+        })();
+      </script>
+    )}
+    {alternates && (
+      <script is:inline>
+        // An explicit choice in the nav switcher beats the browser language from then on.
+        document.addEventListener('click', function (ev) {
+          var a = ev.target && ev.target.closest ? ev.target.closest('a[data-cta^="nav_language_switch"]') : null;
+          if (!a) return;
+          try { localStorage.setItem('ekosha_lang', (a.getAttribute('hreflang') || '').indexOf('hi') === 0 ? 'hi' : 'en'); } catch (e) {}
+        });
+      </script>
+    )}
+
     <!-- Inter font -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

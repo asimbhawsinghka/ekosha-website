@@ -188,6 +188,10 @@ Define as a local constant `const APP_URL = 'https://app.ekosha.co.in'` in each 
   Devanagari and looser Devanagari spacing). The sitemap integration emits hreflang alternates via its `i18n` option
   and omits `/hi/invite/` and `/hi/404/`. Netlify serves `/hi/404/` for unknown `/hi/*` paths (`netlify.toml`).
   The nav language switcher shows only when a page passes `altHref`; internal links use `localHref(lang, path)`.
+- **Language detection** (inline script in `Layout.astro`, English pages with a Hindi twin only): the first supported
+  language in `navigator.languages` decides — Hindi goes to `/hi/…` (query and hash kept), English or anything
+  unsupported stays English. A click on the nav switcher saves `ekosha_lang` in localStorage and beats the browser
+  language from then on. `/hi/…` pages and the blog never redirect. Crawlers send English, so indexing is unaffected.
 
 ### SEO
 - `Layout.astro` holds per-page `title`/`description`/`image`/`noindex` props, canonical URL,
