@@ -59,7 +59,7 @@ src/
     Nav.astro          # Sticky top nav
     Hero.astro         # Full-width hero with card mockup
     Problem.astro      # 4-card problem statement (incl. missed renewal dates)
-    Features.astro     # 13-card feature grid (id="features")
+    Features.astro     # 18-card feature grid (cards added from Dec 2026 use inline SVG icons, not emoji) (id="features")
     Reminders.astro    # Renewal reminders: use cases + notification/renewals-page mocks (id="reminders")
     HowItWorks.astro   # 3-step process (id="how-it-works")
     Security.astro     # "Your data, your control" section (id="security"): who-sees-what table + 6 cards, links to /security/

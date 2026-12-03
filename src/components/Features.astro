@@ -78,6 +78,36 @@ const features = [
     body: 'Attach the policy PDF, deed photo or statement to the asset it belongs to. Family you have shared the asset with can view it, so the proof sits next to the details.',
     badge: 'bg-brand-navy',
   },
+  {
+    svg: 'M10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 016-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 01-3.827-5.802',
+    title: 'Available in Hindi',
+    body: 'Switch the whole app to हिन्दी in Settings, so parents and family who prefer Hindi can follow every screen. Your own entries stay exactly as you wrote them.',
+    badge: 'bg-brand-navy',
+  },
+  {
+    svg: 'M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z',
+    title: 'Search Everything',
+    body: 'Type a bank or insurer name and find every related asset at once. Search runs on your device over what the app has already unlocked, so nothing you type is sent anywhere.',
+    badge: 'bg-brand-gold/20 border border-brand-gold/30',
+  },
+  {
+    svg: 'M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z',
+    title: 'Find Your Bank Branch',
+    body: 'Do not have the IFSC code to hand? Pick the bank, state, city and branch and eKosha fills in the code for you.',
+    badge: 'bg-brand-navy',
+  },
+  {
+    svg: 'M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5',
+    title: 'Find Your Fund Scheme',
+    body: 'Searching for a mutual fund by name fills in the fund house, scheme name, plan and option for you, so there is less to type and less to get wrong.',
+    badge: 'bg-brand-gold/20 border border-brand-gold/30',
+  },
+  {
+    svg: 'M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z',
+    title: 'Help When You Need It',
+    body: 'A plain-language Help page in the app answers common questions in English and Hindi, replays the quick tour, and lets you send us a message.',
+    badge: 'bg-brand-navy',
+  },
 ];
 ---
 <section id="features" class="bg-white py-24">
@@ -100,7 +130,11 @@ const features = [
       {features.map(f => (
         <div class="rounded-2xl p-6 bg-white border border-brand-navy/10 shadow-sm hover:shadow-md hover:border-brand-gold/40 transition-all duration-200">
           <div class={`w-12 h-12 rounded-xl ${f.badge} flex items-center justify-center mb-5 text-xl`}>
-            {f.icon}
+            {f.svg ? (
+              <svg class={`w-6 h-6 ${f.badge.startsWith('bg-brand-navy') ? 'text-brand-gold' : 'text-brand-navy'}`} fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d={f.svg} />
+              </svg>
+            ) : f.icon}
           </div>
           <h3 class="text-lg font-bold text-brand-navy mb-2">{f.title}</h3>
           <p class="text-brand-muted text-sm leading-relaxed">{f.body}</p>
