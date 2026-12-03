@@ -61,7 +61,37 @@ const APP_STORE_URL = 'https://apps.apple.com/app/id0000000000';
       }
     };
     if (/Android/.test(navigator.userAgent)) {
-      window.location.replace(isPlay ? window.__ekoshaStoreUrl(redirectUrl) : redirectUrl);
+      var target = isPlay ? window.__ekoshaStoreUrl(redirectUrl) : redirectUrl;
+      var destination = isPlay ? 'play_store' : 'web_app';
+      var redirected = false;
+      var go = function () {
+        if (redirected) return;
+        redirected = true;
+        window.location.replace(target);
+      };
+      // The redirect is not a click, so it must report its own app_handoff or
+      // Play Store traffic is invisible. Wait (briefly) for PostHog to load and
+      // flush the event with sendBeacon, then redirect regardless — a slow or
+      // blocked analytics script must never delay or break the redirect.
+      var waited = 0;
+      var tick = function () {
+        var ph = window.posthog;
+        if (window.__ekoshaTrackable && ph && ph.__loaded) {
+          try {
+            ph.capture(
+              'app_handoff',
+              { destination: destination, from_cta: 'invite_android_redirect', trigger: 'auto_redirect', path: window.location.pathname },
+              { transport: 'sendBeacon' }
+            );
+          } catch (e) { /* analytics must never block the redirect */ }
+          setTimeout(go, 150);
+          return;
+        }
+        waited += 50;
+        if (!window.__ekoshaTrackable || waited >= 1200) { go(); return; }
+        setTimeout(tick, 50);
+      };
+      tick();
     }
   </script>
   <Nav lang={lang} altHref={isHi ? '/invite/' : '/hi/invite/'} />
