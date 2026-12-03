@@ -13,7 +13,20 @@ const phHost = import.meta.env.PUBLIC_POSTHOG_HOST ?? (phKey ? '/ingest' : 'http
     /* eslint-disable -- PostHog's official minified snippet is intentionally ES5 */
     !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString()+" (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 
-    posthog.init(phKey, {
+    // Count real people on the real site only. Google's crawlers (Googlebot,
+    // the Play Store policy checker "PlayStore-Google", NotebookLM, …) execute
+    // JavaScript and were being counted as visitors, and deploy previews /
+    // netlify.app / localhost polluted the production project. When this is
+    // false PostHog is never initialised, so nothing is sent at all.
+    var ua = navigator.userAgent || '';
+    var looksLikeBot =
+      navigator.webdriver === true ||
+      !/^Mozilla\//.test(ua) ||
+      /bot|crawl|spider|slurp|lighthouse|headless|preview|google-|playstore|notebooklm|facebookexternalhit|whatsapp|telegram|curl|wget|python|scrapy|pingdom|uptime/i.test(ua);
+    var onProductionHost = /^(www\.)?ekosha\.co\.in$/.test(window.location.hostname);
+    window.__ekoshaTrackable = !looksLikeBot && onProductionHost;
+
+    if (window.__ekoshaTrackable) posthog.init(phKey, {
       api_host: phHost,
       // localStorage+cookie so the anonymous id is stored in a cookie scoped to
       // the root domain (.ekosha.co.in) and shared with the app at
@@ -38,6 +51,9 @@ const phHost = import.meta.env.PUBLIC_POSTHOG_HOST ?? (phKey ? '/ingest' : 'http
     // Hosts that represent leaving the marketing site FOR the product. A click
     // that resolves to one of these is a first-class conversion (app_handoff),
     // distinct from internal navigation to the /invite interstitial.
+    // `destination` is one of: web_app | play_store | app_store. Android visitors
+    // on /invite/ are redirected to Play without a click; that page reports its
+    // own app_handoff {destination: 'play_store', trigger: 'auto_redirect'}.
     var HANDOFF_HOSTS = {
       'app.ekosha.co.in': 'web_app',
       'play.google.com': 'play_store',
@@ -56,7 +72,7 @@ const phHost = import.meta.env.PUBLIC_POSTHOG_HOST ?? (phKey ? '/ingest' : 'http
       }
     }
 
-    document.addEventListener('click', function(event) {
+    function onLinkActivated(event) {
       if (!(event.target instanceof Element)) return;
 
       var cta = event.target.closest('[data-cta]');
@@ -78,6 +94,7 @@ const phHost = import.meta.env.PUBLIC_POSTHOG_HOST ?? (phKey ? '/ingest' : 'http
           posthog.capture('app_handoff', {
             destination: destination,
             from_cta: cta ? cta.getAttribute('data-cta') : null,
+            trigger: 'click',
             path: window.location.pathname,
           });
         }
@@ -89,7 +106,11 @@ const phHost = import.meta.env.PUBLIC_POSTHOG_HOST ?? (phKey ? '/ingest' : 'http
           plan: toggle.id === 'pricing-annual-btn' ? 'annual' : 'monthly',
         });
       }
-    });
+    }
+    // `click` is the normal tap/left-click; `auxclick` is middle-click (open in
+    // a new tab), which does not fire `click` and was silently missed before.
+    document.addEventListener('click', onLinkActivated);
+    document.addEventListener('auxclick', onLinkActivated);
 
     // FAQ opens — a high-intent signal of what visitors want answered. Native
     // <details> emit a non-bubbling 'toggle' event, so listen in the capture
