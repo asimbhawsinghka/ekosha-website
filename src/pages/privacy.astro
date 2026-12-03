@@ -4,10 +4,11 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 ---
 <Layout
+  alternates={{ en: '/privacy/', hi: '/hi/privacy/' }}
   title="Privacy Policy — eKosha"
   description="Learn how eKosha collects, uses and protects your personal information in accordance with the DPDP Act 2023."
 >
-  <Nav />
+  <Nav altHref="/hi/privacy/" />
   <main class="max-w-3xl mx-auto px-6 py-24">
     <h1 class="text-3xl sm:text-4xl font-bold text-brand-navy mb-2">Privacy Policy</h1>
     <p class="text-brand-muted mb-1 text-sm">Last updated: November 24, 2026</p>

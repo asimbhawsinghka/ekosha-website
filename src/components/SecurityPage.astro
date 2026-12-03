@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Nav from './Nav.astro';
 import Footer from './Footer.astro';
 import type { Lang } from '../i18n/lang';
+import { localHref } from '../i18n/lang';
 
 interface Props {
   lang?: Lang;
@@ -61,18 +62,18 @@ const t = isHi
       layersH: 'कई परतों में सुरक्षित',
       whereH: 'आपका डेटा कहाँ रहता है',
       whereA: 'आपके खाते और संपत्तियों का डेटा भारत के ', whereB: 'मुंबई', whereC: ' में Google Firebase पर रखा जाता है। नीचे सूचीबद्ध कुछ सहायक सेवाएँ सीमित डेटा कहीं और प्रोसेस करती हैं। हर एक का स्थान ',
-      whereLink: 'गोपनीयता नीति', whereD: ' (अंग्रेज़ी में) में दिया गया है।',
+      whereLink: 'गोपनीयता नीति', whereD: ' में दिया गया है।',
       noSellH: 'न बिक्री, न विज्ञापन, कुछ भरोसेमंद सहायक',
       noSellP: 'हम आपका डेटा नहीं बेचते और कोई विज्ञापन नहीं दिखाते। नीचे की हर सेवा केवल एक काम करती है।',
       yourCallH: 'हमेशा आपका फ़ैसला',
       c1: 'केवल वही संपत्तियाँ साझा करें जो आप चुनें, देखने या बदलाव की अनुमति के साथ।',
       c2: 'चाहें तो समाप्ति की तारीख़ तय करें, और जब चाहें पहुँच हटा दें।',
       c3: 'सेटिंग्स में एनालिटिक्स और AI दस्तावेज़ पढ़ना चालू या बंद करें।',
-      c4: 'किसी भी समय अपना खाता हटाएँ। ', c4link: 'देखें क्या हटाया जाता है', c4end: ' (अंग्रेज़ी में)।',
+      c4: 'किसी भी समय अपना खाता हटाएँ। ', c4link: 'देखें क्या हटाया जाता है', c4end: '।',
       techH: 'तकनीकी रुचि रखने वालों के लिए',
       techP: 'संपत्ति का ब्योरा, शीर्षक और संलग्न दस्तावेज़ सहेजे जाने से पहले AES-256 से एन्क्रिप्ट किए जाते हैं, और संपर्क विवरण अलग से सुरक्षित रखे जाते हैं। सुरक्षा नियम हर अनुरोध पर साइन-इन उपयोगकर्ता की जाँच करते हैं।',
       qH: 'सवाल हैं?',
-      q1: 'लिखें ', q2: ', या पढ़ें ', q3: 'गोपनीयता नीति', q4: ' और ', q5: 'सेवा की शर्तें', q6: ' (दोनों अंग्रेज़ी में)।',
+      q1: 'लिखें ', q2: ', या पढ़ें ', q3: 'गोपनीयता नीति', q4: ' और ', q5: 'सेवा की शर्तें', q6: '।',
     }
   : {
       title: 'Security & Privacy — eKosha',
@@ -139,11 +140,11 @@ const t = isHi
       <h2 class="text-xl font-semibold text-brand-navy mb-3">{t.whereH}</h2>
       <p class="text-brand-text leading-relaxed">
         {isHi ? (
-          <>{t.whereA}<strong>{t.whereB}</strong>{t.whereC}<a href="/privacy/" class="text-brand-goldInk underline">{t.whereLink}</a>{t.whereD}</>
+          <>{t.whereA}<strong>{t.whereB}</strong>{t.whereC}<a href={localHref(lang, '/privacy/')} class="text-brand-goldInk underline">{t.whereLink}</a>{t.whereD}</>
         ) : (
           <>Your account and asset data is stored on Google Firebase in <strong>Mumbai, India</strong>.
           A few supporting services, listed below, process limited data elsewhere. The{' '}
-          <a href="/privacy/" class="text-brand-goldInk underline">Privacy Policy</a> gives the location of each.</>
+          <a href={localHref(lang, '/privacy/')} class="text-brand-goldInk underline">Privacy Policy</a> gives the location of each.</>
         )}
       </p>
     </section>
@@ -166,7 +167,7 @@ const t = isHi
         <li class="flex gap-2"><span class="text-brand-goldInk font-bold shrink-0">·</span><span>{t.c1}</span></li>
         <li class="flex gap-2"><span class="text-brand-goldInk font-bold shrink-0">·</span><span>{t.c2}</span></li>
         <li class="flex gap-2"><span class="text-brand-goldInk font-bold shrink-0">·</span><span>{t.c3}</span></li>
-        <li class="flex gap-2"><span class="text-brand-goldInk font-bold shrink-0">·</span><span>{t.c4}<a href="/delete-account/" class="text-brand-goldInk underline">{t.c4link}</a>{t.c4end}</span></li>
+        <li class="flex gap-2"><span class="text-brand-goldInk font-bold shrink-0">·</span><span>{t.c4}<a href={localHref(lang, '/delete-account/')} class="text-brand-goldInk underline">{t.c4link}</a>{t.c4end}</span></li>
       </ul>
     </section>
 
@@ -181,11 +182,11 @@ const t = isHi
       <h2 class="text-xl font-semibold text-brand-navy mb-3">{t.qH}</h2>
       <p class="text-brand-text leading-relaxed">
         {isHi ? (
-          <>{t.q1}<a href="mailto:privacy@ekosha.co.in" class="text-brand-goldInk underline">privacy@ekosha.co.in</a>{t.q2}<a href="/privacy/" class="text-brand-goldInk underline">{t.q3}</a>{t.q4}<a href="/terms/" class="text-brand-goldInk underline">{t.q5}</a>{t.q6}</>
+          <>{t.q1}<a href="mailto:privacy@ekosha.co.in" class="text-brand-goldInk underline">privacy@ekosha.co.in</a>{t.q2}<a href={localHref(lang, '/privacy/')} class="text-brand-goldInk underline">{t.q3}</a>{t.q4}<a href={localHref(lang, '/terms/')} class="text-brand-goldInk underline">{t.q5}</a>{t.q6}</>
         ) : (
           <>Write to <a href="mailto:privacy@ekosha.co.in" class="text-brand-goldInk underline">privacy@ekosha.co.in</a>,
-          or read the <a href="/privacy/" class="text-brand-goldInk underline">Privacy Policy</a> and
-          <a href="/terms/" class="text-brand-goldInk underline">Terms of Service</a>.</>
+          or read the <a href={localHref(lang, '/privacy/')} class="text-brand-goldInk underline">Privacy Policy</a> and
+          <a href={localHref(lang, '/terms/')} class="text-brand-goldInk underline">Terms of Service</a>.</>
         )}
       </p>
     </section>

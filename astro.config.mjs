@@ -15,7 +15,7 @@ export default defineConfig({
       // out of the sitemap so Search Console is not told to crawl them.
       filter: (page) => {
         const path = new URL(page).pathname;
-        if (path === '/404/' || path === '/404' || path === '/invite/') return false;
+        if (['/404/', '/404', '/invite/', '/hi/404/', '/hi/invite/'].includes(path)) return false;
         const tag = path.match(/^\/blog\/tag\/([^/]+)\/?$/);
         return !(tag && thinTags.has(tag[1]));
       },

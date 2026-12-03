@@ -1,5 +1,6 @@
 ---
 import type { Lang } from '../i18n/lang';
+import { localHref } from '../i18n/lang';
 
 interface Props {
   lang?: Lang;
@@ -101,7 +102,7 @@ const t = isHi
         <!-- CTAs -->
         <div class="flex flex-col sm:flex-row gap-4 mb-8">
           <a
-            href="/invite/"
+            href={localHref(lang, '/invite/')}
             data-cta="hero_get_started"
             class="inline-flex items-center justify-center bg-brand-gold text-brand-navy font-bold px-7 py-3.5 rounded-xl hover:bg-opacity-90 transition-all shadow-lg text-base"
           >

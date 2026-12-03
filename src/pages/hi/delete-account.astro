@@ -1,0 +1,100 @@
+---
+// Hindi draft of /delete-account/. Keep in step with the English page; the English version governs.
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import HindiLegalNotice from '../../components/HindiLegalNotice.astro';
+
+const dot = 'text-brand-goldInk font-bold shrink-0';
+const cell = 'px-4 py-2 border border-brand-navy/10';
+const rows = [
+  ['आपकी प्रोफ़ाइल और पहचान (नाम, ईमेल, फ़ोन, जन्म तिथि)', 'स्थायी रूप से हटा दी जाती है'],
+  ['आपकी संपत्तियाँ, सह-स्वामी और नॉमिनी', 'स्थायी रूप से हटा दी जाती हैं'],
+  ['आपके बनाए गए और आपको किए गए साझाकरण', 'स्थायी रूप से हटा दिए जाते हैं, और आप दूसरों के वॉल्ट से हटा दिए जाते हैं'],
+  ['आपके सहेजे संपर्क, नोटिफ़िकेशन और ऐप के अंदर की गतिविधि', 'स्थायी रूप से हटा दी जाती है'],
+  ['आपका सब्सक्रिप्शन और साइन-इन क्रेडेंशियल', 'स्थायी रूप से हटा दिए जाते हैं'],
+  ['सहमति के रिकॉर्ड', 'DPDP अधिनियम 2023 की आवश्यकता के अनुसार <strong>7 वर्ष</strong> तक रखे जाते हैं (कानूनी होल्ड)'],
+  ['प्रोमो-कोड उपयोग और ईमेल अनसब्सक्राइब की पसंद', 'दुरुपयोग रोकने और पहले की गई अनसब्सक्राइब पसंद का सम्मान करने के लिए <strong>गुमनाम</strong> रूप में (बिना किसी व्यक्तिगत डेटा के) रखे जाते हैं'],
+];
+---
+<Layout
+  lang="hi"
+  title="अपना खाता हटाएँ — eKosha"
+  description="अपना eKosha खाता कैसे हटाएँ, और DPDP अधिनियम 2023 के अनुसार ठीक-ठीक कौन-सा डेटा हटाया या रखा जाता है।"
+  alternates={{ en: '/delete-account/', hi: '/hi/delete-account/' }}
+>
+  <Nav lang="hi" altHref="/delete-account/" />
+  <main class="max-w-3xl mx-auto px-6 py-24">
+    <h1 class="text-3xl sm:text-4xl font-bold text-brand-navy mb-2">अपना खाता हटाएँ</h1>
+    <p class="text-brand-muted mb-6 text-sm">अंतिम अपडेट: 4 जुलाई 2026</p>
+    <HindiLegalNotice enHref="/delete-account/" />
+
+    <section class="mb-10">
+      <p class="text-brand-text leading-relaxed">
+        आप किसी भी समय सीधे ऐप से अपना eKosha खाता और उसका डेटा हटा सकते हैं।
+        यह पृष्ठ बताता है कि यह कैसे करें, 30 दिनों की छूट अवधि में क्या होता है, और ठीक-ठीक कौन-सा डेटा हटाया जाता है और कौन-सा रखा जाता है (और क्यों)।
+      </p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-xl font-semibold text-brand-navy mb-3">1. अपना खाता कैसे हटाएँ (ऐप में)</h2>
+      <ol class="list-decimal list-inside space-y-2 text-brand-text text-sm leading-relaxed">
+        <li>eKosha ऐप खोलें और साइन इन करें।</li>
+        <li><strong>सेटिंग्स</strong> में जाएँ और (खाता अनुभाग के अंतर्गत) <strong>खाता हटाएँ</strong> पर टैप करें।</li>
+        <li>चेतावनी पढ़ें और <strong>खाता हटाने की योजना बनाएँ</strong> पर टैप करें।</li>
+        <li>अपना पासवर्ड दोबारा डालकर (या आपके साइन-इन के तरीके के अनुसार Google से दोबारा सत्यापित करके) अपनी पहचान की पुष्टि करें।</li>
+      </ol>
+      <p class="text-brand-text text-sm mt-3 leading-relaxed">
+        ऐप Android पर और वेब पर
+        <a href="https://app.ekosha.co.in" class="text-brand-goldInk underline">app.ekosha.co.in</a> पर उपलब्ध है।
+      </p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-xl font-semibold text-brand-navy mb-3">2. इसके बाद क्या होता है</h2>
+      <ul class="space-y-2 text-sm text-brand-text">
+        <li class="flex gap-2"><span class={dot}>·</span><span>आपका खाता <strong>30 दिनों की छूट अवधि</strong> के बाद स्थायी रूप से हटाने के लिए निर्धारित हो जाता है।</span></li>
+        <li class="flex gap-2"><span class={dot}>·</span><span>आप तुरंत साइन आउट हो जाते हैं। <strong>रद्द करने के लिए</strong> 30 दिनों के अंदर बस दोबारा लॉग इन करें — आप सीधे उस स्क्रीन पर पहुँचेंगे जहाँ हटाना रद्द किया जा सकता है।</span></li>
+        <li class="flex gap-2"><span class={dot}>·</span><span>30 दिन बीतने पर हटाना अपने-आप चलता है और <strong>वापस नहीं किया जा सकता</strong>।</span></li>
+      </ul>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-xl font-semibold text-brand-navy mb-3">3. क्या हटाया जाता है और क्या रखा जाता है</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-brand-text border-collapse">
+          <thead>
+            <tr class="bg-brand-bg">
+              <th class="text-left px-4 py-2 font-semibold text-brand-navy border border-brand-navy/10">डेटा</th>
+              <th class="text-left px-4 py-2 font-semibold text-brand-navy border border-brand-navy/10">हटाने पर क्या होता है</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r, i) => (
+              <tr class={i % 2 ? 'bg-brand-bg/50' : ''}>
+                <td class={cell}>{r[0]}</td>
+                <td class={cell} set:html={r[1]} />
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="text-brand-text text-sm mt-3 leading-relaxed">
+        रखी गई चीज़ों में या तो कोई व्यक्तिगत डेटा नहीं होता, या वे केवल वहीं रखी जाती हैं जहाँ कानून इसकी माँग करता है।
+        पूरे विवरण के लिए हमारी <a href="/hi/privacy/" class="text-brand-goldInk underline">गोपनीयता नीति</a> देखें।
+      </p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-xl font-semibold text-brand-navy mb-3">4. ऐप नहीं खुल रहा?</h2>
+      <p class="text-brand-text leading-relaxed">
+        यदि आप अब साइन इन नहीं कर पा रहे हैं, तब भी आप ईमेल से अपना खाता और व्यक्तिगत डेटा हटाने का अनुरोध कर सकते हैं। हमारे शिकायत निवारण अधिकारी से
+        <a href="mailto:grievance@ekosha.co.in" class="text-brand-goldInk underline">grievance@ekosha.co.in</a>
+        पर संपर्क करें या
+        <a href="mailto:privacy@ekosha.co.in" class="text-brand-goldInk underline">privacy@ekosha.co.in</a>
+        पर लिखें। हम आपका अनुरोध मिलने के <strong>30 दिनों</strong> के भीतर उत्तर देते हैं।
+      </p>
+    </section>
+  </main>
+  <Footer lang="hi" />
+</Layout>
