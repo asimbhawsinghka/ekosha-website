@@ -249,6 +249,13 @@ const APP_STORE_URL = 'https://apps.apple.com/app/id0000000000';
     if (isIOS) {
       document.getElementById('default-block').classList.add('hidden');
       document.getElementById('ios-block').classList.remove('hidden');
+      // iOS has no store listing: these Add-to-Home-Screen steps ARE the iOS
+      // install funnel, so record that they were shown.
+      if (window.__ekoshaTrackable && window.posthog) {
+        window.posthog.capture('ios_install_instructions_viewed', {
+          path: window.location.pathname,
+        });
+      }
     }
   </script>
 </Layout>

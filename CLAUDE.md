@@ -152,7 +152,9 @@ Define as a local constant `const APP_URL = 'https://app.ekosha.co.in'` in each 
 - **Identity:** `persistence: 'localStorage+cookie'` with `cross_subdomain_cookie` shares the
   anonymous id via a first-party cookie on `.ekosha.co.in`, so the journey links to the web app
   at `app.ekosha.co.in`. `person_profiles: 'identified_only'` (anonymous visitors don't create
-  person profiles), `respect_dnt`, autocapture and session recording **off** (minimal footprint).
+  person profiles), `respect_dnt`, autocapture and session recording **off** (minimal footprint); click/scroll
+  **heatmaps on** (`enable_heatmaps` — positions only, no text/inputs). A `site_language`
+  super-property (`en`/`hi`, from `<html lang>`) splits website activity by language.
 - Tracks automatic `$pageview` plus `cta_click` (any anchor with a `data-cta` attribute) and
   `pricing_billing_toggle`, via a single delegated listener in `Analytics.astro`. When adding a
   new app-bound CTA, give it a `data-cta="<name>"` attribute.
@@ -162,7 +164,9 @@ Define as a local constant `const APP_URL = 'https://app.ekosha.co.in'` in each 
   from internal `/invite` navigation; `faq_opened {question, path}` on opening a FAQ `<details>`
   (labelled via `data-faq` in `FAQ.astro`); `section_viewed {section, path}` once per page when a
   homepage section (`features`/`reminders`/`how-it-works`/`security`/`pricing`/`faq`) scrolls into view;
-  `scroll_depth {percent, path}` at the 25/50/75/100% milestones. Attribution (UTM source/medium/
+  `scroll_depth {percent, path}` at the 25/50/75/100% milestones;
+  `ios_install_instructions_viewed {path}` when `/invite/` shows iOS visitors the Add-to-Home-Screen
+  steps (the iOS install funnel). Campaign links follow the UTM naming guide in `README.md`. Attribution (UTM source/medium/
   campaign, referrer, geo) is captured automatically by PostHog on `$pageview` and surfaces as
   `$initial_*` person properties once a visitor later identifies in the app via the shared
   `.ekosha.co.in` cookie — no extra website code needed.
