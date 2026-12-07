@@ -36,9 +36,12 @@ const phHost = import.meta.env.PUBLIC_POSTHOG_HOST ?? (phKey ? '/ingest' : 'http
       person_profiles: 'identified_only',
       respect_dnt: true,
       // Minimal footprint in the shared PROD project: only $pageview + the
-      // explicit events below. Can flip to true later for heatmaps.
+      // explicit events below (no autocaptured clicks/inputs).
       autocapture: false,
       capture_pageview: true,
+      // Click/scroll heatmaps (PostHog toolbar → Heatmaps). Positions only —
+      // no element text or input values — and independent of autocapture.
+      enable_heatmaps: true,
       disable_session_recording: true,
       disable_surveys: true,
     });
@@ -47,6 +50,11 @@ const phHost = import.meta.env.PUBLIC_POSTHOG_HOST ?? (phKey ? '/ingest' : 'http
     // surfaces within the shared PROD project. Two orthogonal axes, matching the
     // app: surface = product area, platform = runtime. Website is always web.
     posthog.register({ surface: 'marketing-website', platform: 'web' });
+    // Page language (`en` / `hi`) from <html lang="en-IN|hi-IN">, so website
+    // activity splits by language like the app's `app_language`.
+    posthog.register({
+      site_language: (document.documentElement.lang || 'en').slice(0, 2).toLowerCase(),
+    });
 
     // Hosts that represent leaving the marketing site FOR the product. A click
     // that resolves to one of these is a first-class conversion (app_handoff),
