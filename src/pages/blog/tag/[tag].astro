@@ -32,8 +32,8 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft && data.tag
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 
-const title = `“${tag}” Articles — The eKosha Blog`;
-const description = `Articles tagged “${tag}” on the eKosha blog — practical, calm guidance on organising your family's finances.`;
+const title = `“${tag}” Articles | The eKosha Blog`;
+const description = `Articles tagged “${tag}” on the eKosha blog, with practical guidance on organising your family's finances.`;
 ---
 <Layout title={title} description={description} noindex={posts.length < MIN_POSTS_FOR_INDEXABLE_TAG}>
   <Nav />

@@ -1,112 +1,96 @@
 ---
 title: "If something happened to you tomorrow, would your family know what you own?"
-description: "Most families keep their financial life in one person's head. Here's why that quietly puts everyone at risk — and a simple, 15-minute way to make sure your family is prepared."
+description: "In most families one person keeps track of the money, mostly from memory. Here is why that is a problem for everyone else, and a 15-minute way to fix it."
 pubDate: 2026-07-01
 author: "eKosha Team"
 tags: ["Preparedness", "Family Finance"]
 heroImage: "../../assets/blog/if-something-happened-tomorrow-hero.png"
-heroImageAlt: "eKosha article cover — if something happened to you tomorrow, would your family know what you own?"
+heroImageAlt: "eKosha article cover: if something happened to you tomorrow, would your family know what you own?"
 draft: false
 ---
 
-It's not a comfortable question, and that's exactly why most of us never sit with
-it. But it's worth a quiet moment: if you weren't around to explain things
-tomorrow, would the people you love actually know what you own?
+Most of us avoid this question. Try answering it anyway: if you weren't around to
+explain things tomorrow, would your family know what you own?
 
-Not in a dramatic sense. Just practically. Which banks hold your accounts. Whether
-that old insurance policy is still active. The name of the mutual fund you started
-years ago and quietly forgot. Where the property papers are. Who the nominee is —
-and whether it's still the right person.
+We mean the practical details. Which banks hold your accounts. Whether that old
+insurance policy is still active. The name of the mutual fund you started years ago.
+Where the property papers are, and who the nominee is on each thing.
 
-For most families, the honest answer is: *not really.* And that gap isn't a sign
-of carelessness. It's just how financial lives tend to grow — one account, one
-policy, one app at a time, over many years.
+For most families the answer is "not really". That isn't carelessness. Accounts and
+policies pile up over the years, usually without anyone writing them down in one
+place.
 
-## The problem isn't money. It's memory.
+## One person usually holds it all
 
-Here's the pattern we see again and again. In most households, one person handles
-the money. They know where everything is, more or less. It all lives in their
-head, backed up by a drawer of papers and a few remembered passwords.
+In most households one person handles the money. They know roughly where everything
+is, and it lives in their head, a drawer of papers and a few remembered passwords.
 
-That works — right up until it doesn't. If that one person is suddenly unavailable,
-even for a while, the rest of the family is left guessing. Not because anything was
-hidden, but because the knowledge was never written down anywhere the family could
-reach.
+That works while that person is around. If they are ill or away, even for a few
+weeks, the rest of the family has to guess. Nothing was hidden. It was just never
+written down anywhere the family could reach.
 
-This is the quiet risk in a lot of Indian households: the financial picture depends
-entirely on a single person's memory. Everyone assumes someone else "probably
-knows." Often, nobody does.
+Everyone tends to assume someone else "probably knows". Often, nobody does.
 
 ![On the left, financial documents scattered across drawers, lockers, emails and apps; on the right, the same information neatly organised in eKosha.](../../assets/blog/scattered-vs-organised.png)
 
-## A familiar scene
+## What it looks like in practice
 
-Picture a family a few months after an unexpected illness. There's no shortage of
-love or willingness to help — but there is a scramble. Was there a second bank
-account somewhere? A term insurance policy someone vaguely remembers being
-mentioned? Which of these fixed deposits have matured? Is there a nominee on the
-demat account, or not?
+Say a family is dealing with an unexpected illness. Everyone wants to help, but
+they keep running into questions. Was there a second bank account? Did someone
+mention a term insurance policy once? Which fixed deposits have matured, and is
+there a nominee on the demat account?
 
-Every one of these questions has an answer. The money exists. The policies are
-real. The trouble is that the *information* is scattered — a passbook in one drawer,
-a policy document in an old email, an investment inside an app nobody else can open.
+All of these questions have answers. The trouble is that the information is spread
+out: a passbook in one drawer, a policy document in an old email, an investment in
+an app nobody else can open.
 
-The result is stress layered on top of an already hard time, and sometimes real
-value that goes unclaimed simply because no one knew it was there.
+That adds stress at a bad time. Sometimes money goes unclaimed because nobody knew
+the account existed.
 
-## What "being prepared" actually means
+## What being prepared means
 
-Financial preparedness isn't about having more money, or about complicated planning.
-It's simpler and more human than that. It comes down to three things:
+Preparedness has nothing to do with having more money or a complicated plan. You
+need a list of what your family owns, with enough detail beside each item to find
+it, and at least one other person who knows where that list is.
 
-- **Knowing what exists** — a complete list of what your family owns.
-- **Knowing where it lives** — which institution, which account, which folder.
-- **Knowing who should know** — the family members who can find it when needed.
-
-That's it. When those three things are true, your family isn't left guessing. They
-know what's there, where to look, and what to do next. That knowledge is what turns
-a frightening, disorganised moment into a manageable one.
+When that is in place, your family doesn't have to guess. They can look things up
+and get on with what needs doing.
 
 ## A 15-minute preparedness check
 
-You don't need a lawyer or a spreadsheet to start. You need about fifteen minutes
-and a willingness to write things down.
+You don't need a lawyer or a spreadsheet to start, just about fifteen minutes.
 
 ![A four-step checklist: list what you own, note where it lives, name who should know, and keep it current.](../../assets/blog/preparedness-checklist.png)
 
 1. **List what you own.** Bank accounts, fixed deposits, insurance policies, mutual
-   funds and shares, provident funds, property, lockers. Don't worry about being
-   perfect — start with what you can remember and add to it over time.
-2. **Note where it lives.** For each one, jot down the institution and enough detail
-   that someone could actually locate it. A policy number. A bank and branch. The
+   funds and shares, provident funds, property, lockers. Start with what you
+   remember. You can add the rest later.
+2. **Note where it lives.** For each item, write down the institution and enough
+   detail for someone else to find it: a policy number, or a bank and branch, or the
    app it's held in.
-3. **Name who should know.** Decide who in your family should be able to find this
-   information, and make sure the nominees on each asset are current and correct.
-4. **Keep it current.** Revisit it when something changes — a new account, a closed
-   policy, a new nominee. Preparedness is a habit, not a one-time task.
+3. **Name who should know.** Decide who in your family should be able to find this,
+   and check that the nominee on each asset is still correct.
+4. **Keep it current.** Update the list when you open an account, close a policy or
+   change a nominee.
 
-Even doing just the first step puts your family in a far better position than most.
+Even the first step puts your family ahead of most.
 
 ## Where eKosha fits
 
-We built eKosha to make this easy to do — and easy to keep doing. It's a private,
-encrypted place to organise exactly this kind of information, so it doesn't have to
-live in one person's memory.
+We built eKosha so this list has somewhere to live other than one person's memory.
+It's a private, encrypted place to keep it, and to keep it up to date.
 
 With eKosha today, you can:
 
-- **Record what you own** across the asset types Indian families actually hold —
-  bank accounts, deposits, insurance, mutual funds and shares, gold, property,
-  provident and pension funds, small savings and lockers.
-- **Set nominees and co-owners** on each asset, so the right people know what exists
-  and what's meant for them.
-- **Share securely** with the family members you trust — you decide who sees what,
-  with view-only or edit access, and you can change it any time.
+- **Record what you own** across the asset types Indian families hold: bank
+  accounts, deposits, insurance, mutual funds and shares, gold, property, provident
+  and pension funds, small savings and lockers.
+- **Add nominees and co-owners** to each asset, so the right people know what
+  exists and what is meant for them.
+- **Share with family you trust.** You decide who sees each asset and whether they
+  can edit it, and you can change that at any time.
 
-Everything is encrypted, and access stays firmly in your control. eKosha isn't there
-to manage your money or tell you what to do with it. It's there to make sure the
-people you love are never left in the dark.
+Everything is encrypted and access stays with you. eKosha doesn't manage your money
+or give advice. It keeps the information your family would need in one place.
 
-You can start for free, add a few assets, and set your first nominee in a few
-minutes. It's a small step — and it's the kind that your family will be quietly
-grateful for, long after you've forgotten you took it.
+You can start for free and add your first few assets and a nominee in a few minutes.

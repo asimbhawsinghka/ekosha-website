@@ -1,23 +1,22 @@
 ---
 title: "A Nominee on Every Asset: A Yearly Check"
-description: "Bank accounts, deposits, insurance, mutual funds, PPF, lockers — each can have a nominee. Here is how to check every one once a year, and what to fix when something has changed."
+description: "Bank accounts, deposits, insurance, mutual funds, PPF and lockers can each have a nominee. How to check them all once a year, and what to fix when something has changed."
 pubDate: 2026-11-04
 author: "eKosha Team"
 tags: ["Nominees", "Checklist", "Family Finance"]
 heroImage: "../../assets/blog/nominee-on-every-asset-yearly-check-hero.png"
-heroImageAlt: "eKosha article cover — a nominee on every asset: a yearly check"
+heroImageAlt: "eKosha article cover: a nominee on every asset: a yearly check"
 draft: false
 ---
 
 Naming a nominee takes a few minutes, usually when you open an account or buy a
 policy. After that, almost nobody looks at it again.
 
-That is the problem. A nomination made in 2012 does not know that you have since
-married, had children, lost a parent or fallen out with a sibling. It stays exactly
-as you wrote it, and it is the name your bank, insurer or fund house will go by.
+A nomination made in 2012 doesn't change because you have since married, had
+children or lost a parent. Your bank, insurer or fund house will still go by the
+name on the form.
 
-A short check once a year, on every asset that allows a nominee, is one of the most
-useful things you can do for your family. Here is how.
+So check every asset that allows a nominee once a year. Here is how.
 
 ## First, what a nominee does (and does not do)
 
@@ -89,6 +88,5 @@ eKosha records who you intend to nominate, so your family knows. It does not rep
 the nomination on the institution's own records. When you change a nominee in eKosha,
 change it with the bank, insurer or fund house too, and the two will match.
 
-Once a year, go through your assets, check each nominee, and fix what has changed. It
-takes about an hour, and it is one of the few things that can make a hard time easier
-for the people you love.
+The yearly check takes about an hour. Most years you'll find nothing to change, and
+that's fine.

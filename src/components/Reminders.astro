@@ -15,7 +15,7 @@ const useCasesEn = [
   {
     icon: '🛡️',
     title: 'Insurance premium due',
-    body: 'Health and life premiums come around once a year and are easy to miss. A missed premium can mean a lapsed policy — usually discovered only when a claim is needed.',
+    body: 'Health and life premiums come around once a year and are easy to miss. If one is missed the policy can lapse, and families often find out only when they try to claim.',
   },
   {
     icon: '📅',
@@ -25,12 +25,12 @@ const useCasesEn = [
   {
     icon: '🏦',
     title: 'Fixed deposit maturity',
-    body: 'Decide whether to renew or withdraw while you still have options — not after the bank has auto-renewed at a lower rate.',
+    body: 'Decide whether to renew or withdraw before the maturity date, not after the bank has auto-renewed it at a lower rate.',
   },
   {
     icon: '🌱',
     title: 'PPF, provident fund & small savings',
-    body: 'Long-term accounts mature quietly, years after they were opened. A reminder keeps them from being forgotten.',
+    body: 'These accounts mature years after they were opened, long after anyone remembers the date.',
   },
   {
     icon: '👨‍👩‍👧',
@@ -42,30 +42,30 @@ const useCasesEn = [
 const stepsEn = [
   { when: '7 days before', note: 'Time to arrange the payment or compare options.' },
   { when: '3 days before', note: 'A gentle second reminder.' },
-  { when: '1 day before', note: 'Last chance to act without a rush.' },
-  { when: 'On the due day', note: 'So nothing slips by unnoticed.' },
+  { when: '1 day before', note: 'Still enough time to act.' },
+  { when: 'On the due day', note: 'The reminder on the day itself.' },
 ];
 const useCasesHi = [
-  { icon: '🛡️', title: 'बीमा प्रीमियम की तारीख़', body: 'स्वास्थ्य और जीवन बीमा का प्रीमियम साल में एक बार आता है और आसानी से छूट जाता है। छूटे प्रीमियम का मतलब बंद हो चुकी पॉलिसी हो सकता है — जो अक्सर तब पता चलती है जब दावे की ज़रूरत पड़ती है।' },
+  { icon: '🛡️', title: 'बीमा प्रीमियम की तारीख़', body: 'स्वास्थ्य और जीवन बीमा का प्रीमियम साल में एक बार आता है और आसानी से छूट जाता है। प्रीमियम छूट जाए तो पॉलिसी बंद हो सकती है, और परिवार को अक्सर दावा करते समय ही पता चलता है।' },
   { icon: '📅', title: 'पॉलिसी की समाप्ति या परिपक्वता', body: 'जानें कि पॉलिसी का नवीनीकरण कब करना है, या जीवन बीमा पॉलिसी कब परिपक्व होती है, ताकि रकम बिना दावे के न पड़ी रहे।' },
-  { icon: '🏦', title: 'फ़िक्स्ड डिपॉज़िट की परिपक्वता', body: 'विकल्प हाथ में रहते हुए तय करें कि नवीनीकरण करना है या रकम निकालनी है — बैंक के कम दर पर अपने-आप नवीनीकरण कर देने के बाद नहीं।' },
-  { icon: '🌱', title: 'PPF, भविष्य निधि और लघु बचत', body: 'लंबी अवधि के खाते खुलने के सालों बाद चुपचाप परिपक्व होते हैं। एक रिमाइंडर उन्हें भूले जाने से बचाता है।' },
+  { icon: '🏦', title: 'फ़िक्स्ड डिपॉज़िट की परिपक्वता', body: 'परिपक्वता की तारीख़ से पहले तय करें कि नवीनीकरण करना है या रकम निकालनी है, न कि बैंक के कम दर पर अपने-आप नवीनीकरण कर देने के बाद।' },
+  { icon: '🌱', title: 'PPF, भविष्य निधि और लघु बचत', body: 'ये खाते खुलने के सालों बाद परिपक्व होते हैं, जब तक किसी को तारीख़ याद नहीं रहती।' },
   { icon: '👨‍👩‍👧', title: 'सह-स्वामी के साथ साझा', body: 'हर सह-स्वामी को रिमाइंडर मिलता है। कोई भी अपने लिए किसी प्रविष्टि को म्यूट कर सकता है, बिना बाकी परिवार के लिए उसे बंद किए।' },
 ];
 const stepsHi = [
   { when: '7 दिन पहले', note: 'भुगतान की व्यवस्था करने या विकल्प देखने का समय।' },
   { when: '3 दिन पहले', note: 'एक सौम्य दूसरा रिमाइंडर।' },
-  { when: '1 दिन पहले', note: 'बिना हड़बड़ी कुछ करने का आख़िरी मौक़ा।' },
-  { when: 'देय तिथि के दिन', note: 'ताकि कुछ भी अनजाने में न निकल जाए।' },
+  { when: '1 दिन पहले', note: 'अब भी कुछ करने का पूरा समय।' },
+  { when: 'देय तिथि के दिन', note: 'ठीक देय तिथि के दिन का रिमाइंडर।' },
 ];
 const useCases = isHi ? useCasesHi : useCasesEn;
 const steps = isHi ? stepsHi : stepsEn;
 const t = isHi
   ? {
       eyebrow: 'नवीनीकरण रिमाइंडर', h2: 'कोई पॉलिसी अनजाने में बंद नहीं होनी चाहिए।',
-      sub: 'नवीनीकरण या परिपक्वता की तारीख़ एक बार जोड़ें। eKosha तारीख़ आने से पहले याद दिलाता है, आगे आने वाली सारी तारीख़ें एक जगह दिखाता है, और जो बकाया है उसे तब तक सामने रखता है जब तक आप उसे निपटा न दें।',
+      sub: 'नवीनीकरण या परिपक्वता की तारीख़ एक बार जोड़ें और eKosha उसके आने से पहले याद दिलाता है। जो बकाया है वह आगामी नवीनीकरण पेज पर तब तक दिखता रहता है जब तक आप उसे निपटा न दें।',
       helps: 'रिमाइंडर कब काम आता है', notifTitle: 'नवीनीकरण रिमाइंडर', time: 'सुबह 8:00',
-      notifBody: '3 नवीनीकरण आने वाले हैं — पहला कल देय है।',
+      notifBody: '3 नवीनीकरण आने वाले हैं। पहला कल देय है।',
       notifNote: 'दिन में एक छोटा सारांश, चाहे कितने भी नवीनीकरण देय हों। यह आपकी लॉक स्क्रीन पर खाते का ब्योरा कभी नहीं दिखाता।',
       pageTitle: 'आगामी नवीनीकरण', tapRow: 'खोलने के लिए पंक्ति पर टैप करें',
       overdue: 'बकाया', health: 'स्वास्थ्य बीमा', premDue: 'प्रीमियम देय', overdueBy: '3 दिन बकाया',
@@ -76,13 +76,13 @@ const t = isHi
       r1t: 'नवीनीकरण हो गया? दो टैप।', r1b: 'तारीख़ अपडेट करें और अगले साल का रिमाइंडर पहले से तय हो जाता है।',
       r2t: 'आप तय करें कैसे बताया जाए', r2b: 'पुश और ईमेल श्रेणी के अनुसार चालू-बंद किए जा सकते हैं। ऐप के अंदर का इनबॉक्स हमेशा रिकॉर्ड रखता है।',
       r3t: 'मुफ़्त प्लान में शामिल', r3b: 'रिमाइंडर कभी पेवॉल के पीछे नहीं होते।',
-      cta: 'अपना पहला रिमाइंडर लगाएँ — यह मुफ़्त है',
+      cta: 'अपना पहला रिमाइंडर मुफ़्त में लगाएँ',
     }
   : {
       eyebrow: 'Renewal reminders', h2: 'A policy should never lapse by accident.',
-      sub: 'Add a renewal or maturity date once. eKosha reminds you before it arrives, shows everything coming up in one place, and keeps anything overdue in view until you deal with it.',
+      sub: 'Add a renewal or maturity date once and eKosha reminds you before it arrives. Anything overdue stays on the Upcoming renewals page until you deal with it.',
       helps: 'When a reminder helps', notifTitle: 'Renewal Reminders', time: '8:00 am',
-      notifBody: '3 renewals are coming up — the first is due tomorrow.',
+      notifBody: '3 renewals are coming up. The first is due tomorrow.',
       notifNote: 'One short summary a day, however many renewals are due. It never shows account details on your lock screen.',
       pageTitle: 'Upcoming renewals', tapRow: 'Tap a row to expand',
       overdue: 'Overdue', health: 'Health insurance', premDue: 'Premium due', overdueBy: '3 days overdue',
@@ -93,7 +93,7 @@ const t = isHi
       r1t: 'Renewed it? Two taps.', r1b: "Update the date and next year's reminder is already set.",
       r2t: 'You choose how to be told', r2b: 'Push and email are switchable by category. The in-app inbox always keeps a record.',
       r3t: 'Included on the Free plan', r3b: 'Reminders are never behind a paywall.',
-      cta: "Set up your first reminder — it's free",
+      cta: 'Set up your first reminder for free',
     };
 ---
 <section id="reminders" class="bg-brand-navy py-24">

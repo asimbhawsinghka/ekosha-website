@@ -1,20 +1,18 @@
 ---
 title: "What to Do When a Family Member Is Hospitalised: A Financial Checklist"
-description: "A medical emergency is frightening enough without a scramble over insurance cards and account access. Here's what actually helps in the first hours and days — and what to prepare long before you ever need it."
+description: "What helps with insurance, money and paperwork in the first hours and days of a hospital admission, and what to prepare well before you need it."
 pubDate: 2026-07-03
 author: "eKosha Team"
 tags: ["Emergencies", "Family Finance"]
 heroImage: "../../assets/blog/hospitalisation-financial-checklist-hero.png"
-heroImageAlt: "eKosha article cover — what to do when a family member is hospitalised, a financial checklist"
+heroImageAlt: "eKosha article cover: what to do when a family member is hospitalised, a financial checklist"
 draft: false
 ---
 
-When someone you love is suddenly hospitalised, the financial and
-administrative side of it is the last thing anyone wants to think about —
-and exactly the thing that can't wait. A calm, prepared family handles this
-in minutes. An unprepared one spends the first anxious hours hunting for a
-policy number. Here's what actually matters, and what to have ready before
-you're ever in this situation.
+When a family member is admitted to hospital, the paperwork can't wait, even though
+nobody wants to think about it. If the details are ready it takes minutes.
+Otherwise someone spends the first few hours looking for a policy number. Here is
+what matters, and what to prepare in advance.
 
 ## The first hour: getting cashless treatment approved
 
@@ -24,52 +22,44 @@ Insurance
 Business](https://www.probusinsurance.com/health-insurance/articles/whats-irdais-new-update-regarding-health-insurance-claim-settlement/),
 insurers must respond to a cashless pre-authorisation request within **one
 hour**, and give the final go-ahead for discharge within **three hours** of
-the hospital requesting it. If the insurer misses that discharge window,
-any additional charges the delay causes must be covered by the insurer, not
-you.
+the hospital requesting it. If the insurer misses the discharge window, it has to
+pay any extra charges caused by the delay.
 
-To make this happen quickly, the hospital's insurance desk will need:
+The hospital's insurance desk will need:
 
 - Your health insurance policy number and the insurer's name
 - The policyholder's ID proof (Aadhaar, PAN, or similar)
 - The e-card or policy document, if available
 
-Keep a photo of your policy card and ID on your phone, not just the
-physical card in a drawer at home — in an emergency, whoever gets to the
-hospital first should be able to act, not wait for someone to go home and
-find the folder.
+Keep a photo of the policy card and ID on your phone as well as the physical card
+at home. Whoever reaches the hospital first can then get started without anyone
+going home for the folder.
 
 ## If cashless isn't possible: filing for reimbursement
 
-If the hospital isn't in-network, or cashless authorisation is denied for
-some reason, you pay upfront and claim reimbursement afterward. Keep every
-original bill, discharge summary, prescription, and diagnostic report — 
-insurers typically require these within [15 to 90 days of discharge
-depending on your specific
+If the hospital isn't in the network, or cashless is refused, you pay first and
+claim afterwards. Keep every original bill, discharge summary, prescription and test
+report. Insurers usually want these within [15 to 90 days of discharge, depending on
+the
 policy](https://www.hdfcergo.com/blogs/health-insurance/time-limit-for-filing-health-insurance-claim-all-you-need-to-know),
-so check your policy document for the exact window rather than assuming.
+so check your policy for the exact deadline.
 Insurers are generally expected to settle a claim within 30 days of
 receiving all required documents.
 
 ## Getting access to money quickly
 
-If the hospitalised person is a **joint holder** on a bank account, the
-other joint holder can typically continue operating it normally — this is
-one of the few practical reasons a joint account is genuinely useful in an
-emergency, beyond convenience.
+If the patient is a **joint holder** on a bank account, the other holder can usually
+keep operating it. This is one of the most practical reasons to have a joint account.
 
-If they're the **sole holder** and unable to communicate, this is
-genuinely difficult in India. There's no automatic legal mechanism that
-lets a family member step in and operate someone else's account just
-because they're incapacitated — a Power of Attorney only works if it was
-signed **while the person had full mental capacity**, before the emergency,
-specifically naming someone to act on their behalf. It cannot be created in
-the moment you need it.
+If they are the **sole holder** and can't communicate, it's difficult. Indian law
+has no automatic way for a family member to operate someone else's account because
+they're incapacitated. A Power of Attorney only works if it was signed **while the
+person had full mental capacity**, before the emergency. You can't create one when
+you need it.
 
-This is worth a genuinely unglamorous but important family conversation:
-whether a spouse or adult child should hold a limited Power of Attorney for
-exactly this kind of situation, set up well in advance and hopefully never
-used.
+So it's worth discussing as a family whether a spouse or adult child should hold a
+limited Power of Attorney for this situation. Set it up in advance. With luck, it
+never gets used.
 
 ## Medical decisions, if the person can't communicate
 
@@ -80,19 +70,16 @@ India*
 Indian law recognises a person's right to record an **Advance Medical
 Directive** (a "living will") specifying what treatment they do or don't
 want if they become unable to communicate, and naming someone authorised to
-make those calls. The Court simplified the attestation process in 2023,
-removing the need for a magistrate's countersignature — a notary or
-gazetted officer, with two witnesses, is now sufficient.
+make those decisions. In 2023 the Court simplified attestation and removed the need
+for a magistrate's countersignature. A notary or gazetted officer with two witnesses
+is now enough.
 
-Like a Power of Attorney, this only helps if it exists *before* the
-emergency. It's not a pleasant document to prepare, but it spares your
-family an agonising decision made with no guidance, at the worst possible
-time.
+Like a Power of Attorney, it only helps if it exists before the emergency. It saves
+your family from having to make that decision without knowing your wishes.
 
-## What to actually keep ready
+## What to keep ready
 
-A simple folder — physical or digital — that any family member could grab
-or access, containing:
+Keep a folder, on paper or on a phone, that any family member can get to. Put in it:
 
 - ID proofs for every family member
 - Health insurance policy documents or e-cards, and the insurer's helpline
@@ -104,16 +91,12 @@ or access, containing:
 ## Check your employer's cover too
 
 If the hospitalised person is salaried, many employers provide group
-health insurance or a personal accident policy that can supplement, or
-sometimes fully cover, the cost — but only if someone remembers to inform
-HR promptly. It's easy to forget this option exists in the moment.
+health insurance or a personal accident policy that can cover part or all of the
+cost. Someone has to tell HR promptly, and that's easy to forget.
 
 ## Where eKosha fits
 
-This entire article describes things that are easy in theory and hard in
-the moment — which is exactly why they need to be prepared in advance, not
-figured out during a crisis. eKosha is where you record your insurance
-policies, their details, and your nominees ahead of time, so that when a
-family member needs to act quickly, the information is already
-organised and shareable — not something they're searching for while
-standing in a hospital corridor.
+Most of this is simple to prepare and hard to work out on the day. In eKosha you
+can record your insurance policies and nominees ahead of time and share them with
+family. Then whoever is at the hospital can look up the policy number on their own
+phone.

@@ -10,7 +10,7 @@ export async function GET(context) {
   return rss({
     title: 'The eKosha Blog',
     description:
-      'Practical, calm guidance on family financial preparedness — organising what your family owns, where it lives, and who should know.',
+      'Practical articles for Indian families on writing down what they own, naming nominees and keeping that information where the family can find it.',
     site: context.site,
     items: posts.map((post) => ({
       title: post.data.title,

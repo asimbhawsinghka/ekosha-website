@@ -13,8 +13,8 @@ interface Props {
 }
 
 const {
-  title = "eKosha — Your Family's Financial Safety Net, Organised & Secure",
-  description = 'eKosha helps Indian families stay financially prepared — a private, encrypted place to organise the assets, nominees and financial information your family depends on, and share it with the people you trust.',
+  title = "eKosha | Your Family's Financial Safety Net, Organised and Secure",
+  description = 'eKosha is a private, encrypted place for Indian families to keep track of their assets and nominees, and to share that information with the people they trust.',
   image = '/og-image.png',
   noindex = false,
   lang = 'en',
@@ -40,7 +40,7 @@ const structuredData = {
       url: `${siteURL}/`,
       logo: `${siteURL}/images/logo.png`,
       description:
-        'eKosha helps Indian families stay financially prepared — a private, encrypted place to organise the assets, nominees and financial information a family depends on, and share it with the people they trust.',
+        'eKosha is a private, encrypted place for Indian families to keep track of their assets and nominees, and to share that information with the people they trust.',
     },
     {
       '@type': 'WebSite',
@@ -96,7 +96,7 @@ const structuredData = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="eKosha — help your family stay financially prepared" />
+    <meta property="og:image:alt" content="eKosha: help your family stay financially prepared" />
     <meta property="og:site_name" content="eKosha" />
     <meta property="og:locale" content={isHi ? 'hi_IN' : 'en_IN'} />
 
@@ -105,7 +105,7 @@ const structuredData = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content="eKosha — help your family stay financially prepared" />
+    <meta name="twitter:image:alt" content="eKosha: help your family stay financially prepared" />
 
     <!-- Language detection. Runs before first paint, only on English pages that have a Hindi twin:
          a visitor whose first supported browser language is Hindi is sent to the Hindi page, unless they
