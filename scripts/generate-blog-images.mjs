@@ -42,7 +42,7 @@ await render('if-something-happened-tomorrow-hero', 1200, 630, `
   <text x="78" y="348" font-family="Inter, Arial, sans-serif" font-size="66" font-weight="800" fill="#ffffff">to you tomorrow…</text>
   <text x="80" y="430" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="500" fill="#ffffff" opacity="0.72">…would your family know what you own?</text>
   <rect x="80" y="486" width="520" height="2" fill="#ffffff" opacity="0.15"/>
-  <text x="80" y="536" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private · Encrypted · Family-first</text>`);
+  <text x="80" y="536" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private and encrypted</text>`);
 
 // 2) Inline — scattered vs. organised.
 await render('scattered-vs-organised', 1200, 560, `
@@ -50,8 +50,8 @@ await render('scattered-vs-organised', 1200, 560, `
   <text x="660" y="80" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" fill="${GOLD}">Organised with eKosha</text>
   <line x1="600" y1="40" x2="600" y2="520" stroke="#ffffff" stroke-width="1" opacity="0.15"/>
   ${[
-    ['Bank passbook — drawer', 130], ['FD slips — locker', 200], ['LIC policy — old email', 270],
-    ['Mutual fund — an app', 340], ['Property papers — cupboard', 410], ['Nominee? — in memory', 480],
+    ['Bank passbook: drawer', 130], ['FD slips: locker', 200], ['LIC policy: old email', 270],
+    ['Mutual fund: an app', 340], ['Property papers: cupboard', 410], ['Nominee? In memory', 480],
   ].map(([t, y], i) => `
     <g transform="translate(${60 + (i % 2) * 20}, ${y - 26}) rotate(${i % 2 ? -2 : 2})">
       <rect width="360" height="44" rx="8" fill="#ffffff" opacity="0.08"/>
@@ -72,9 +72,9 @@ await render('preparedness-checklist', 1200, 620, `
   <text x="60" y="90" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800" fill="#ffffff">A 15-minute preparedness check</text>
   ${[
     ['1', 'List what you own', 'Accounts, deposits, insurance, investments, property.'],
-    ['2', 'Note where it lives', 'Which bank, which institution, which folder.'],
+    ['2', 'Note where it lives', 'The bank or institution, and where the papers are.'],
     ['3', 'Name who should know', 'Nominees and the family member who can find it.'],
-    ['4', 'Keep it current', 'Revisit when something changes — a new account, a new nominee.'],
+    ['4', 'Keep it current', 'Update it when you open an account or change a nominee.'],
   ].map(([n, t, d], i) => `
     <g transform="translate(60, ${150 + i * 110})">
       <circle cx="34" cy="34" r="34" fill="${GOLD}"/>
@@ -91,7 +91,7 @@ await render('complete-financial-inventory-checklist-hero', 1200, 630, `
   <text x="78" y="336" font-family="Inter, Arial, sans-serif" font-size="58" font-weight="800" fill="#ffffff">Inventory Checklist</text>
   <text x="80" y="418" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="500" fill="#ffffff" opacity="0.72">for Indian Families</text>
   <rect x="80" y="474" width="520" height="2" fill="#ffffff" opacity="0.15"/>
-  <text x="80" y="524" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private · Encrypted · Family-first</text>`);
+  <text x="80" y="524" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private and encrypted</text>`);
 
 // 5) Inline — the 12-category checklist grid.
 await render('financial-inventory-categories', 1200, 760, `
@@ -117,7 +117,7 @@ await render('25-financial-assets-families-forget-hero', 1200, 630, `
   <text x="78" y="348" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="800" fill="#ffffff">Most Families Forget About</text>
   <text x="80" y="430" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="500" fill="#ffffff" opacity="0.72">From an old EPF account to a locker nobody's opened in years</text>
   <rect x="80" y="486" width="520" height="2" fill="#ffffff" opacity="0.15"/>
-  <text x="80" y="536" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private · Encrypted · Family-first</text>`);
+  <text x="80" y="536" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private and encrypted</text>`);
 
 // 7) Hero — "Nominee vs Legal Heir Explained Simply" article.
 await render('nominee-vs-legal-heir-explained-simply-hero', 1200, 630, `
@@ -126,9 +126,9 @@ await render('nominee-vs-legal-heir-explained-simply-hero', 1200, 630, `
   <text x="78" y="270" font-family="Inter, Arial, sans-serif" font-size="60" font-weight="800" fill="#ffffff">Nominee</text>
   <text x="330" y="270" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="600" fill="${GOLD}">vs</text>
   <text x="78" y="342" font-family="Inter, Arial, sans-serif" font-size="60" font-weight="800" fill="#ffffff">Legal Heir</text>
-  <text x="80" y="424" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="500" fill="#ffffff" opacity="0.72">Explained simply — with what the Supreme Court says</text>
+  <text x="80" y="424" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="500" fill="#ffffff" opacity="0.72">Explained simply, with what the Supreme Court says</text>
   <rect x="80" y="480" width="520" height="2" fill="#ffffff" opacity="0.15"/>
-  <text x="80" y="530" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private · Encrypted · Family-first</text>`);
+  <text x="80" y="530" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private and encrypted</text>`);
 
 // 8) Hero — "A Financial Checklist for Newly Married Couples" article.
 await render('financial-checklist-newly-married-couples-hero', 1200, 630, `
@@ -138,7 +138,7 @@ await render('financial-checklist-newly-married-couples-hero', 1200, 630, `
   <text x="78" y="336" font-family="Inter, Arial, sans-serif" font-size="54" font-weight="800" fill="#ffffff">for Newly Married</text>
   <text x="78" y="408" font-family="Inter, Arial, sans-serif" font-size="54" font-weight="800" fill="${GOLD}">Couples</text>
   <rect x="80" y="464" width="520" height="2" fill="#ffffff" opacity="0.15"/>
-  <text x="80" y="514" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private · Encrypted · Family-first</text>`);
+  <text x="80" y="514" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private and encrypted</text>`);
 
 // 9) Hero — "How Often Should You Review Your Financial Information?" article.
 await render('how-often-review-financial-information-hero', 1200, 630, `
@@ -148,7 +148,7 @@ await render('how-often-review-financial-information-hero', 1200, 630, `
   <text x="78" y="336" font-family="Inter, Arial, sans-serif" font-size="50" font-weight="800" fill="#ffffff">Review Your Financial</text>
   <text x="78" y="408" font-family="Inter, Arial, sans-serif" font-size="50" font-weight="800" fill="${GOLD}">Information?</text>
   <rect x="80" y="464" width="520" height="2" fill="#ffffff" opacity="0.15"/>
-  <text x="80" y="514" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private · Encrypted · Family-first</text>`);
+  <text x="80" y="514" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private and encrypted</text>`);
 
 // 10) Hero — "Financial Documents Every Indian Family Should Store Safely" article.
 await render('financial-documents-store-safely-hero', 1200, 630, `
@@ -158,7 +158,7 @@ await render('financial-documents-store-safely-hero', 1200, 630, `
   <text x="78" y="336" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="800" fill="#ffffff">Every Indian Family</text>
   <text x="78" y="408" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="800" fill="${GOLD}">Should Store Safely</text>
   <rect x="80" y="464" width="520" height="2" fill="#ffffff" opacity="0.15"/>
-  <text x="80" y="514" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private · Encrypted · Family-first</text>`);
+  <text x="80" y="514" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private and encrypted</text>`);
 
 // 11) Hero — "How Many Bank Accounts Does the Average Indian Family Actually Have?" article.
 await render('how-many-bank-accounts-average-indian-family-hero', 1200, 630, `
@@ -168,7 +168,7 @@ await render('how-many-bank-accounts-average-indian-family-hero', 1200, 630, `
   <text x="78" y="336" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="800" fill="#ffffff">Does the Average Indian</text>
   <text x="78" y="408" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="800" fill="${GOLD}">Family Actually Have?</text>
   <rect x="80" y="464" width="520" height="2" fill="#ffffff" opacity="0.15"/>
-  <text x="80" y="514" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private · Encrypted · Family-first</text>`);
+  <text x="80" y="514" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private and encrypted</text>`);
 
 // 12) Hero — "Seven Signs Your Financial Life Is Becoming Too Complicated" article.
 await render('seven-signs-financial-life-too-complicated-hero', 1200, 630, `
@@ -178,7 +178,7 @@ await render('seven-signs-financial-life-too-complicated-hero', 1200, 630, `
   <text x="180" y="270" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="800" fill="#ffffff">Signs Your Financial</text>
   <text x="78" y="348" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="800" fill="#ffffff">Life Is Too Complicated</text>
   <rect x="80" y="474" width="520" height="2" fill="#ffffff" opacity="0.15"/>
-  <text x="80" y="524" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private · Encrypted · Family-first</text>`);
+  <text x="80" y="524" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private and encrypted</text>`);
 
 // 13) Hero — "What to Do When a Family Member Is Hospitalised" article.
 await render('hospitalisation-financial-checklist-hero', 1200, 630, `
@@ -188,7 +188,7 @@ await render('hospitalisation-financial-checklist-hero', 1200, 630, `
   <text x="78" y="336" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="800" fill="#ffffff">Family Member Is</text>
   <text x="78" y="408" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="800" fill="${GOLD}">Hospitalised</text>
   <rect x="80" y="464" width="520" height="2" fill="#ffffff" opacity="0.15"/>
-  <text x="80" y="514" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private · Encrypted · Family-first</text>`);
+  <text x="80" y="514" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private and encrypted</text>`);
 
 // 14) Hero — "Legal Heir Certificate, Succession Certificate, and Probate Explained" article.
 await render('legal-heir-succession-certificate-probate-explained-hero', 1200, 630, `
@@ -198,7 +198,7 @@ await render('legal-heir-succession-certificate-probate-explained-hero', 1200, 6
   <text x="78" y="322" font-family="Inter, Arial, sans-serif" font-size="40" font-weight="800" fill="#ffffff">Succession Certificate</text>
   <text x="78" y="386" font-family="Inter, Arial, sans-serif" font-size="40" font-weight="800" fill="${GOLD}">and Probate Explained</text>
   <rect x="80" y="442" width="520" height="2" fill="#ffffff" opacity="0.15"/>
-  <text x="80" y="492" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private · Encrypted · Family-first</text>`);
+  <text x="80" y="492" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private and encrypted</text>`);
 
 // 15) Hero — "How to Claim Every Asset After a Death in the Family" article.
 await render('how-to-claim-assets-after-death-in-family-hero', 1200, 630, `
@@ -208,7 +208,7 @@ await render('how-to-claim-assets-after-death-in-family-hero', 1200, 630, `
   <text x="78" y="336" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="800" fill="#ffffff">Asset After a Death</text>
   <text x="78" y="408" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="800" fill="${GOLD}">in the Family</text>
   <rect x="80" y="464" width="520" height="2" fill="#ffffff" opacity="0.15"/>
-  <text x="80" y="514" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private · Encrypted · Family-first</text>`);
+  <text x="80" y="514" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private and encrypted</text>`);
 
 // 16) Hero — "Cloud Storage, a Paper File, or an App" article.
 await render('where-should-your-family-financial-information-live-hero', 1200, 630, `
@@ -218,7 +218,7 @@ await render('where-should-your-family-financial-information-live-hero', 1200, 6
   <text x="78" y="322" font-family="Inter, Arial, sans-serif" font-size="40" font-weight="800" fill="#ffffff">File, or an App: Where</text>
   <text x="78" y="386" font-family="Inter, Arial, sans-serif" font-size="40" font-weight="800" fill="${GOLD}">Should It All Live?</text>
   <rect x="80" y="442" width="520" height="2" fill="#ffffff" opacity="0.15"/>
-  <text x="80" y="492" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private · Encrypted · Family-first</text>`);
+  <text x="80" y="492" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private and encrypted</text>`);
 
 console.log('Blog images generated.');
 
@@ -227,10 +227,10 @@ await render('renewal-dates-families-forget-hero', 1200, 630, `
   <circle cx="1060" cy="120" r="240" fill="${GOLD}" opacity="0.07"/>
   <text x="80" y="150" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="${GOLD}" letter-spacing="2">FAMILY FINANCIAL PREPAREDNESS</text>
   <text x="78" y="258" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="800" fill="#ffffff">The Renewal Dates</text>
-  <text x="78" y="326" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="800" fill="#ffffff">Most Families Forget</text>
-  <text x="78" y="394" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="800" fill="${GOLD}">— and How to Catch Them</text>
+  <text x="78" y="326" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="800" fill="#ffffff">Most Families Forget,</text>
+  <text x="78" y="394" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="800" fill="${GOLD}">and How to Catch Them</text>
   <rect x="80" y="450" width="520" height="2" fill="#ffffff" opacity="0.15"/>
-  <text x="80" y="500" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private · Encrypted · Family-first</text>`);
+  <text x="80" y="500" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private and encrypted</text>`);
 
 // 18) Inline — the reminder timeline (7 / 3 / 1 / due day).
 await render('renewal-reminder-timeline', 1200, 460, `
@@ -252,4 +252,4 @@ await render('nominee-on-every-asset-yearly-check-hero', 1200, 630, `
   <text x="78" y="330" font-family="Inter, Arial, sans-serif" font-size="54" font-weight="800" fill="#ffffff">Asset</text>
   <text x="78" y="402" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="700" fill="${GOLD}">A Yearly Check</text>
   <rect x="80" y="458" width="520" height="2" fill="#ffffff" opacity="0.15"/>
-  <text x="80" y="508" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private · Encrypted · Family-first</text>`);
+  <text x="80" y="508" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" opacity="0.85">eKosha · Private and encrypted</text>`);

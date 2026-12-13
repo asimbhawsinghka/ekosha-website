@@ -14,9 +14,9 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 // Unique topics across the whole blog, for the "browse by topic" row.
 const topics = Array.from(new Set(posts.flatMap((post) => post.data.tags))).sort();
 
-const title = 'The eKosha Blog — Family Financial Preparedness';
+const title = 'The eKosha Blog | Family Financial Preparedness';
 const description =
-  'Practical, calm guidance on organising your family’s finances — what you own, where it lives, and who should know, so your family is prepared for what matters most.';
+  'Practical articles for Indian families on writing down what they own, naming nominees and keeping that information where the family can find it.';
 ---
 <Layout title={title} description={description}>
   <Nav />
@@ -33,8 +33,8 @@ const description =
           The eKosha Blog
         </h1>
         <p class="text-white/65 text-lg max-w-2xl mx-auto">
-          Practical, calm guidance on organising your family’s finances — so nothing
-          important is lost when it matters most.
+          Practical guidance on getting your family’s finances written down and in
+          order.
         </p>
       </div>
     </section>

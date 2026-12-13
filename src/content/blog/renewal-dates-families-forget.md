@@ -1,30 +1,25 @@
 ---
-title: "The Renewal Dates Most Families Forget — and How to Catch Them"
-description: "Insurance premiums, fixed deposits, PPF and small savings all have dates that matter. Here is which ones families miss, what it can cost, and a simple way to never miss one."
+title: "The Renewal Dates Most Families Forget, and How to Catch Them"
+description: "Insurance premiums, fixed deposits, PPF and small savings all have dates that matter. Which ones families miss, what missing them can cost, and how to catch them."
 pubDate: 2026-11-04
 author: "eKosha Team"
 tags: ["Reminders", "Insurance", "Family Finance"]
 heroImage: "../../assets/blog/renewal-dates-families-forget-hero.png"
-heroImageAlt: "eKosha article cover — the renewal dates most families forget, and how to catch them"
+heroImageAlt: "eKosha article cover: the renewal dates most families forget, and how to catch them"
 draft: false
 ---
 
-Most financial mistakes in a family are not big decisions. They are small dates
-that passed quietly: a premium that was due on the 14th, a fixed deposit that
-matured last month, a provident fund account nobody looked at for a year.
+Most money mistakes in a family aren't big decisions. They're dates that went by
+unnoticed, like a premium due on the 14th or a fixed deposit that matured last month.
 
-None of these feel urgent on any given day, which is exactly why they get missed.
-The good news is that they are also some of the easiest problems to prevent.
+None of them feel urgent on any particular day, so they get missed. They are also
+among the easiest problems to prevent.
 
 ## Why renewals slip through
 
-A renewal has three things going against it. It happens rarely, usually once a
-year. It is spread across different institutions, each with its own reminder
-habits (or none). And in many households, one person carries all of the dates in
-their head.
-
-When that person is busy, unwell or simply away, the date does not move. The
-premium is still due.
+Most renewals come round once a year, each from a different institution with its own
+reminder habits, if it has any. In many households one person keeps all the dates in
+their head. If that person is away or ill, the premium is still due.
 
 ## The dates that matter most
 
@@ -65,10 +60,9 @@ rules for your account.
 
 ## Why one reminder on the day is not enough
 
-A single alert on the due date often arrives when it is too late to compare
-options, arrange funds or find the right document. A better pattern is a few
-nudges that give you room to act: a week ahead to plan, a few days ahead to
-confirm, and one on the day itself so nothing slips by.
+An alert on the due date often comes too late to arrange the money or find the
+right document. It works better to be reminded a week ahead, again a few days before,
+and then on the day.
 
 ## A five-minute way to get on top of it
 
@@ -99,5 +93,5 @@ included on the free plan.
 You decide how you are told: push and email can each be switched on or off, and
 the in-app inbox always keeps a record.
 
-The dates are in your family's financial life already. The aim is simply for
-them to be written down somewhere the right people will see them in time.
+Your family already has these dates. They just need to be written down where the
+right people will see them in time.

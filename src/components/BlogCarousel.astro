@@ -18,7 +18,7 @@ const allPosts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 let posts: CollectionEntry<'blog'>[] = allPosts.slice(0, CARD_COUNT);
 let heading = 'From the eKosha Blog';
 let subheading =
-  'Practical, calm guidance on organising your family’s finances — so nothing important is lost when it matters most.';
+  'Practical guidance on getting your family’s finances written down and in order.';
 
 if (allPosts.length > 0) {
   const popularSlugs = await fetchPopularBlogSlugs();
@@ -33,7 +33,7 @@ if (allPosts.length > 0) {
       const filler = allPosts.filter((p) => !seen.has(p.slug));
       posts = [...popular, ...filler].slice(0, CARD_COUNT);
       heading = 'Most Read on the eKosha Blog';
-      subheading = 'The articles families like yours are reading right now — real questions, answered plainly.';
+      subheading = 'What other families are reading at the moment.';
     }
   }
 }

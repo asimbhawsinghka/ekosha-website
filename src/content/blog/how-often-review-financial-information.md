@@ -1,92 +1,78 @@
 ---
 title: "How Often Should You Review Your Financial Information?"
-description: "There's no law requiring you to review your own finances often — banks only have to re-check your KYC every few years. Here's a more sensible cadence, and the life events that should trigger a review regardless of the calendar."
+description: "No law makes you review your own finances, and banks only re-check KYC every few years. A sensible yearly routine, plus the life events that call for a check straight away."
 pubDate: 2026-06-17
 author: "eKosha Team"
 tags: ["Habits", "Family Finance"]
 heroImage: "../../assets/blog/how-often-review-financial-information-hero.png"
-heroImageAlt: "eKosha article cover — how often should you review your financial information"
+heroImageAlt: "eKosha article cover: how often should you review your financial information"
 draft: false
 ---
 
-Nobody reminds you to check whether your nominee is still the right person,
-or whether that old insurance policy is even active. Nothing about a bank
-account or a mutual fund folio prompts you to look at it once it's opened —
-which is exactly how so much of it ends up forgotten, as we've written about
-[before](/blog/25-financial-assets-families-forget/).
+Nobody reminds you to check whether your nominee is still the right person, or
+whether an old insurance policy is still active. Once a bank account or mutual fund
+folio is open, nothing prompts you to look at it again. That's how so much ends up
+[forgotten](/blog/25-financial-assets-families-forget/).
 
-So how often *should* you actually look? There's a useful floor to start
-from, and then a better answer than the floor.
+So how often should you look?
 
-## The regulatory floor is lower than you'd think
+## What the rules require is very little
 
 Banks are required to refresh your KYC on a schedule set by the RBI, based
 on your risk category: [once every two years for high-risk customers, every
 eight years for medium-risk, and every ten years for
 low-risk](https://factly.in/kyc-updation-low-risk-customers-must-done-every-10-years/)
-customers — which covers most individual savings accounts. This is a
-compliance requirement for the bank, not a financial review for you, and
-it's a genuinely long gap. A lot can change — nominees, addresses, entire
-accounts opened and forgotten — in ten years without anyone checking in.
+customers. Most individual savings accounts are low-risk. This is a compliance rule
+for the bank, not a review of your finances, and ten years is a long time. Nominees
+and addresses change, and whole accounts get opened and forgotten.
 
-Treat this as the absolute minimum baseline, not something to model your own
-habits on.
+Don't base your own habits on it.
 
-## A sensible cadence: once a year, on a date you'll actually remember
+## Once a year, on a date you'll remember
 
-Once a year is enough for most families, as long as it's a specific date
-rather than a vague intention. Good anchors:
+Once a year is enough for most families, as long as you fix a date. Two that work
+well:
 
 - **Financial year-end (31 March)**, since you're likely already gathering
   documents for tax purposes around then.
 - **A birthday or anniversary**, if that's easier to remember than a
   financial date.
 
-On that date, a short review means:
+On that date, check:
 
-- Are all your accounts, deposits and policies still on your list, and are
-  any missing?
-- Is every nominee still the right person — no one who's since passed away,
-  no marriage or estrangement that should change who's named?
-- Has anything matured, lapsed, or gone quiet that needs action?
-- Does your insurance cover still match your life as it is now, not as it
-  was when you bought the policy?
+- Are all your accounts, deposits and policies on your list? Is anything missing?
+- Is each nominee still the right person? Someone may have died, or a marriage may
+  mean the name should change.
+- Has anything matured or lapsed?
+- Does your insurance cover still fit your life now?
 
 ## The reviews that shouldn't wait for a date
 
-Some events should trigger an immediate check, regardless of where you are
-in the calendar:
+Some events call for a check straight away, whatever the date:
 
-- **Marriage** — nominees, insurance, and joint holdings all need a fresh
-  look (see our [newly married couples
-  checklist](/blog/financial-checklist-newly-married-couples/)).
-- **A child's birth** — new nominees to consider, and often new insurance
-  needs.
-- **A job change** — an EPF account left behind, group insurance that ends,
-  a new employer's benefits to record.
-- **A death in the family** — claims to file, and nominees on your *own*
-  accounts to update if the person who passed was named on any of them.
-- **Buying property, or a major purchase** — new documents, new loans, new
-  things to track.
-- **Moving cities or countries** — updated addresses across every
-  institution, and NRI account considerations if you've moved abroad.
+- **Marriage.** Look again at nominees, insurance and joint holdings (see our
+  [newly married couples checklist](/blog/financial-checklist-newly-married-couples/)).
+- **A child's birth.** You may want to add a nominee or more insurance.
+- **A job change.** An EPF account gets left behind and group insurance ends.
+- **A death in the family.** There are claims to file. If the person was a nominee
+  on any of your own accounts, update those too.
+- **Buying property.** New documents, and often a new loan.
+- **Moving city or country.** Update your address everywhere. If you've moved
+  abroad, your accounts may need to change to NRI accounts.
 
-Any one of these is worth acting on the same week it happens, not filing
-away for the next annual review.
+Deal with these the same week, rather than waiting for the annual review.
 
-## Why the gap between "should" and "does" is so wide
+## Why most people don't
 
-Nothing forces a review the way a loan EMI forces a payment. There's no
-penalty for not checking, no reminder email from most institutions, and no
-visible cost — until, years later, a family is untangling an account nobody
-remembered. The unclaimed money we've cited in earlier articles isn't
-evidence of neglect; it's evidence that reviewing scattered financial
-information is *hard*, so it quietly stops happening.
+A loan EMI forces a payment. Nothing forces a review. Most institutions never send a
+reminder, and there's no cost to skipping it until years later, when a family has to
+untangle an account nobody remembered. The unclaimed money we've cited in earlier
+articles mostly reflects how hard it is to review information spread across many
+places.
 
 ## Where eKosha fits
 
-A review is only easy if there's something to review. eKosha keeps your
-family's accounts, policies and nominees in one place, so an annual check
-takes minutes rather than an afternoon of digging through drawers and old
-emails — and updating something the moment a life event happens takes even
-less time than that.
+A review is easy when everything is already in one list. eKosha keeps your family's
+accounts, policies and nominees together, so the annual check takes minutes instead
+of an afternoon with drawers and old emails. Updating one entry after a life event
+takes less than that.

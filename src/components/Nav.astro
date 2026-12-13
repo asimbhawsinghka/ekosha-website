@@ -11,8 +11,8 @@ const { lang = 'en', altHref } = Astro.props;
 const isHi = lang === 'hi';
 const APP_URL = 'https://app.ekosha.co.in';
 const labels = isHi
-  ? { features: 'सुविधाएँ', reminders: 'रिमाइंडर', how: 'कैसे काम करता है', security: 'सुरक्षा', pricing: 'मूल्य', blog: 'ब्लॉग (English)', login: 'लॉग इन', start: 'शुरू करें', logoAlt: 'eKosha — परिवार की आर्थिक तैयारी', switchLabel: 'English', switchAria: 'Switch to English' }
-  : { features: 'Features', reminders: 'Reminders', how: 'How It Works', security: 'Security', pricing: 'Pricing', blog: 'Blog', login: 'Log In', start: 'Get Started', logoAlt: 'eKosha — secure family financial vault', switchLabel: 'हिन्दी', switchAria: 'हिन्दी में देखें' };
+  ? { features: 'सुविधाएँ', reminders: 'रिमाइंडर', how: 'कैसे काम करता है', security: 'सुरक्षा', pricing: 'मूल्य', blog: 'ब्लॉग (English)', login: 'लॉग इन', start: 'शुरू करें', logoAlt: 'eKosha लोगो', switchLabel: 'English', switchAria: 'Switch to English' }
+  : { features: 'Features', reminders: 'Reminders', how: 'How It Works', security: 'Security', pricing: 'Pricing', blog: 'Blog', login: 'Log In', start: 'Get Started', logoAlt: 'eKosha logo', switchLabel: 'हिन्दी', switchAria: 'हिन्दी में देखें' };
 const navLinks = [
   { label: labels.features, href: localHref(lang, '/#features') },
   { label: labels.reminders, href: localHref(lang, '/#reminders') },
