@@ -165,7 +165,7 @@ Define as a local constant `const APP_URL = 'https://app.ekosha.co.in'` in each 
   (labelled via `data-faq` in `FAQ.astro`); `section_viewed {section, path}` once per page when a
   homepage section (`features`/`reminders`/`how-it-works`/`security`/`pricing`/`faq`) scrolls into view;
   `scroll_depth {percent, path}` at the 25/50/75/100% milestones;
-  `ios_install_instructions_viewed {path}` when `/invite/` shows iOS visitors the Add-to-Home-Screen
+  `ios_install_instructions_viewed {path}` when an iOS visitor on `/invite/` expands the optional Add-to-Home-Screen
   steps (the iOS install funnel). Campaign links follow the UTM naming guide in `README.md`. Attribution (UTM source/medium/
   campaign, referrer, geo) is captured automatically by PostHog on `$pageview` and surfaces as
   `$initial_*` person properties once a visitor later identifies in the app via the shared
