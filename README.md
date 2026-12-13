@@ -58,7 +58,7 @@ phone number in any UTM value).
 
 | Parameter      | Meaning                     | Allowed values (extend this table, don't improvise)                         |
 |----------------|-----------------------------|-----------------------------------------------------------------------------|
-| `utm_source`   | Where the link was posted   | `whatsapp`, `instagram`, `facebook`, `linkedin`, `x`, `youtube`, `google`, `email`, `qr`, `partner_<name>` |
+| `utm_source`   | Where the link was posted   | `whatsapp`, `instagram`, `facebook`, `linkedin`, `x`, `reddit`, `youtube`, `google`, `email`, `qr`, `partner_<name>` |
 | `utm_medium`   | Kind of placement           | `social` (organic post), `paid_social`, `cpc` (search ads), `email`, `referral`, `offline` (print / QR) |
 | `utm_campaign` | The campaign, dated         | `<topic>_<yyyymm>`, e.g. `renewals_202612`, `launch_hi_202701`              |
 | `utm_content`  | Optional: which creative    | `<variant>`, e.g. `video_a`, `carousel_2`                                   |
