@@ -1,177 +1,40 @@
 ---
 import type { Lang } from '../i18n/lang';
+import { localHref } from '../i18n/lang';
+import { HOME_FEATURES, featureCopy } from '../data/features';
+import Icon from './Icon.astro';
 
 interface Props {
   lang?: Lang;
 }
 const { lang = 'en' } = Astro.props;
-const isHi = lang === 'hi';
-const featuresEn = [
-  {
-    icon: '🏦',
-    title: 'Secure Asset Vault',
-    body: 'Store bank accounts, FDs, PPF, and all financial assets in one private, encrypted place.',
-    badge: 'bg-brand-navy',
-  },
-  {
-    icon: '🤝',
-    title: 'Trusted Sharing',
-    body: 'Share one asset or your whole vault with family you trust. You decide who can view and who can edit.',
-    badge: 'bg-brand-gold/20 border border-brand-gold/30',
-  },
-  {
-    icon: '📋',
-    title: 'Nominees & Co-owners',
-    body: 'Record nominees and co-owners for each asset, so the right people know what exists and what is meant for them.',
-    badge: 'bg-brand-navy',
-  },
-  {
-    icon: '📊',
-    title: 'Family Dashboard',
-    body: 'Your assets in one place, grouped by type, institution or nominee. Open any asset to see its details and who it is shared with.',
-    badge: 'bg-brand-gold/20 border border-brand-gold/30',
-  },
-  {
-    icon: '🔐',
-    title: 'Encrypted and Private',
-    body: 'Asset details and documents are encrypted before they are stored, and access is limited to you and the people you authorise.',
-    badge: 'bg-brand-navy',
-  },
-  {
-    icon: '📱',
-    title: 'Mobile + Web',
-    body: 'Use the Android app or the web app. Your data stays in sync between them.',
-    badge: 'bg-brand-gold/20 border border-brand-gold/30',
-  },
-  {
-    icon: '🔔',
-    title: 'Renewal Reminders',
-    body: 'eKosha reminds you 7 days, 3 days and 1 day before an insurance premium, FD or PPF date, and again on the day. You get one short summary a day rather than an alert for each asset.',
-    badge: 'bg-brand-navy',
-  },
-  {
-    icon: '🗓️',
-    title: 'Upcoming Renewals',
-    body: 'One page lists what is overdue, what is due this week and what falls in the next 30 days. Renewed something? Update the date in two taps.',
-    badge: 'bg-brand-gold/20 border border-brand-gold/30',
-  },
-  {
-    icon: '✅',
-    title: 'Vault Setup Checklist',
-    body: 'Seven steps cover bank, insurance, investments, retirement, property, a nominee and a family share. Tick them off as you go.',
-    badge: 'bg-brand-navy',
-  },
-  {
-    icon: '🎚️',
-    title: 'Notifications You Control',
-    body: 'Choose push and email separately for reminders, nudges and updates. You are also told when someone accepts your invite or shares something with you.',
-    badge: 'bg-brand-gold/20 border border-brand-gold/30',
-  },
-  {
-    icon: '✨',
-    title: 'Fill from a Document',
-    body: 'Upload or photograph a policy or statement and eKosha pre-fills the form. Every suggested field is marked, and nothing is saved until you review and confirm it.',
-    badge: 'bg-brand-navy',
-  },
-  {
-    icon: '📥',
-    title: 'Statement Import',
-    body: 'Import a CAMS, KFintech, NSDL or CDSL statement and get one asset per mutual fund scheme or holding. Only names and identifiers are imported, never values, and the statement is not kept.',
-    badge: 'bg-brand-gold/20 border border-brand-gold/30',
-  },
-  {
-    icon: '📎',
-    title: 'Paperwork with the Asset',
-    body: 'Attach the policy PDF, deed photo or statement to the asset it belongs to. Family you have shared the asset with can view it, so the proof sits next to the details.',
-    badge: 'bg-brand-navy',
-  },
-  {
-    svg: 'M10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 016-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 01-3.827-5.802',
-    title: 'Available in Hindi',
-    body: 'Switch the whole app to हिन्दी in Settings, so parents and family who prefer Hindi can follow every screen. Your own entries stay exactly as you wrote them.',
-    badge: 'bg-brand-navy',
-  },
-  {
-    svg: 'M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z',
-    title: 'Search Everything',
-    body: 'Type a bank or insurer name and find every related asset at once. Search runs on your device over what the app has already unlocked, so nothing you type is sent anywhere.',
-    badge: 'bg-brand-gold/20 border border-brand-gold/30',
-  },
-  {
-    svg: 'M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z',
-    title: 'Find Your Bank Branch',
-    body: 'Do not have the IFSC code to hand? Pick the bank, state, city and branch and eKosha fills in the code for you.',
-    badge: 'bg-brand-navy',
-  },
-  {
-    svg: 'M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5',
-    title: 'Find Your Fund Scheme',
-    body: 'Searching for a mutual fund by name fills in the fund house, scheme name, plan and option for you, so there is less to type.',
-    badge: 'bg-brand-gold/20 border border-brand-gold/30',
-  },
-  {
-    svg: 'M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z',
-    title: 'Help When You Need It',
-    body: 'The Help page in the app answers common questions in English and Hindi. You can also replay the tour or send us a message from there.',
-    badge: 'bg-brand-navy',
-  },
-];
-const hiText = [
-  ['सुरक्षित संपत्ति वॉल्ट', 'बैंक खाते, FD, PPF और सभी वित्तीय संपत्तियाँ एक निजी, एन्क्रिप्टेड जगह में रखें।'],
-  ['भरोसेमंद साझाकरण', 'एक संपत्ति या पूरा वॉल्ट अपने भरोसेमंद परिवारजनों के साथ साझा करें। कौन देख सकता है और कौन बदल सकता है, यह आप तय करते हैं।'],
-  ['नॉमिनी और सह-स्वामी', 'हर संपत्ति के लिए नॉमिनी और सह-स्वामी दर्ज करें, ताकि सही लोगों को पता रहे कि क्या मौजूद है और किसके लिए है।'],
-  ['परिवार डैशबोर्ड', 'आपकी सारी संपत्तियाँ एक जगह, प्रकार, संस्था या नॉमिनी के अनुसार। किसी भी संपत्ति को खोलकर उसका ब्योरा देखें और यह भी कि वह किसके साथ साझा है।'],
-  ['एन्क्रिप्टेड और निजी', 'संपत्ति का ब्योरा और दस्तावेज़ सहेजे जाने से पहले एन्क्रिप्ट किए जाते हैं, और पहुँच केवल आप तक और आपके अधिकृत लोगों तक सीमित रहती है।'],
-  ['मोबाइल + वेब', 'Android ऐप या वेब ऐप, जो भी सुविधाजनक हो। दोनों में आपका डेटा सिंक रहता है।'],
-  ['नवीनीकरण रिमाइंडर', 'बीमा प्रीमियम, FD या PPF की तारीख़ से 7 दिन, 3 दिन और 1 दिन पहले, और फिर उसी दिन रिमाइंडर मिलता है। दिन में एक छोटा सारांश आता है, हर संपत्ति पर अलग अलर्ट नहीं।'],
-  ['आगामी नवीनीकरण', 'एक पेज पर दिखता है कि क्या बकाया है, इस सप्ताह क्या देय है और अगले 30 दिनों में क्या आने वाला है। कुछ नवीनीकृत किया? दो टैप में तारीख़ अपडेट करें।'],
-  ['वॉल्ट सेटअप चेकलिस्ट', 'सात चरण: बैंक, बीमा, निवेश, रिटायरमेंट, अचल संपत्ति, एक नॉमिनी और एक पारिवारिक साझाकरण। जैसे-जैसे पूरे हों, उन पर निशान लगाएँ।'],
-  ['आपके नियंत्रण में सूचनाएँ', 'रिमाइंडर, सुझाव और अपडेट के लिए पुश और ईमेल अलग-अलग चुनें। कोई आपका आमंत्रण स्वीकार करे या आपके साथ कुछ साझा करे, तो आपको बताया भी जाता है।'],
-  ['दस्तावेज़ से भरें', 'कोई पॉलिसी या स्टेटमेंट अपलोड करें या उसकी फ़ोटो लें, और eKosha फ़ॉर्म पहले से भर देता है। हर सुझाया गया फ़ील्ड चिह्नित होता है, और आपके जाँचने व पुष्टि करने तक कुछ भी सहेजा नहीं जाता।'],
-  ['स्टेटमेंट आयात', 'CAMS, KFintech, NSDL या CDSL स्टेटमेंट आयात करें और हर म्यूचुअल फंड स्कीम या होल्डिंग के लिए एक संपत्ति पाएँ। केवल नाम और पहचान संख्याएँ आयात होती हैं, कभी रकम नहीं, और स्टेटमेंट सहेजा नहीं जाता।'],
-  ['संपत्ति के साथ कागज़ात', 'पॉलिसी PDF, दस्तावेज़ की फ़ोटो या स्टेटमेंट उसी संपत्ति से जोड़ें जिसका वह है। जिन परिवारजनों के साथ वह संपत्ति साझा है, वे उसे देख सकते हैं, इसलिए सबूत ब्योरे के पास ही रहता है।'],
-  ['हिन्दी में उपलब्ध', 'सेटिंग्स में पूरा ऐप हिन्दी में बदलें, ताकि हिन्दी पसंद करने वाले माता-पिता और परिवारजन हर स्क्रीन आसानी से समझ सकें। आपकी अपनी लिखी प्रविष्टियाँ जैसी हैं वैसी ही रहती हैं।'],
-  ['सब कुछ खोजें', 'किसी बैंक या बीमा कंपनी का नाम लिखें और उससे जुड़ी सारी संपत्तियाँ एक साथ पाएँ। खोज आपके डिवाइस पर, ऐप द्वारा पहले से खोली गई जानकारी पर चलती है, इसलिए आप जो लिखते हैं वह कहीं भेजा नहीं जाता।'],
-  ['अपनी बैंक शाखा खोजें', 'IFSC कोड हाथ में नहीं है? बैंक, राज्य, शहर और शाखा चुनें और eKosha कोड भर देता है।'],
-  ['अपनी फंड स्कीम खोजें', 'म्यूचुअल फंड को नाम से खोजने पर eKosha फंड हाउस, स्कीम का नाम, प्लान और विकल्प अपने-आप भर देता है, इसलिए टाइप कम करना पड़ता है।'],
-  ['ज़रूरत पर मदद', 'ऐप का हेल्प पेज आम सवालों के जवाब अंग्रेज़ी और हिन्दी में देता है। वहीं से आप टूर दोबारा देख सकते हैं या हमें संदेश भेज सकते हैं।'],
-];
-if (hiText.length !== featuresEn.length) throw new Error('Hindi features out of sync with English');
-const featuresHi = featuresEn.map((f, i) => ({ ...f, title: hiText[i][0], body: hiText[i][1] }));
-const features = isHi ? featuresHi : featuresEn;
-const t = isHi
-  ? { h2: 'आपके परिवार को जो कुछ चाहिए', sub: 'भारतीय परिवारों के लिए बना, बैंक खाते से लेकर परिवार के फ़्लैट तक। कुछ भी बंद होने से पहले यह आपको याद दिलाता है।' }
-  : { h2: 'Everything Your Family Needs', sub: 'Built for Indian families, from the savings account to the family flat. It also reminds you before anything lapses.' };
+const t = lang === 'hi'
+  ? { h2: 'ऐप में क्या-क्या मिलता है', sub: 'भारतीय परिवारों के लिए बना है, बचत खाते से लेकर घर के फ़्लैट तक।', all: 'सारी सुविधाएँ देखें' }
+  : { h2: 'What the app does', sub: 'Built for Indian families, from the savings account to the family flat.', all: 'See every feature' };
 ---
-<section id="features" class="bg-white py-24">
+<section id="features" class="bg-brand-bg py-20 lg:py-24">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-5">
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-4 tracking-tight">
-        {t.h2}
-      </h2>
-      <p class="text-brand-muted max-w-2xl mx-auto text-lg">
-        {t.sub}
-      </p>
-    </div>
-    <!-- Gold rule -->
-    <div class="flex justify-center mb-14">
-      <div class="w-14 h-1 bg-brand-gold rounded-full"></div>
+    <div class="max-w-2xl mb-12">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-4 tracking-tight">{t.h2}</h2>
+      <p class="text-brand-muted text-lg">{t.sub}</p>
     </div>
 
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      {features.map(f => (
-        <div class="rounded-2xl p-6 bg-white border border-brand-navy/10 shadow-sm hover:shadow-md hover:border-brand-gold/40 transition-all duration-200">
-          <div class={`w-12 h-12 rounded-xl ${f.badge} flex items-center justify-center mb-5 text-xl`}>
-            {f.svg ? (
-              <svg class={`w-6 h-6 ${f.badge.startsWith('bg-brand-navy') ? 'text-brand-gold' : 'text-brand-navy'}`} fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d={f.svg} />
-              </svg>
-            ) : f.icon}
+    <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-9">
+      {HOME_FEATURES.map((f) => (
+        <li class="flex gap-4">
+          <span class="w-11 h-11 shrink-0 rounded-xl bg-brand-navy text-brand-gold flex items-center justify-center">
+            <Icon name={f.icon} />
+          </span>
+          <div>
+            <h3 class="text-lg font-bold text-brand-navy mb-1">{featureCopy(f, lang).title}</h3>
+            <p class="text-brand-muted leading-relaxed">{featureCopy(f, lang).body}</p>
           </div>
-          <h3 class="text-lg font-bold text-brand-navy mb-2">{f.title}</h3>
-          <p class="text-brand-muted text-sm leading-relaxed">{f.body}</p>
-        </div>
+        </li>
       ))}
-    </div>
+    </ul>
+
+    <p class="mt-12">
+      <a href={localHref(lang, '/features/')} data-cta="features_see_all" class="font-semibold text-brand-navy underline decoration-brand-gold decoration-2 underline-offset-4 hover:text-brand-goldInk transition-colors">{t.all}</a>
+    </p>
   </div>
 </section>

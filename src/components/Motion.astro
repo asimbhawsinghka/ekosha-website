@@ -1,0 +1,39 @@
+---
+/**
+ * Explanatory motion (EDL §3.6, marketing website). Any [data-play] element plays its .m-*
+ * children once, when it is first seen. The finished picture is the default: nothing is hidden
+ * unless this script runs and the visitor has not asked for reduced motion.
+ */
+---
+<style is:global>
+  .is-waiting .m-leaf, .is-waiting .m-fade, .is-waiting .m-rise { opacity: 0; }
+  .is-playing .m-leaf { transform-box: fill-box; transform-origin: center; animation: m-leaf 600ms cubic-bezier(0.4, 0, 0.2, 1) var(--d, 0s) both; }
+  .is-playing .m-fade { animation: m-fade 320ms cubic-bezier(0.05, 0.7, 0.1, 1) var(--d, 0s) both; }
+  .is-playing .m-rise { animation: m-rise 320ms cubic-bezier(0.05, 0.7, 0.1, 1) var(--d, 0s) both; }
+  @keyframes m-leaf { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+  @keyframes m-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes m-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    .is-waiting [class*='m-'] { opacity: 1; }
+    .is-playing [class*='m-'] { animation: none; }
+  }
+</style>
+<script is:inline>
+  (function () {
+    const els = document.querySelectorAll('[data-play]');
+    if (!els.length || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        entry.target.classList.replace('is-waiting', 'is-playing');
+      });
+    }, { rootMargin: '0px 0px -15% 0px', threshold: 0.2 });
+    els.forEach(function (el) {
+      el.classList.add('is-waiting');
+      observer.observe(el);
+    });
+  })();
+</script>

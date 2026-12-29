@@ -8,61 +8,57 @@ interface Props {
 const { lang = 'en' } = Astro.props;
 const isHi = lang === 'hi';
 const freeEn = [
-  'Up to 5 assets (any type)',
-  '1 share (nominees, co-owners & explicit shares)',
-  'Android & Web access',
-  'Renewal reminders & Upcoming renewals page',
-  '25 MB of attached documents',
-  '3 AI document fills and 2 statement imports (one-time)',
-  'AES-256 encryption',
+  'Up to 5 assets of any type',
+  '1 share (a nominee, a co-owner or someone you invite)',
+  'Android and web',
+  'Renewal reminders and the Upcoming renewals page',
+  '25 MB for attached documents',
+  '3 AI document fills and 2 statement imports, one time',
+  'Encryption, the same as Premium',
 ];
 
 const premEn = [
-  'Up to 50 assets (any type)',
-  'Up to 10 shares (nominees, co-owners & explicit shares)',
-  'All asset types',
-  '1 GB of attached documents',
-  '20 AI document fills and 12 statement imports a month',
-  'Renewal reminders & Upcoming renewals page',
+  'Up to 50 assets of any type',
+  'Up to 10 shares (nominees, co-owners and people you invite)',
+  '1 GB for attached documents',
+  '20 AI document fills a month',
+  '12 statement imports a month',
+  'Renewal reminders and the Upcoming renewals page',
   'Priority support',
 ];
 const freeHi = [
-  'अधिकतम 5 संपत्तियाँ (किसी भी प्रकार की)',
-  '1 साझाकरण (नॉमिनी, सह-स्वामी और सीधे साझाकरण)',
-  'Android और वेब पहुँच',
+  'किसी भी तरह की 5 संपत्तियाँ',
+  '1 व्यक्ति के साथ साझा (नॉमिनी, सह-स्वामी या कोई और)',
+  'Android और वेब, दोनों पर',
   'नवीनीकरण रिमाइंडर और आगामी नवीनीकरण पेज',
-  '25 MB संलग्न दस्तावेज़',
-  '3 AI दस्तावेज़-फ़िल और 2 स्टेटमेंट आयात (एक बार)',
-  'AES-256 एन्क्रिप्शन',
+  'दस्तावेज़ों के लिए 25 MB',
+  'AI से 3 दस्तावेज़ भरना और 2 स्टेटमेंट जोड़ना (एक बार)',
+  'एन्क्रिप्शन, प्रीमियम जैसा ही',
 ];
 const premHi = [
-  'अधिकतम 50 संपत्तियाँ (किसी भी प्रकार की)',
-  'अधिकतम 10 साझाकरण (नॉमिनी, सह-स्वामी और सीधे साझाकरण)',
-  'सभी संपत्ति प्रकार',
-  '1 GB संलग्न दस्तावेज़',
-  'हर महीने 20 AI दस्तावेज़-फ़िल और 12 स्टेटमेंट आयात',
+  'किसी भी तरह की 50 संपत्तियाँ',
+  '10 तक साझा (नॉमिनी, सह-स्वामी और बाकी लोग)',
+  'दस्तावेज़ों के लिए 1 GB',
+  'हर महीने AI से 20 दस्तावेज़ भरना',
+  'हर महीने 12 स्टेटमेंट जोड़ना',
   'नवीनीकरण रिमाइंडर और आगामी नवीनीकरण पेज',
-  'प्राथमिकता सहायता',
+  'मदद में प्राथमिकता',
 ];
 const freeFeatures = isHi ? freeHi : freeEn;
 const premiumFeatures = isHi ? premHi : premEn;
 const t = isHi
-  ? { h2: 'सरल मूल्य', sub: 'मुफ़्त शुरू करें और ज़रूरत हो तभी अपग्रेड करें। कोई छिपा शुल्क नहीं है।', free: 'फ़्री', freeFor: 'शुरुआत करने वालों के लिए', forever: '/ हमेशा', freeCta: 'मुफ़्त शुरू करें', popular: 'सबसे लोकप्रिय', prem: 'eKosha प्रीमियम', premFor: 'उन परिवारों के लिए जिन्हें सब कुछ चाहिए', monthly: 'मासिक', annual: 'वार्षिक', perMonth: '/ माह', perYear: '/ वर्ष', save: '₹289 बचाएँ', cancel: 'कभी भी रद्द करें', premCta: 'प्रीमियम लें' }
-  : { h2: 'Simple Pricing', sub: 'Start free and upgrade only if you need more. There are no hidden fees.', free: 'Free', freeFor: 'For individuals getting started', forever: '/ forever', freeCta: 'Get Started Free', popular: 'Most Popular', prem: 'eKosha Premium', premFor: 'For families who need everything', monthly: 'Monthly', annual: 'Annual', perMonth: '/ month', perYear: '/ year', save: 'Save ₹289', cancel: 'Cancel anytime', premCta: 'Get Premium' };
+  ? { h2: 'कीमत', sub: 'मुफ़्त में शुरू करें। पाँच से ज़्यादा संपत्तियाँ हों, तब प्रीमियम लें।', free: 'फ़्री', freeFor: 'शुरुआत के लिए', forever: '/ हमेशा', freeCta: 'मुफ़्त में शुरू करें', popular: 'सबसे लोकप्रिय', prem: 'eKosha प्रीमियम', premFor: 'जब पूरे परिवार का हिसाब रखना हो', monthly: 'हर महीने', annual: 'सालाना', perMonth: '/ महीना', perYear: '/ साल', save: '₹289 बचाएँ', cancel: 'जब चाहें बंद करें', premCta: 'प्रीमियम लें' }
+  : { h2: 'Pricing', sub: 'Start free. Move to Premium if you have more than five assets to record.', free: 'Free', freeFor: 'To get started', forever: '/ forever', freeCta: 'Get started free', popular: 'Most popular', prem: 'eKosha Premium', premFor: "For the whole family's records", monthly: 'Monthly', annual: 'Annual', perMonth: '/ month', perYear: '/ year', save: 'Save ₹289', cancel: 'Cancel any time', premCta: 'Get Premium' };
 ---
-<section id="pricing" class="bg-brand-bg py-24">
+<section id="pricing" class="bg-brand-bg py-20 lg:py-24">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-5">
+    <div class="text-center mb-12">
       <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-4 tracking-tight">
         {t.h2}
       </h2>
       <p class="text-brand-muted max-w-xl mx-auto text-lg">
         {t.sub}
       </p>
-    </div>
-    <!-- Gold rule -->
-    <div class="flex justify-center mb-14">
-      <div class="w-14 h-1 bg-brand-gold rounded-full"></div>
     </div>
 
     <div class="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
@@ -108,7 +104,7 @@ const t = isHi
 
         <div class="px-8 pb-8 pt-8">
           <h3 class="text-lg font-bold text-white mb-1">{t.prem}</h3>
-          <p class="text-white/55 text-sm mb-4">{t.premFor}</p>
+          <p class="text-white/70 text-sm mb-4">{t.premFor}</p>
 
           <!-- Monthly / Annual toggle -->
           <div class="flex items-center gap-1 bg-white/10 rounded-full p-1 mb-6 w-fit">
@@ -129,17 +125,17 @@ const t = isHi
           <!-- Monthly price -->
           <div id="pricing-monthly" class="mb-2">
             <span class="text-4xl font-extrabold text-white">₹99</span>
-            <span class="text-white/55 text-sm ml-1">{t.perMonth}</span>
+            <span class="text-white/70 text-sm ml-1">{t.perMonth}</span>
           </div>
 
           <!-- Annual price -->
           <div id="pricing-annual" class="mb-2 hidden">
             <span class="text-4xl font-extrabold text-white">₹899</span>
-            <span class="text-white/55 text-sm ml-1">{t.perYear}</span>
+            <span class="text-white/70 text-sm ml-1">{t.perYear}</span>
             <span class="ml-2 text-xs font-semibold bg-brand-gold/20 text-brand-gold px-2 py-0.5 rounded-full">{t.save}</span>
           </div>
 
-          <p class="text-white/40 text-xs mb-8">{t.cancel}</p>
+          <p class="text-white/70 text-xs mb-8">{t.cancel}</p>
 
           <ul class="space-y-3 mb-8 text-sm text-white/75">
             {premiumFeatures.map(f => (

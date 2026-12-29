@@ -1,0 +1,42 @@
+---
+import type { Lang } from '../i18n/lang';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const LINKEDIN_URL = 'https://www.linkedin.com/in/asimbhawsinghka';
+const t = lang === 'hi'
+  ? {
+      h2: 'eKosha कौन बनाता है', intro: 'eKosha पुणे से है। इसके पीछे Asim Bhawsinghka हैं।',
+      quote: 'घर में अक्सर एक ही व्यक्ति को पता होता है कि क्या कहाँ रखा है। eKosha इसीलिए है, ताकि बाकी सबको भी पता हो।',
+      role: 'संस्थापक, eKosha', link: 'LinkedIn पर जुड़ें',
+    }
+  : {
+      h2: 'Who makes eKosha', intro: 'eKosha is made by Asim Bhawsinghka in Pune.',
+      quote: "At home, one person usually knows where everything is. I'm building eKosha so everyone else does too.",
+      role: 'Founder, eKosha', link: 'Connect on LinkedIn',
+    };
+---
+<section id="about" class="bg-white pb-20 lg:pb-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="border-t border-brand-line pt-16 grid lg:grid-cols-[1fr_1.6fr] gap-8 lg:gap-16">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy mb-3 tracking-tight">{t.h2}</h2>
+        <p class="text-brand-muted leading-relaxed">{t.intro}</p>
+      </div>
+      <figure>
+        <blockquote class="text-xl sm:text-2xl font-semibold text-brand-navy leading-relaxed border-l-4 border-brand-gold pl-6">
+          <p>{t.quote}</p>
+        </blockquote>
+        <figcaption class="mt-5 pl-7 text-brand-muted">
+          <span class="font-semibold text-brand-navy">Asim Bhawsinghka</span><br />{t.role}
+        </figcaption>
+        <p class="mt-5 pl-7 flex flex-wrap gap-x-6 gap-y-2 font-semibold">
+          <a href={LINKEDIN_URL} target="_blank" rel="noopener" data-cta="founder_linkedin" class="text-brand-navy underline decoration-brand-gold decoration-2 underline-offset-4 hover:text-brand-goldInk transition-colors">{t.link}</a>
+          <a href="mailto:support@ekosha.co.in" class="text-brand-navy underline decoration-brand-gold decoration-2 underline-offset-4 hover:text-brand-goldInk transition-colors">support@ekosha.co.in</a>
+        </p>
+      </figure>
+    </div>
+  </div>
+</section>

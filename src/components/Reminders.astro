@@ -1,6 +1,8 @@
 ---
 import type { Lang } from '../i18n/lang';
 import { localHref } from '../i18n/lang';
+import type { IconName } from '../data/icons';
+import Icon from './Icon.astro';
 
 interface Props {
   lang?: Lang;
@@ -11,105 +13,81 @@ const isHi = lang === 'hi';
 // to what ships: owners get reminders 7, 3, 1 days before and on the due day;
 // one short daily summary push (it never names the asset); the in-app inbox is
 // always on; push/email are per-category preferences; reminders are on the Free plan.
-const useCasesEn = [
-  {
-    icon: '🛡️',
-    title: 'Insurance premium due',
-    body: 'Health and life premiums come around once a year and are easy to miss. If one is missed the policy can lapse, and families often find out only when they try to claim.',
-  },
-  {
-    icon: '📅',
-    title: 'Policy expiry or maturity',
-    body: 'Know when a policy needs renewing, or when a life policy matures, so the money does not sit unclaimed.',
-  },
-  {
-    icon: '🏦',
-    title: 'Fixed deposit maturity',
-    body: 'Decide whether to renew or withdraw before the maturity date, not after the bank has auto-renewed it at a lower rate.',
-  },
-  {
-    icon: '🌱',
-    title: 'PPF, provident fund & small savings',
-    body: 'These accounts mature years after they were opened, long after anyone remembers the date.',
-  },
-  {
-    icon: '👨‍👩‍👧',
-    title: 'Shared with a co-owner',
-    body: 'Every co-owner gets the reminder. Anyone can mute an entry for themselves without switching it off for the rest of the family.',
-  },
+const useCasesEn: { icon: IconName; title: string; body: string }[] = [
+  { icon: 'shield', title: 'Insurance premium due', body: 'Health and life premiums come round once a year, which makes them easy to miss. Miss one and the policy can lapse.' },
+  { icon: 'event', title: 'Policy expiry or maturity', body: 'Renew the health policy before it runs out. Claim the endowment policy when it matures.' },
+  { icon: 'account_balance', title: 'Fixed deposit maturity', body: 'Decide whether to renew or withdraw before the bank renews it for you at whatever rate applies that day.' },
+  { icon: 'savings', title: 'PPF, provident fund and small savings', body: 'Fifteen years is a long time to remember a date.' },
+  { icon: 'group', title: 'Shared with a co-owner', body: 'Every co-owner gets the reminder. Any of them can mute it for themselves, and the others still hear about it.' },
 ];
 
 const stepsEn = [
   { when: '7 days before', note: 'Time to arrange the payment or compare options.' },
-  { when: '3 days before', note: 'A gentle second reminder.' },
-  { when: '1 day before', note: 'Still enough time to act.' },
-  { when: 'On the due day', note: 'The reminder on the day itself.' },
+  { when: '3 days before', note: 'A second reminder.' },
+  { when: '1 day before', note: 'Still time to act.' },
+  { when: 'On the day', note: 'In case it slipped your mind.' },
 ];
-const useCasesHi = [
-  { icon: '🛡️', title: 'बीमा प्रीमियम की तारीख़', body: 'स्वास्थ्य और जीवन बीमा का प्रीमियम साल में एक बार आता है और आसानी से छूट जाता है। प्रीमियम छूट जाए तो पॉलिसी बंद हो सकती है, और परिवार को अक्सर दावा करते समय ही पता चलता है।' },
-  { icon: '📅', title: 'पॉलिसी की समाप्ति या परिपक्वता', body: 'जानें कि पॉलिसी का नवीनीकरण कब करना है, या जीवन बीमा पॉलिसी कब परिपक्व होती है, ताकि रकम बिना दावे के न पड़ी रहे।' },
-  { icon: '🏦', title: 'फ़िक्स्ड डिपॉज़िट की परिपक्वता', body: 'परिपक्वता की तारीख़ से पहले तय करें कि नवीनीकरण करना है या रकम निकालनी है, न कि बैंक के कम दर पर अपने-आप नवीनीकरण कर देने के बाद।' },
-  { icon: '🌱', title: 'PPF, भविष्य निधि और लघु बचत', body: 'ये खाते खुलने के सालों बाद परिपक्व होते हैं, जब तक किसी को तारीख़ याद नहीं रहती।' },
-  { icon: '👨‍👩‍👧', title: 'सह-स्वामी के साथ साझा', body: 'हर सह-स्वामी को रिमाइंडर मिलता है। कोई भी अपने लिए किसी प्रविष्टि को म्यूट कर सकता है, बिना बाकी परिवार के लिए उसे बंद किए।' },
+const useCasesHi: typeof useCasesEn = [
+  { icon: 'shield', title: 'बीमा का प्रीमियम', body: 'हेल्थ और जीवन बीमा का प्रीमियम साल में एक बार आता है, इसलिए छूटना आसान है। छूट गया तो पॉलिसी बंद हो सकती है।' },
+  { icon: 'event', title: 'पॉलिसी ख़त्म होना या मैच्योर होना', body: 'हेल्थ पॉलिसी ख़त्म होने से पहले रिन्यू करा लें। पॉलिसी मैच्योर हो तो रकम समय पर ले लें।' },
+  { icon: 'account_balance', title: 'FD की मैच्योरिटी', body: 'FD आगे बढ़ानी है या पैसा निकालना है, यह पहले तय कर लें। वरना बैंक उस दिन की दर पर खुद ही रिन्यू कर सकता है।' },
+  { icon: 'savings', title: 'PPF, भविष्य निधि और छोटी बचत', body: 'पंद्रह साल तक कोई तारीख़ याद रखना मुश्किल है।' },
+  { icon: 'group', title: 'सह-स्वामी को भी', body: 'रिमाइंडर हर सह-स्वामी को जाता है। कोई एक अपने लिए बंद कर दे, तब भी बाकी लोगों को मिलता रहता है।' },
 ];
 const stepsHi = [
-  { when: '7 दिन पहले', note: 'भुगतान की व्यवस्था करने या विकल्प देखने का समय।' },
-  { when: '3 दिन पहले', note: 'एक सौम्य दूसरा रिमाइंडर।' },
-  { when: '1 दिन पहले', note: 'अब भी कुछ करने का पूरा समय।' },
-  { when: 'देय तिथि के दिन', note: 'ठीक देय तिथि के दिन का रिमाइंडर।' },
+  { when: '7 दिन पहले', note: 'पैसों का इंतज़ाम करने या विकल्प देखने का समय।' },
+  { when: '3 दिन पहले', note: 'एक बार फिर याद।' },
+  { when: '1 दिन पहले', note: 'अभी भी समय है।' },
+  { when: 'उसी दिन', note: 'कहीं भूल न गए हों, इसलिए।' },
 ];
 const useCases = isHi ? useCasesHi : useCasesEn;
 const steps = isHi ? stepsHi : stepsEn;
 const t = isHi
   ? {
-      eyebrow: 'नवीनीकरण रिमाइंडर', h2: 'कोई पॉलिसी अनजाने में बंद नहीं होनी चाहिए।',
-      sub: 'नवीनीकरण या परिपक्वता की तारीख़ एक बार जोड़ें और eKosha उसके आने से पहले याद दिलाता है। जो बकाया है वह आगामी नवीनीकरण पेज पर तब तक दिखता रहता है जब तक आप उसे निपटा न दें।',
+      eyebrow: 'नवीनीकरण रिमाइंडर', h2: 'भूल से कोई पॉलिसी बंद न हो।',
+      sub: 'तारीख़ एक बार डाल दें, eKosha पहले से याद दिला देगा। जो बकाया रह गया, वह आगामी नवीनीकरण पेज पर तब तक दिखता है जब तक आप उसे निपटा न लें।',
       helps: 'रिमाइंडर कब काम आता है', notifTitle: 'नवीनीकरण रिमाइंडर', time: 'सुबह 8:00',
-      notifBody: '3 नवीनीकरण आने वाले हैं। पहला कल देय है।',
-      notifNote: 'दिन में एक छोटा सारांश, चाहे कितने भी नवीनीकरण देय हों। यह आपकी लॉक स्क्रीन पर खाते का ब्योरा कभी नहीं दिखाता।',
+      notifBody: '3 नवीनीकरण आने वाले हैं। पहला कल है।',
+      notifNote: 'नवीनीकरण कितने भी हों, दिन में एक ही संदेश आता है। लॉक स्क्रीन पर खाते की जानकारी नहीं दिखती।',
       pageTitle: 'आगामी नवीनीकरण', tapRow: 'खोलने के लिए पंक्ति पर टैप करें',
       overdue: 'बकाया', health: 'स्वास्थ्य बीमा', premDue: 'प्रीमियम देय', overdueBy: '3 दिन बकाया',
       week: 'इस सप्ताह', fd: 'फ़िक्स्ड डिपॉज़िट', matures: 'परिपक्व होती है', tomorrow: 'कल',
       month: 'अगले 30 दिन', life: 'जीवन बीमा', in21: '21 दिनों में',
       updateDate: 'तिथि अपडेट करें', mute: 'रिमाइंडर म्यूट करें', edit: 'संपादित करें',
-      cadence: 'सही समय पर याद दिलाया जाता है',
-      r1t: 'नवीनीकरण हो गया? दो टैप।', r1b: 'तारीख़ अपडेट करें और अगले साल का रिमाइंडर पहले से तय हो जाता है।',
-      r2t: 'आप तय करें कैसे बताया जाए', r2b: 'पुश और ईमेल श्रेणी के अनुसार चालू-बंद किए जा सकते हैं। ऐप के अंदर का इनबॉक्स हमेशा रिकॉर्ड रखता है।',
-      r3t: 'मुफ़्त प्लान में शामिल', r3b: 'रिमाइंडर कभी पेवॉल के पीछे नहीं होते।',
+      cadence: 'रिमाइंडर कब आते हैं',
+      r1t: 'नवीनीकरण हो गया? दो टैप।', r1b: 'नई तारीख़ डालिए, अगले साल का रिमाइंडर लग गया।',
+      r2t: 'पुश, ईमेल या दोनों', r2b: 'सेटिंग्स में जो चाहें चालू रखें। ऐप के इनबॉक्स में हर संदेश मिल जाएगा।',
+      r3t: 'मुफ़्त प्लान में शामिल', r3b: 'रिमाइंडर के लिए पैसे नहीं लगते।',
       cta: 'अपना पहला रिमाइंडर मुफ़्त में लगाएँ',
     }
   : {
       eyebrow: 'Renewal reminders', h2: 'A policy should never lapse by accident.',
-      sub: 'Add a renewal or maturity date once and eKosha reminds you before it arrives. Anything overdue stays on the Upcoming renewals page until you deal with it.',
-      helps: 'When a reminder helps', notifTitle: 'Renewal Reminders', time: '8:00 am',
+      sub: "Enter the date once. If something does go overdue, it stays on your Upcoming renewals page until you've dealt with it.",
+      helps: 'When a reminder helps', notifTitle: 'Renewal reminders', time: '8:00 am',
       notifBody: '3 renewals are coming up. The first is due tomorrow.',
-      notifNote: 'One short summary a day, however many renewals are due. It never shows account details on your lock screen.',
+      notifNote: 'You get one message a day, however many are due. Account details never appear on your lock screen.',
       pageTitle: 'Upcoming renewals', tapRow: 'Tap a row to expand',
       overdue: 'Overdue', health: 'Health insurance', premDue: 'Premium due', overdueBy: '3 days overdue',
       week: 'This week', fd: 'Fixed deposit', matures: 'Matures', tomorrow: 'Tomorrow',
       month: 'Next 30 days', life: 'Life insurance', in21: 'In 21 days',
       updateDate: 'Update date', mute: 'Mute reminders', edit: 'Edit',
-      cadence: 'Reminded at the right moments',
-      r1t: 'Renewed it? Two taps.', r1b: "Update the date and next year's reminder is already set.",
-      r2t: 'You choose how to be told', r2b: 'Push and email are switchable by category. The in-app inbox always keeps a record.',
-      r3t: 'Included on the Free plan', r3b: 'Reminders are never behind a paywall.',
+      cadence: 'When reminders arrive',
+      r1t: 'Renewed it? Two taps.', r1b: "Enter the new date and next year's reminder is set.",
+      r2t: 'Push, email or both', r2b: 'Turn either off in Settings. The inbox in the app keeps a copy.',
+      r3t: 'Included on the Free plan', r3b: 'You never pay for reminders.',
       cta: 'Set up your first reminder for free',
     };
 ---
-<section id="reminders" class="bg-brand-navy py-24">
+<section id="reminders" class="bg-brand-navy py-20 lg:py-24">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-5">
+    <div class="max-w-2xl mb-12">
       <p class="text-brand-gold text-sm font-bold tracking-widest uppercase mb-3">{t.eyebrow}</p>
       <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4 tracking-tight">
         {t.h2}
       </h2>
-      <p class="text-white/65 max-w-2xl mx-auto text-lg">
+      <p class="text-white/75 text-lg">
         {t.sub}
       </p>
-    </div>
-    <!-- Gold rule -->
-    <div class="flex justify-center mb-14">
-      <div class="w-14 h-1 bg-brand-gold rounded-full"></div>
     </div>
 
     <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
@@ -120,10 +98,10 @@ const t = isHi
         <ul class="space-y-4">
           {useCases.map(u => (
             <li class="flex gap-4 bg-white/5 border border-white/10 rounded-2xl p-5">
-              <span class="w-11 h-11 shrink-0 rounded-xl bg-brand-gold/15 border border-brand-gold/30 flex items-center justify-center text-xl" aria-hidden="true">{u.icon}</span>
+              <span class="w-11 h-11 shrink-0 rounded-xl bg-brand-gold/15 border border-brand-gold/30 flex items-center justify-center text-brand-gold"><Icon name={u.icon} /></span>
               <div>
                 <h4 class="text-white font-semibold mb-1">{u.title}</h4>
-                <p class="text-white/65 text-sm leading-relaxed">{u.body}</p>
+                <p class="text-white/75 text-sm leading-relaxed">{u.body}</p>
               </div>
             </li>
           ))}
@@ -135,7 +113,7 @@ const t = isHi
         <!-- Notification mock -->
         <div class="bg-white rounded-2xl shadow-xl p-5 flex gap-3.5 items-start">
           <div class="w-10 h-10 shrink-0 rounded-xl bg-brand-navy flex items-center justify-center" aria-hidden="true">
-            <span class="text-brand-gold text-lg">🔔</span>
+            <Icon name="notifications" class="w-6 h-6 text-brand-gold" />
           </div>
           <div class="min-w-0">
             <div class="flex items-center justify-between gap-3 mb-0.5">
@@ -199,7 +177,7 @@ const t = isHi
             {steps.map(s => (
               <li class="flex gap-2.5 items-start">
                 <span class="mt-1.5 w-2 h-2 rounded-full bg-brand-gold shrink-0" aria-hidden="true"></span>
-                <p class="text-sm text-white/65 leading-snug"><span class="font-semibold text-white">{s.when}.</span> {s.note}</p>
+                <p class="text-sm text-white/75 leading-snug"><span class="font-semibold text-white">{s.when}.</span> {s.note}</p>
               </li>
             ))}
           </ol>
@@ -211,15 +189,15 @@ const t = isHi
     <div class="mt-14 grid sm:grid-cols-3 gap-6 max-w-5xl mx-auto text-center">
       <div>
         <p class="text-white font-semibold mb-1">{t.r1t}</p>
-        <p class="text-white/65 text-sm leading-relaxed">{t.r1b}</p>
+        <p class="text-white/75 text-sm leading-relaxed">{t.r1b}</p>
       </div>
       <div>
         <p class="text-white font-semibold mb-1">{t.r2t}</p>
-        <p class="text-white/65 text-sm leading-relaxed">{t.r2b}</p>
+        <p class="text-white/75 text-sm leading-relaxed">{t.r2b}</p>
       </div>
       <div>
         <p class="text-white font-semibold mb-1">{t.r3t}</p>
-        <p class="text-white/65 text-sm leading-relaxed">{t.r3b}</p>
+        <p class="text-white/75 text-sm leading-relaxed">{t.r3b}</p>
       </div>
     </div>
 

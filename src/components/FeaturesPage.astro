@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from './Nav.astro';
+import Footer from './Footer.astro';
+import Icon from './Icon.astro';
+import type { Lang } from '../i18n/lang';
+import { FEATURE_GROUPS, featureCopy } from '../data/features';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const isHi = lang === 'hi';
+const t = isHi
+  ? { title: 'eKosha की सारी सुविधाएँ', desc: 'eKosha ऐप में आज जो कुछ मिलता है: संपत्तियाँ जोड़ना, नॉमिनी दर्ज करना, परिवार के साथ साझा करना, नवीनीकरण रिमाइंडर और प्राइवेसी।', h1: 'सारी सुविधाएँ', sub: 'ऐप में आज जो कुछ है, सब यहाँ लिखा है।' }
+  : { title: 'Every eKosha feature', desc: 'Everything the eKosha app does today: adding assets, recording nominees, sharing with family, renewal reminders and privacy.', h1: 'Every feature', sub: 'This is everything in the app today. Nothing on this page is a promise for later.' };
+---
+<Layout lang={lang} title={`${t.title} | eKosha`} description={t.desc} alternates={{ en: '/features/', hi: '/hi/features/' }}>
+  <Nav lang={lang} altHref={isHi ? '/features/' : '/hi/features/'} />
+  <main>
+    <header class="bg-brand-navy">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-4 tracking-tight">{t.h1}</h1>
+        <p class="text-white/75 text-lg max-w-2xl">{t.sub}</p>
+      </div>
+    </header>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+      {FEATURE_GROUPS.map((g) => (
+        <section>
+          <h2 class="text-2xl font-extrabold text-brand-navy mb-8 tracking-tight">{g[lang]}</h2>
+          <ul class="grid md:grid-cols-2 gap-x-12 gap-y-9">
+            {g.features.map((f) => (
+              <li class="flex gap-4">
+                <span class="w-11 h-11 shrink-0 rounded-xl bg-asset-bank-bg text-asset-bank-fg flex items-center justify-center"><Icon name={f.icon} /></span>
+                <div>
+                  <h3 class="text-lg font-bold text-brand-navy mb-1">{featureCopy(f, lang).title}</h3>
+                  <p class="text-brand-muted leading-relaxed">{featureCopy(f, lang).body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </main>
+  <Footer lang={lang} />
+</Layout>

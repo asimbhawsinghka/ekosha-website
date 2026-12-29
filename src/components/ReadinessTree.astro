@@ -1,0 +1,39 @@
+---
+/**
+ * Readiness Tree (EDL §2): seven leaves, one per Vault Setup step. Decorative here, so always
+ * pair it with text such as "5 of 7". Inside a [data-play] parent the leaves after `from` light
+ * up once; without scripts or with reduced motion they are simply lit.
+ */
+interface Props {
+  lit: number;
+  /** Leaves already lit before the animation starts. */
+  from?: number;
+  /** Seconds before the first new leaf lights. */
+  delay?: number;
+  onDark?: boolean;
+  class?: string;
+}
+const { lit, from = 0, delay = 0, onDark = false, class: className = 'w-16 h-16' } = Astro.props;
+
+// Same geometry as the EDL specimen (viewBox 0 0 120 120): x, y, rotation.
+const LEAVES = [
+  [38, 86, -35], [82, 86, 35], [30, 62, -60], [90, 62, 60], [40, 38, -38], [80, 38, 38], [60, 20, 0],
+];
+const trunk = onDark ? 'rgba(255,255,255,.7)' : '#0E2240';
+const outline = onDark ? 'rgba(255,255,255,.55)' : '#4A4A4A';
+---
+<svg viewBox="0 0 120 120" class={className} aria-hidden="true" focusable="false">
+  <path d="M60 112V52M60 92L40 80M60 92L80 80M60 70L36 58M60 70L84 58M60 52L44 40M60 52L76 40M60 52V28" stroke={trunk} stroke-width="3" stroke-linecap="round" fill="none" />
+  {LEAVES.map(([x, y, a], i) => (
+    <g transform={`rotate(${a} ${x} ${y})`}>
+      <ellipse cx={x} cy={y} rx="8" ry="14" fill="none" stroke={outline} stroke-width="2.5" />
+      {i < lit && (
+        <ellipse
+          cx={x} cy={y} rx="8" ry="14" fill="#E0B341" stroke="#E0B341" stroke-width="2.5"
+          class={i >= from ? 'm-leaf' : undefined}
+          style={i >= from ? `--d:${(delay + (i - from) * 0.25).toFixed(2)}s` : undefined}
+        />
+      )}
+    </g>
+  ))}
+</svg>

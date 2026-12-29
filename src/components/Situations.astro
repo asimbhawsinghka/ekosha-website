@@ -1,0 +1,96 @@
+---
+import type { Lang } from '../i18n/lang';
+import type { IconName } from '../data/icons';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang?: Lang;
+}
+interface Situation {
+  icon: IconName;
+  title: string;
+  body: string;
+  /** Related article. The blog is English only, so Hindi cards carry no link. */
+  link?: { href: string; label: string };
+}
+const { lang = 'en' } = Astro.props;
+const isHi = lang === 'hi';
+
+// The six situations come from ekosha-foundation/05-audience/audience.md. Every product claim here
+// must match what the app does (statement import covers mutual funds and demat holdings, not PPF).
+const situationsEn: Situation[] = [
+  {
+    icon: 'group',
+    title: 'One of you handles the money',
+    body: "Ask the other to name every policy and FD you hold. It's harder than it sounds. With a shared record, they can just look.",
+    link: { href: '/blog/how-many-bank-accounts-average-indian-family/', label: 'How many accounts does a family have?' },
+  },
+  {
+    icon: 'favorite',
+    title: 'Just married',
+    body: 'Your old accounts may still name a parent as nominee, or nobody at all. Go through them together one evening and note what needs updating.',
+    link: { href: '/blog/financial-checklist-newly-married-couples/', label: 'A checklist for newly married couples' },
+  },
+  {
+    icon: 'child_care',
+    title: 'A new baby, or a home loan',
+    body: "You've probably bought more insurance this year than in the last five. Write down what it covers and who it's for while you still remember.",
+  },
+  {
+    icon: 'local_hospital',
+    title: 'A sudden hospital stay',
+    body: 'The admissions desk wants the health policy number. If the policy is shared with your spouse, they can pull it up from the waiting room.',
+    link: { href: '/blog/hospitalisation-financial-checklist/', label: 'What to keep ready for a hospital stay' },
+  },
+  {
+    icon: 'pie_chart',
+    title: 'Investments everywhere',
+    body: 'Two demat accounts, some old mutual funds, a PPF you opened years ago. A CAMS or NSDL statement brings in the funds and shares. The PPF takes a few minutes by hand.',
+  },
+  {
+    icon: 'diversity_3',
+    title: 'Helping your parents',
+    body: 'Their details are in a diary, and only they can read the handwriting. Sit down with them and add one account at a time.',
+  },
+];
+const situationsHi: Situation[] = [
+  { icon: 'group', title: 'पैसों का हिसाब एक ही व्यक्ति रखता है', body: 'दूसरे से पूछकर देखिए कि घर में कौन-कौन सी पॉलिसी और FD हैं। बताना उतना आसान नहीं होता। सब लिखा हुआ और साझा हो, तो वे खुद देख लेंगे।' },
+  { icon: 'favorite', title: 'नई-नई शादी हुई है', body: 'पुराने खातों में शायद अब भी मम्मी या पापा नॉमिनी हों, या किसी का नाम ही न हो। किसी शाम साथ बैठकर देख लीजिए कि क्या-क्या बदलवाना है।' },
+  { icon: 'child_care', title: 'घर में बच्चा आया है, या होम लोन लिया है', body: 'इस साल शायद आपने पिछले पाँच सालों से ज़्यादा बीमा लिया होगा। किस पॉलिसी में क्या कवर है और किसके लिए, यह याद रहते लिख लीजिए।' },
+  { icon: 'local_hospital', title: 'अचानक अस्पताल जाना पड़े', body: 'काउंटर पर हेल्थ पॉलिसी का नंबर माँगा जाता है। पॉलिसी पति या पत्नी के साथ साझा हो, तो वे वहीं बैठे-बैठे फ़ोन पर निकाल सकते हैं।' },
+  { icon: 'pie_chart', title: 'निवेश कई जगह फैले हैं', body: 'दो डीमैट खाते, कुछ पुराने म्यूचुअल फंड, बरसों पहले खोला गया PPF। CAMS या NSDL स्टेटमेंट से फंड और शेयर एक साथ जुड़ जाते हैं। PPF हाथ से भरने में कुछ ही मिनट लगते हैं।' },
+  { icon: 'diversity_3', title: 'माता-पिता की मदद करनी है', body: 'उनका सारा हिसाब एक डायरी में है, और वह लिखावट सिर्फ़ वही पढ़ पाते हैं। साथ बैठिए और एक-एक करके खाते जोड़ते जाइए।' },
+];
+if (situationsHi.length !== situationsEn.length) throw new Error('Hindi situations out of sync with English');
+const situations = isHi ? situationsHi : situationsEn;
+const t = isHi
+  ? { h2: 'इनमें से कौन-सी बात आपके घर की है?', sub: 'ज़्यादातर घरों में एक से ज़्यादा मिल जाती हैं।' }
+  : { h2: 'Which of these is your family?', sub: 'Most people recognise more than one.' };
+---
+<section id="situations" class="bg-brand-bg py-20 lg:py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-12">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-4 tracking-tight">{t.h2}</h2>
+      <p class="text-brand-muted text-lg">{t.sub}</p>
+    </div>
+
+    <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+      {situations.map((s) => (
+        <li class="bg-white rounded-2xl p-6 lg:p-7 border border-brand-line flex flex-col">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-10 h-10 shrink-0 rounded-xl bg-asset-bank-bg text-asset-bank-fg flex items-center justify-center">
+              <Icon name={s.icon} />
+            </span>
+            <h3 class="text-lg font-bold text-brand-navy leading-snug">{s.title}</h3>
+          </div>
+          <p class="text-brand-muted leading-relaxed">{s.body}</p>
+          {s.link && (
+            <a href={s.link.href} data-cta="situations_blog" class="mt-auto pt-4 text-sm font-semibold text-brand-navy underline decoration-brand-gold decoration-2 underline-offset-4 hover:text-brand-goldInk transition-colors">
+              {s.link.label}
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
