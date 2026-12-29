@@ -1,6 +1,7 @@
 ---
 import type { Lang } from '../i18n/lang';
-import { FEATURE_GROUPS, featureCopy } from '../data/features';
+import { localHref } from '../i18n/lang';
+import { HOME_FEATURES, featureCopy } from '../data/features';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -8,9 +9,8 @@ interface Props {
 }
 const { lang = 'en' } = Astro.props;
 const t = lang === 'hi'
-  ? { h2: 'ऐप में क्या-क्या मिलता है', sub: 'भारतीय परिवारों के लिए बना है, बचत खाते से लेकर घर के फ़्लैट तक।' }
-  : { h2: 'What the app does', sub: 'Built for Indian families, from the savings account to the family flat.' };
-const features = FEATURE_GROUPS.flatMap((g) => g.features);
+  ? { h2: 'ऐप में क्या-क्या मिलता है', sub: 'भारतीय परिवारों के लिए बना है, बचत खाते से लेकर घर के फ़्लैट तक।', all: 'सारी सुविधाएँ देखें' }
+  : { h2: 'What the app does', sub: 'Built for Indian families, from the savings account to the family flat.', all: 'Explore all features' };
 ---
 <section id="features" class="bg-brand-bg py-20 lg:py-24">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -24,7 +24,7 @@ const features = FEATURE_GROUPS.flatMap((g) => g.features);
     </div>
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-      {features.map((f, i) => (
+      {HOME_FEATURES.map((f, i) => (
         <div class="flex gap-4 sm:block rounded-2xl p-5 sm:p-6 bg-white border border-brand-navy/10 shadow-sm hover:shadow-md hover:border-brand-gold/40 transition-all duration-200">
           <div class={`w-12 h-12 shrink-0 rounded-xl flex items-center justify-center sm:mb-5 ${i % 2 === 0 ? 'bg-brand-navy text-brand-gold' : 'bg-brand-gold/20 border border-brand-gold/30 text-brand-navy'}`}>
             <Icon name={f.icon} />
@@ -36,5 +36,9 @@ const features = FEATURE_GROUPS.flatMap((g) => g.features);
         </div>
       ))}
     </div>
+
+    <p class="mt-10 text-center">
+      <a href={localHref(lang, '/features/')} data-cta="features_see_all" class="font-semibold text-brand-navy underline decoration-brand-gold decoration-2 underline-offset-4 hover:text-brand-goldInk transition-colors">{t.all}</a>
+    </p>
   </div>
 </section>

@@ -68,7 +68,7 @@ src/
     Founder.astro      # Who makes eKosha (id="about")
     FeaturesPage.astro # /features/ and /hi/features/: every shipped feature
     AppScreen.astro    # The five app screens in HowItWorks; layout and labels copied from the Flutter app
-    Features.astro     # Every feature as cards (id="features"); copy in src/data/features.ts
+    Features.astro     # Six main features as cards, links to /features/ (id="features"); copy in src/data/features.ts
     Reminders.astro    # Renewal reminders: use cases + notification/renewals-page mocks (id="reminders")
     HowItWorks.astro   # Five illustrated steps with the Readiness Tree (id="how-it-works")
     Security.astro     # "Your data, your control" section (id="security"): who-sees-what table + 6 cards, links to /security/
