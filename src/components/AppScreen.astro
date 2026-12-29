@@ -1,0 +1,206 @@
+---
+/**
+ * The five app screens shown in HowItWorks. Layout and labels follow the Flutter app
+ * (`ekosha_flutter_native`: asset_type_picker, asset_details_step, asset_nominees_step,
+ * asset_shared_with_section, renewals_page); wording comes from `lib/l10n/app_en.arb` and `app_hi.arb`.
+ * When one of those screens changes, change it here too. People are made up. No amounts (EDL §10).
+ */
+import type { Lang } from '../i18n/lang';
+import type { IconName } from '../data/icons';
+import Icon from './Icon.astro';
+
+export type ScreenName = 'bank' | 'types' | 'nominees' | 'sharing' | 'renewals';
+interface Props {
+  screen: ScreenName;
+  lang?: Lang;
+}
+const { screen, lang = 'en' } = Astro.props;
+
+const t = lang === 'hi'
+  ? {
+      add: 'संपत्ति जोड़ें', stepOf: (n: number) => `चरण ${n} / 6`, back: 'वापस', next: 'जारी रखें',
+      bankName: 'बैंक का नाम', bankNameV: 'स्टेट बैंक ऑफ़ इंडिया', ifsc: 'आईएफ़एससी (IFSC) कोड', branch: 'शाखा का नाम', branchV: 'कोरेगाँव पार्क, पुणे', branchH: 'जिस शाखा में खाता खुला था।',
+      docT: 'क्या आपके पास कोई दस्तावेज़ है?', docB: 'पॉलिसी, पासबुक या स्टेटमेंट अपलोड करें, हम जितना हो सके भर देंगे।', docBtn: 'दस्तावेज़ से आयात करें', what: 'आप क्या जोड़ना चाहते हैं?',
+      types: ['स्वास्थ्य बीमा', 'म्यूचुअल फंड', 'भविष्य निधि और पेंशन', 'अचल संपत्ति'],
+      selNom: 'चुने गए नॉमिनी', n1: 'रवि कुलकर्णी', n1r: 'बेटा', n2: 'मीरा कुलकर्णी', n2r: 'बेटी', share: 'हिस्सा %', reg: 'नामांकन संस्था के साथ पंजीकृत', regH: 'टिक करें अगर यह नामांकन बैंक, बीमाकर्ता या EPFO के साथ भी दर्ज है।',
+      asset: 'हेल्थ पॉलिसी', assetType: 'स्वास्थ्य बीमा', sharedWith: 'इनके साथ साझा', shareBtn: 'साझा करें', edit: 'संपादित करें', view: 'देखें', byYou: 'आपके द्वारा साझा', notYet: 'अभी eKosha पर नहीं', p1: 'आशा कुलकर्णी', p2: 'रवि कुलकर्णी',
+      renewals: 'आगामी नवीनीकरण', sumWeek: 'इस हफ़्ते 1', sumMonth: 'अगले 30 दिनों में 1', week: 'इस सप्ताह', month: 'अगले 30 दिन', prem: 'प्रीमियम देय', in3: '3 दिनों में', fd: 'फ़िक्स्ड डिपॉज़िट', matures: 'परिपक्व होती है', in18: '18 दिनों में', update: 'तिथि अपडेट करें', mute: 'म्यूट करें',
+    }
+  : {
+      add: 'Add Asset', stepOf: (n: number) => `Step ${n} of 6`, back: 'Back', next: 'Continue',
+      bankName: 'Bank Name', bankNameV: 'State Bank of India', ifsc: 'IFSC Code', branch: 'Branch Name', branchV: 'Koregaon Park, Pune', branchH: 'The branch where the account was opened.',
+      docT: 'Have a document?', docB: 'Upload a policy, passbook or statement and we will fill in what we can.', docBtn: 'Import from document', what: 'What would you like to add?',
+      types: ['Health Insurance', 'Mutual Funds', 'Provident & Pension', 'Real Estate'],
+      selNom: 'Selected Nominees', n1: 'Ravi Kulkarni', n1r: 'Son', n2: 'Meera Kulkarni', n2r: 'Daughter', share: 'Share %', reg: 'Nomination registered with the institution', regH: 'Tick if this nomination is also filed with the bank, insurer or EPFO.',
+      asset: 'Family health policy', assetType: 'Health Insurance', sharedWith: 'Shared with 2 people', shareBtn: 'Share', edit: 'Edit', view: 'View', byYou: 'Shared by you', notYet: 'Not on eKosha yet', p1: 'Asha Kulkarni', p2: 'Ravi Kulkarni',
+      renewals: 'Upcoming renewals', sumWeek: '1 this week', sumMonth: '1 in the next 30 days', week: 'This week', month: 'Next 30 days', prem: 'Premium due', in3: 'In 3 days', fd: 'Fixed deposit', matures: 'Matures', in18: 'In 18 days', update: 'Update date', mute: 'Mute reminders',
+    };
+
+const title = { bank: t.add, types: t.add, nominees: t.add, sharing: t.asset, renewals: t.renewals }[screen];
+const formStep = { bank: 2, types: 1, nominees: 4, sharing: 0, renewals: 0 }[screen];
+
+const fields = [
+  { label: t.bankName, value: t.bankNameV, help: '' },
+  { label: t.ifsc, value: 'SBIN0••••••', help: '', search: true },
+  { label: t.branch, value: t.branchV, help: t.branchH },
+];
+const typeTiles: { icon: IconName; tint: string }[] = [
+  { icon: 'health_and_safety', tint: 'bg-asset-insurance-bg text-asset-insurance-fg' },
+  { icon: 'pie_chart', tint: 'bg-asset-investments-bg text-asset-investments-fg' },
+  { icon: 'elderly', tint: 'bg-asset-retirement-bg text-asset-retirement-fg' },
+  { icon: 'home_work', tint: 'bg-asset-property-bg text-asset-property-fg' },
+];
+const people = [
+  { name: t.p1, access: t.edit, note: '' },
+  { name: t.p2, access: t.view, note: t.notYet },
+];
+const due: { group: string; title: string; kind: string; when: string; pill: string; icon: IconName; tint: string; pillIcon: IconName; actions: boolean }[] = [
+  { group: t.week, title: t.asset, kind: t.prem, when: t.in3, pill: 'bg-tone-attention-bg text-tone-attention-fg', icon: 'health_and_safety', tint: 'bg-asset-insurance-bg text-asset-insurance-fg', pillIcon: 'schedule', actions: true },
+  { group: t.month, title: t.fd, kind: t.matures, when: t.in18, pill: 'bg-tone-info-bg text-tone-info-fg', icon: 'savings', tint: 'bg-asset-bank-bg text-asset-bank-fg', pillIcon: 'calendar_today', actions: false },
+];
+const card = 'bg-white rounded-2xl border border-brand-line';
+const chip = 'inline-flex items-center rounded-full border border-brand-line bg-white px-2.5 py-0.5 text-xs font-medium text-brand-text';
+const pillBase = 'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium';
+const tile = 'w-10 h-10 rounded-xl flex items-center justify-center shrink-0';
+---
+<div class="w-full max-w-[21rem] mx-auto rounded-[1.75rem] border-[6px] border-brand-navy bg-brand-bg overflow-hidden shadow-lg text-sm text-brand-text" aria-hidden="true">
+  <div class="flex items-center gap-3 px-4 pt-4 pb-2">
+    {screen !== 'renewals' && <Icon name="arrow_back" class="w-5 h-5 shrink-0" />}
+    <span class="text-lg font-semibold leading-snug">{title}</span>
+  </div>
+
+  <div class="px-4 pb-5 pt-1">
+    {formStep > 0 && (
+      <div class="mb-4">
+        <p class="text-xs font-semibold mb-2">{t.stepOf(formStep)}</p>
+        <div class="h-1 rounded-full bg-brand-line overflow-hidden"><div class="h-full bg-brand-navy" style={`width:${(formStep / 6) * 100}%`}></div></div>
+      </div>
+    )}
+
+    {screen === 'bank' && (
+      <div>
+        <div class="space-y-4">
+          {fields.map((f, n) => (
+            <div>
+              <div class="relative rounded-xl border-[1.5px] border-brand-lineStrong bg-white px-4 py-3 flex items-center justify-between gap-2">
+                <span class="absolute -top-2 left-3 bg-white px-1 text-[11px] leading-4 font-semibold rounded">{f.label}</span>
+                <span class="m-rise text-[15px]" style={`--d:${0.1 + n * 0.35}s`}>{f.value}</span>
+                {f.search && <Icon name="search" class="w-5 h-5 shrink-0 text-brand-muted" />}
+              </div>
+              {f.help && <p class="mt-1 px-4 text-xs text-brand-muted">{f.help}</p>}
+            </div>
+          ))}
+        </div>
+        <div class="mt-5 flex gap-3">
+          <span class="flex-1 rounded-xl border-[1.5px] border-brand-lineStrong py-2.5 text-center font-semibold">{t.back}</span>
+          <span class="flex-[2] rounded-xl bg-brand-gold py-2.5 text-center font-semibold text-brand-navy">{t.next}</span>
+        </div>
+      </div>
+    )}
+
+    {screen === 'types' && (
+      <div>
+        <div class={`${card} p-4`}>
+          <p class="font-semibold text-[15px]">{t.docT}</p>
+          <p class="mt-1 text-brand-muted">{t.docB}</p>
+          <p class="mt-3 flex items-center justify-center gap-2 rounded-xl border-[1.5px] border-brand-lineStrong py-2 font-semibold"><Icon name="upload_file" class="w-5 h-5 shrink-0" />{t.docBtn}</p>
+        </div>
+        <p class="mt-4 mb-2.5 font-semibold text-[15px]">{t.what}</p>
+        <div class="space-y-2">
+          {typeTiles.map((x, n) => (
+            <div class={`${card} m-rise flex items-center gap-3 p-2.5`} style={`--d:${0.1 + n * 0.2}s`}>
+              <span class={`${tile} ${x.tint}`}><Icon name={x.icon} /></span>
+              <span class="font-semibold">{t.types[n]}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {screen === 'nominees' && (
+      <div>
+        <p class="mb-2.5 font-semibold text-[15px]">{t.selNom}</p>
+        <div class="space-y-2">
+          {[[t.n1, t.n1r], [t.n2, t.n2r]].map(([name, rel], n) => (
+            <div class={`${card} m-rise flex items-center gap-3 pl-4 pr-3 py-3`} style={`--d:${0.1 + n * 0.35}s`}>
+              <div class="flex-1 min-w-0">
+                <p class="font-semibold">{name}</p>
+                <p class="text-brand-muted">{rel}</p>
+              </div>
+              <span class="relative w-[4.5rem] shrink-0 rounded-xl border-[1.5px] border-brand-lineStrong px-3 py-2">
+                <span class="absolute -top-2 left-2 bg-white px-1 text-[10px] leading-4 font-semibold whitespace-nowrap">{t.share}</span>50
+              </span>
+              <Icon name="close" class="w-5 h-5 shrink-0 text-brand-muted" />
+            </div>
+          ))}
+        </div>
+        <div class="mt-4 flex gap-3">
+          <span class="relative w-6 h-6 shrink-0">
+            <span class="absolute inset-[3px] rounded-[3px] border-2 border-brand-navy"></span>
+            <span class="m-fade absolute inset-0 text-brand-navy" style="--d:0.9s"><Icon name="check_box" /></span>
+          </span>
+          <div>
+            <p>{t.reg}</p>
+            <p class="mt-0.5 text-xs text-brand-muted">{t.regH}</p>
+          </div>
+        </div>
+      </div>
+    )}
+
+    {screen === 'sharing' && (
+      <div>
+        <div class="flex items-center gap-2 mt-1">
+          <span class={`${tile} bg-asset-insurance-bg text-asset-insurance-fg`}><Icon name="health_and_safety" /></span>
+          <span class={chip}>{t.assetType}</span>
+        </div>
+        <div class="mt-5 mb-2 flex items-center gap-2.5">
+          <span class="w-[3px] self-stretch rounded bg-brand-navy/40"></span>
+          <span class="flex-1 font-semibold text-brand-muted">{t.sharedWith}</span>
+          <span class="flex items-center gap-1.5 font-semibold"><Icon name="share" class="w-[18px] h-[18px]" />{t.shareBtn}</span>
+        </div>
+        <div class={`${card} px-4 divide-y divide-brand-line`}>
+          {people.map((p, n) => (
+            <div class="m-rise py-3" style={`--d:${0.1 + n * 0.45}s`}>
+              <p class="text-[15px] mb-1.5">{p.name}</p>
+              <p class="flex flex-wrap items-center gap-1.5">
+                <span class={chip}>{p.access}</span>
+                <span class={chip}>{t.byYou}</span>
+                {p.note && <span class="text-xs text-brand-muted">{p.note}</span>}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {screen === 'renewals' && (
+      <div>
+        <p class="flex flex-wrap gap-2">
+          <span class={`${pillBase} bg-tone-attention-bg text-tone-attention-fg`}><Icon name="schedule" class="w-3.5 h-3.5" />{t.sumWeek}</span>
+          <span class={`${pillBase} bg-tone-info-bg text-tone-info-fg`}><Icon name="calendar_today" class="w-3.5 h-3.5" />{t.sumMonth}</span>
+        </p>
+        {due.map((d, n) => (
+          <div class="m-rise" style={`--d:${0.1 + n * 0.45}s`}>
+            <p class="mt-4 mb-2 text-xs font-semibold uppercase tracking-wide text-brand-goldInk">{d.group}</p>
+            <div class={`${card} px-4 py-3`}>
+              <div class="flex items-center gap-3">
+                <span class={`${tile} ${d.tint}`}><Icon name={d.icon} /></span>
+                <div>
+                  <p class="font-semibold">{d.title}</p>
+                  <p class="text-brand-muted">{d.kind}</p>
+                </div>
+              </div>
+              <p class={`${pillBase} ${d.pill} mt-2`}><Icon name={d.pillIcon} class="w-3.5 h-3.5" />{d.when}</p>
+              {d.actions && (
+                <p class="mt-3 flex flex-wrap gap-x-5 gap-y-2 font-semibold">
+                  <span class="flex items-center gap-1.5"><Icon name="event_repeat" class="w-[18px] h-[18px]" />{t.update}</span>
+                  <span class="flex items-center gap-1.5"><Icon name="notifications_off" class="w-[18px] h-[18px]" />{t.mute}</span>
+                </p>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+</div>

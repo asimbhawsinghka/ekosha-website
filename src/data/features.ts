@@ -5,7 +5,7 @@ type Copy = { title: string; body: string };
 type Feature = { icon: IconName; en: Copy; hi: Copy };
 type Group = { en: string; hi: string; features: Feature[] };
 
-/** Every shipped feature, shown on /features/ and /hi/features/. Describe only what the app does today. */
+/** Every shipped feature: cards on the homepage, grouped on /features/ and /hi/features/. Describe only what the app does today. */
 export const FEATURE_GROUPS: Group[] = [
   {
     en: 'Getting everything in',
@@ -120,40 +120,6 @@ export const FEATURE_GROUPS: Group[] = [
         hi: { title: 'ऐप में ही मदद', body: 'अंग्रेज़ी और हिन्दी में आसान हेल्प पेज। वहीं से टूर दोबारा देखें या हमें लिखें।' },
       },
     ],
-  },
-];
-
-/** The six shown on the homepage. Some join two entries from the full list. */
-export const HOME_FEATURES: Feature[] = [
-  {
-    icon: 'upload_file',
-    en: { title: 'Less typing', body: 'Photograph a policy, or upload your CAMS or NSDL statement. eKosha fills in what it can and you check it before saving.' },
-    hi: { title: 'टाइप कम करना पड़ता है', body: 'पॉलिसी की फ़ोटो लें, या CAMS या NSDL स्टेटमेंट अपलोड करें। जितना हो सके eKosha भर देता है, सेव करने से पहले आप जाँच लें।' },
-  },
-  {
-    icon: 'group',
-    en: { title: 'Sharing you control', body: 'One asset or the whole vault. View only, or edit as well.' },
-    hi: { title: 'साझा करना आपके हाथ में', body: 'एक चीज़ या पूरा वॉल्ट। सिर्फ़ देखने के लिए, या बदलने के लिए भी।' },
-  },
-  {
-    icon: 'assignment_ind',
-    en: { title: 'Nominees and co-owners', body: 'Record who is named on each asset, so your family is not guessing when the bank asks.' },
-    hi: { title: 'नॉमिनी और सह-स्वामी', body: 'हर संपत्ति में किसका नाम है, यह दर्ज रहता है। बैंक पूछे तो परिवार को अंदाज़ा नहीं लगाना पड़ता।' },
-  },
-  {
-    icon: 'notifications',
-    en: { title: 'Renewal reminders', body: 'Premiums, FD maturities, PPF dates. Add one once and we will remind you before it arrives.' },
-    hi: { title: 'नवीनीकरण रिमाइंडर', body: 'प्रीमियम, FD की मैच्योरिटी, PPF की तारीख़। एक बार डाल दें, वक़्त से पहले याद दिला देंगे।' },
-  },
-  {
-    icon: 'attach_file',
-    en: { title: 'The paperwork, attached', body: 'Keep the policy PDF or a photo of the deed with the asset it belongs to. Nobody has to search the cupboard for it.' },
-    hi: { title: 'कागज़ भी साथ में', body: 'पॉलिसी का PDF या रजिस्ट्री की फ़ोटो उसी संपत्ति के साथ रखें। अलमारी में ढूँढने की ज़रूरत नहीं।' },
-  },
-  {
-    icon: 'translate',
-    en: { title: 'English or हिन्दी', body: 'The whole app works in both, on Android and in any browser.' },
-    hi: { title: 'हिन्दी या English', body: 'पूरा ऐप दोनों भाषाओं में चलता है, Android पर भी और ब्राउज़र में भी।' },
   },
 ];
 

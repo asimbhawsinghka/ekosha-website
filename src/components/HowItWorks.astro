@@ -1,7 +1,7 @@
 ---
 import type { Lang } from '../i18n/lang';
 import { localHref } from '../i18n/lang';
-import Icon from './Icon.astro';
+import AppScreen, { type ScreenName } from './AppScreen.astro';
 import ReadinessTree from './ReadinessTree.astro';
 
 interface Props {
@@ -31,29 +31,19 @@ const steps = isHi ? stepsHi : stepsEn;
 
 // Leaves lit after each step, and before it.
 const LIT = [1, 5, 6, 7, 7];
+const SCREENS: ScreenName[] = ['bank', 'types', 'nominees', 'sharing', 'renewals'];
 
 const t = isHi
   ? {
-      h2: 'पाँच कदम, और परिवार तैयार', sub: 'शुरुआत घर का कोई एक व्यक्ति करे। बीच में रुक जाएँ तो बाकी किसी और दिन।',
+      h2: 'पाँच कदम, और परिवार तैयार', sub: 'पहले बैंक खाते से लेकर रिमाइंडर तक, ऐप में यह सब ऐसा दिखता है।',
       leaves: (n: number) => `सेटअप के 7 में से ${n} चरण पूरे`, full: 'सातों चरण पूरे',
-      bank: 'बैंक', bankV: 'स्टेट बैंक ऑफ़ इंडिया', branch: 'शाखा', branchV: 'कोरेगाँव पार्क, पुणे', ifsc: 'IFSC', ifscV: 'eKosha ने भर दिया',
-      insurance: 'बीमा', investments: 'निवेश', retirement: 'रिटायरमेंट', property: 'प्रॉपर्टी', statement: 'स्टेटमेंट',
-      savings: 'बचत खाता', life: 'जीवन बीमा', fd: 'फ़िक्स्ड डिपॉज़िट', nobody: 'कोई नॉमिनी नहीं', n1: 'रोहन', n2: 'मीनल',
-      health: 'हेल्थ पॉलिसी', shared: 'किसके साथ साझा है', p1: 'पति या पत्नी', p1v: 'देख और बदल सकते हैं', p2: 'बहन', p2v: 'सिर्फ़ देख सकती हैं', p3: 'बाकी सब', p3v: 'नहीं देख सकते',
-      premium: 'हेल्थ पॉलिसी का प्रीमियम', days: ['7 दिन पहले', '3 दिन पहले', '1 दिन पहले', 'उसी दिन'],
       endH: 'अब जो भी हो, आपका परिवार तैयार है।', endB: 'वे देख सकते हैं कि क्या-क्या है, कहाँ है और किसमें किसका नाम है।', cta: 'एक खाते से शुरू करें',
     }
   : {
-      h2: 'Five steps to a prepared family', sub: 'One person starts. Stop after any step and pick it up another day.',
+      h2: 'Five steps to a prepared family', sub: 'This is how it looks in the app, from the first bank account to the reminders.',
       leaves: (n: number) => `${n} of 7 setup steps done`, full: 'All 7 setup steps done',
-      bank: 'Bank', bankV: 'State Bank of India', branch: 'Branch', branchV: 'Koregaon Park, Pune', ifsc: 'IFSC', ifscV: 'Filled in by eKosha',
-      insurance: 'Insurance', investments: 'Investments', retirement: 'Retirement', property: 'Property', statement: 'Statement',
-      savings: 'Savings account', life: 'Life insurance', fd: 'Fixed deposit', nobody: 'No nominee yet', n1: 'Rohan', n2: 'Meenal',
-      health: 'Health policy', shared: 'Shared with', p1: 'Your spouse', p1v: 'Can view and edit', p2: 'Your sister', p2v: 'Can view', p3: 'Everyone else', p3v: 'Cannot see it',
-      premium: 'Health policy premium', days: ['7 days before', '3 days before', '1 day before', 'On the day'],
       endH: 'Your family is prepared, whatever comes up.', endB: "They can see what you own, where it's held and who is named on it.", cta: 'Start with one account',
     };
-const card = 'bg-white rounded-xl border border-brand-line shadow-sm';
 ---
 <section id="how-it-works" class="bg-white py-20 lg:py-24">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -79,82 +69,7 @@ const card = 'bg-white rounded-xl border border-brand-line shadow-sm';
               </p>
             </div>
 
-            <!-- Pictures are illustrations of the step, so they are hidden from screen readers. No amounts (EDL §10). -->
-            <div class="rounded-2xl bg-brand-bg border border-brand-line p-4 sm:p-5 text-sm" aria-hidden="true">
-              {i === 0 && (
-                <div class={`${card} divide-y divide-brand-line`}>
-                  {[[t.bank, t.bankV], [t.branch, t.branchV], [t.ifsc, t.ifscV]].map(([k, v], n) => (
-                    <div class="flex items-center justify-between gap-4 px-4 py-3">
-                      <span class="text-brand-muted">{k}</span>
-                      <span class={`m-rise font-semibold text-right ${n === 2 ? 'text-tone-success-fg' : 'text-brand-text'}`} style={`--d:${0.1 + n * 0.3}s`}>{v}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
-              {i === 1 && (
-                <div class="flex items-center gap-3 sm:gap-4">
-                  <div class={`${card} w-20 sm:w-24 shrink-0 py-5 flex flex-col items-center gap-2 text-brand-navy`}>
-                    <Icon name="description" class="w-8 h-8" />
-                    <span class="text-xs font-semibold">{t.statement}</span>
-                  </div>
-                  <div class="flex-1 min-w-0 space-y-2">
-                    {([
-                      ['shield', t.insurance, 'bg-asset-insurance-bg text-asset-insurance-fg'],
-                      ['trending_up', t.investments, 'bg-asset-investments-bg text-asset-investments-fg'],
-                      ['savings', t.retirement, 'bg-asset-retirement-bg text-asset-retirement-fg'],
-                      ['home', t.property, 'bg-asset-property-bg text-asset-property-fg'],
-                    ] as const).map(([icon, label, tint], n) => (
-                      <div class={`${card} m-rise flex items-center gap-3 px-3 py-2`} style={`--d:${0.1 + n * 0.2}s`}>
-                        <span class={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${tint}`}><Icon name={icon} class="w-5 h-5" /></span>
-                        <span class="min-w-0 break-words font-semibold text-brand-text">{label}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-              {i === 2 && (
-                <div class={`${card} divide-y divide-brand-line`}>
-                  {[[t.savings, t.n1], [t.life, t.n2], [t.fd, '']].map(([asset, who], n) => (
-                    <div class="flex items-center justify-between gap-4 px-4 py-3">
-                      <span class="font-semibold text-brand-text">{asset}</span>
-                      <span class={`m-fade text-xs font-semibold rounded-full px-2.5 py-1 ${who ? 'bg-tone-success-bg text-tone-success-fg' : 'bg-tone-attention-bg text-tone-attention-fg'}`} style={`--d:${0.1 + n * 0.3}s`}>
-                        {who || t.nobody}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              )}
-              {i === 3 && (
-                <div class={card}>
-                  <div class="flex items-center gap-3 px-4 py-3 border-b border-brand-line">
-                    <span class="w-8 h-8 rounded-lg bg-asset-insurance-bg text-asset-insurance-fg flex items-center justify-center shrink-0"><Icon name="shield" class="w-5 h-5" /></span>
-                    <span class="font-semibold text-brand-text">{t.health}</span>
-                  </div>
-                  <p class="px-4 pt-3 text-xs text-brand-muted">{t.shared}</p>
-                  {[[t.p1, t.p1v], [t.p2, t.p2v], [t.p3, t.p3v]].map(([who, what], n) => (
-                    <div class="flex items-center justify-between gap-4 px-4 py-2.5">
-                      <span class="font-semibold text-brand-text">{who}</span>
-                      <span class={`m-fade text-right ${n === 2 ? 'text-brand-muted' : 'text-tone-success-fg font-semibold'}`} style={`--d:${0.1 + n * 0.3}s`}>{what}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
-              {i === 4 && (
-                <div class={`${card} px-4 py-4`}>
-                  <p class="font-semibold text-brand-text mb-4 flex items-center gap-2"><Icon name="notifications" class="w-5 h-5 text-brand-goldInk" />{t.premium}</p>
-                  <ul class="space-y-3">
-                    {t.days.map((d, n) => (
-                      <li class="flex items-center gap-3">
-                        <span class="relative w-5 h-5 rounded-full border-2 border-brand-lineStrong shrink-0">
-                          <span class="m-fade absolute -inset-0.5 rounded-full bg-brand-navy text-white flex items-center justify-center" style={`--d:${0.1 + n * 0.3}s`}><Icon name="check" class="w-4 h-4" /></span>
-                        </span>
-                        <span class="text-brand-text">{d}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
+            <AppScreen screen={SCREENS[i]} lang={lang} />
           </div>
         </li>
       ))}

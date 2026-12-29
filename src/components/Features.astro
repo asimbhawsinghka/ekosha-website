@@ -1,7 +1,6 @@
 ---
 import type { Lang } from '../i18n/lang';
-import { localHref } from '../i18n/lang';
-import { HOME_FEATURES, featureCopy } from '../data/features';
+import { FEATURE_GROUPS, featureCopy } from '../data/features';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -9,32 +8,33 @@ interface Props {
 }
 const { lang = 'en' } = Astro.props;
 const t = lang === 'hi'
-  ? { h2: 'ऐप में क्या-क्या मिलता है', sub: 'भारतीय परिवारों के लिए बना है, बचत खाते से लेकर घर के फ़्लैट तक।', all: 'सारी सुविधाएँ देखें' }
-  : { h2: 'What the app does', sub: 'Built for Indian families, from the savings account to the family flat.', all: 'See every feature' };
+  ? { h2: 'ऐप में क्या-क्या मिलता है', sub: 'भारतीय परिवारों के लिए बना है, बचत खाते से लेकर घर के फ़्लैट तक।' }
+  : { h2: 'What the app does', sub: 'Built for Indian families, from the savings account to the family flat.' };
+const features = FEATURE_GROUPS.flatMap((g) => g.features);
 ---
 <section id="features" class="bg-brand-bg py-20 lg:py-24">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="max-w-2xl mb-12">
+    <div class="text-center mb-5">
       <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-4 tracking-tight">{t.h2}</h2>
-      <p class="text-brand-muted text-lg">{t.sub}</p>
+      <p class="text-brand-muted max-w-2xl mx-auto text-lg">{t.sub}</p>
+    </div>
+    <!-- Gold rule -->
+    <div class="flex justify-center mb-14">
+      <div class="w-14 h-1 bg-brand-gold rounded-full"></div>
     </div>
 
-    <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-9">
-      {HOME_FEATURES.map((f) => (
-        <li class="flex gap-4">
-          <span class="w-11 h-11 shrink-0 rounded-xl bg-brand-navy text-brand-gold flex items-center justify-center">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+      {features.map((f, i) => (
+        <div class="flex gap-4 sm:block rounded-2xl p-5 sm:p-6 bg-white border border-brand-navy/10 shadow-sm hover:shadow-md hover:border-brand-gold/40 transition-all duration-200">
+          <div class={`w-12 h-12 shrink-0 rounded-xl flex items-center justify-center sm:mb-5 ${i % 2 === 0 ? 'bg-brand-navy text-brand-gold' : 'bg-brand-gold/20 border border-brand-gold/30 text-brand-navy'}`}>
             <Icon name={f.icon} />
-          </span>
-          <div>
-            <h3 class="text-lg font-bold text-brand-navy mb-1">{featureCopy(f, lang).title}</h3>
-            <p class="text-brand-muted leading-relaxed">{featureCopy(f, lang).body}</p>
           </div>
-        </li>
+          <div>
+            <h3 class="text-lg font-bold text-brand-navy mb-1 sm:mb-2">{featureCopy(f, lang).title}</h3>
+            <p class="text-brand-muted text-sm leading-relaxed">{featureCopy(f, lang).body}</p>
+          </div>
+        </div>
       ))}
-    </ul>
-
-    <p class="mt-12">
-      <a href={localHref(lang, '/features/')} data-cta="features_see_all" class="font-semibold text-brand-navy underline decoration-brand-gold decoration-2 underline-offset-4 hover:text-brand-goldInk transition-colors">{t.all}</a>
-    </p>
+    </div>
   </div>
 </section>
