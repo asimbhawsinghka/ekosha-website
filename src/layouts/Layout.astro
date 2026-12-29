@@ -1,5 +1,6 @@
 ---
 import Analytics from '../components/Analytics.astro';
+import Motion from '../components/Motion.astro';
 
 interface Props {
   title?: string;
@@ -13,8 +14,8 @@ interface Props {
 }
 
 const {
-  title = "eKosha | Your Family's Financial Safety Net, Organised and Secure",
-  description = 'eKosha is a private, encrypted place for Indian families to keep track of their assets and nominees, and to share that information with the people they trust.',
+  title = 'eKosha | Know what you own, and what your family needs to do',
+  description = 'Keep a private, encrypted record of your bank accounts, insurance, investments, property and nominees, and share it with the family members you choose.',
   image = '/og-image.png',
   noindex = false,
   lang = 'en',
@@ -96,7 +97,7 @@ const structuredData = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="eKosha: help your family stay financially prepared" />
+    <meta property="og:image:alt" content="eKosha: know what you own, and what your family needs to do when it matters most" />
     <meta property="og:site_name" content="eKosha" />
     <meta property="og:locale" content={isHi ? 'hi_IN' : 'en_IN'} />
 
@@ -105,7 +106,7 @@ const structuredData = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content="eKosha: help your family stay financially prepared" />
+    <meta name="twitter:image:alt" content="eKosha: know what you own, and what your family needs to do when it matters most" />
 
     <!-- Language detection. Runs before first paint, only on English pages that have a Hindi twin:
          a visitor whose first supported browser language is Hindi is sent to the Hindi page, unless they
@@ -174,5 +175,6 @@ const structuredData = {
   </head>
   <body class="font-sans text-brand-text bg-white antialiased">
     <slot />
+    <Motion />
   </body>
 </html>

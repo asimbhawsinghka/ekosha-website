@@ -16,14 +16,14 @@ const allPosts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 );
 
 let posts: CollectionEntry<'blog'>[] = allPosts.slice(0, CARD_COUNT);
-let heading = 'From the eKosha Blog';
+let heading = 'From the eKosha blog';
 let subheading =
-  'Practical guidance on getting your family’s finances written down and in order.';
+  'Checklists and plain explanations for sorting out the family paperwork.';
 
 if (allPosts.length > 0) {
   const popularSlugs = await fetchPopularBlogSlugs();
   if (popularSlugs.length > 0) {
-    const bySlug = new Map(allPosts.map((p) => [p.slug, p]));
+    const bySlug = new Map<string, CollectionEntry<'blog'>>(allPosts.map((p) => [p.slug, p]));
     const popular = popularSlugs
       .map((slug) => bySlug.get(slug))
       .filter((p): p is CollectionEntry<'blog'> => Boolean(p));
@@ -32,7 +32,7 @@ if (allPosts.length > 0) {
       const seen = new Set(popular.map((p) => p.slug));
       const filler = allPosts.filter((p) => !seen.has(p.slug));
       posts = [...popular, ...filler].slice(0, CARD_COUNT);
-      heading = 'Most Read on the eKosha Blog';
+      heading = 'Most read on the eKosha blog';
       subheading = 'What other families are reading at the moment.';
     }
   }
@@ -42,19 +42,15 @@ const dateFmt = (d: Date) =>
   new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }).format(d);
 ---
 {posts.length > 0 && (
-  <section id="blog" class="bg-white py-24">
+  <section id="blog" class="bg-brand-bg py-20 lg:py-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-5">
+      <div class="text-center mb-12">
         <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-4 tracking-tight">
           {heading}
         </h2>
         <p class="text-brand-muted max-w-2xl mx-auto text-lg">
           {subheading}
         </p>
-      </div>
-      <!-- Gold rule -->
-      <div class="flex justify-center mb-14">
-        <div class="w-14 h-1 bg-brand-gold rounded-full"></div>
       </div>
 
       <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
@@ -94,7 +90,7 @@ const dateFmt = (d: Date) =>
           data-cta="homepage_blog_view_all"
           class="inline-flex items-center gap-2 text-brand-navy font-semibold hover:text-brand-goldInk transition-colors"
         >
-          Read more on the eKosha Blog
+          Read more on the blog
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
           </svg>

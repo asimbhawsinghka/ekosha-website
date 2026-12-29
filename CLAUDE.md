@@ -20,7 +20,10 @@ changing UI or copy). Colours come from `design/tokens.json` (a vendored copy �
 foundation), consumed by `tailwind.config.mjs`; `npm run check:tokens` (also the `prebuild` step) verifies them.
 Key rules for this site: **gold is a fill, or text on navy only** — on light backgrounds use `brand.goldInk`
 (`text-brand-goldInk`, `hover:text-brand-goldInk`); never `text-brand-gold` on white/ivory (1.96:1). Show **no money
-totals** in any mock (EDL §10). No emoji icons in new work.
+totals** in any mock (EDL §10). No emoji icons in new work: use `Icon.astro` (Material Symbols Rounded, paths in `src/data/icons.ts`).
+
+**Copy rules** live in the foundation: `02-brand/voice.md` (no em or en dashes, varied lengths, no repeated stock phrases) and
+`02-brand/hindi-voice.md` (conversational Hindi). Audience: `05-audience/audience.md`. eKosha is for any household, not only parents.
 
 ## Tech Stack
 - **Framework**: Astro 4.16.0 (static output, no JS framework)
@@ -58,10 +61,16 @@ src/
   components/
     Nav.astro          # Sticky top nav
     Hero.astro         # Full-width hero with card mockup
-    Problem.astro      # 4-card problem statement (incl. missed renewal dates)
-    Features.astro     # 18-card feature grid (cards added from Dec 2026 use inline SVG icons, not emoji) (id="features")
+    Situations.astro   # "Which of these is your family?": six situations (id="situations")
+    ReadinessTree.astro # Seven-leaf progress tree (EDL §2); always paired with text
+    Motion.astro       # Styles + tiny script for explanatory motion (EDL §3.6), loaded in Layout
+    Icon.astro         # Inline Material Symbols icon by name
+    Founder.astro      # Who makes eKosha (id="about")
+    FeaturesPage.astro # /features/ and /hi/features/: every shipped feature
+    AppScreen.astro    # The five app screens in HowItWorks; layout and labels copied from the Flutter app
+    Features.astro     # Six main features as cards, links to /features/ (id="features"); copy in src/data/features.ts
     Reminders.astro    # Renewal reminders: use cases + notification/renewals-page mocks (id="reminders")
-    HowItWorks.astro   # 3-step process (id="how-it-works")
+    HowItWorks.astro   # Five illustrated steps with the Readiness Tree (id="how-it-works")
     Security.astro     # "Your data, your control" section (id="security"): who-sees-what table + 6 cards, links to /security/
     Pricing.astro      # 2-card pricing (id="pricing")
     FAQ.astro          # Native details/summary accordion (id="faq")
@@ -78,6 +87,7 @@ src/
     blog/index.astro   # Blog listing page
     blog/[...slug].astro # Per-article route from the collection
     rss.xml.js         # RSS feed at /rss.xml (@astrojs/rss)
+    features.astro     # /features/, full feature list (hi twin in pages/hi)
     security.astro     # /security/ — who sees what, hosting (Mumbai), services used, user controls
     privacy.astro      # Privacy policy (v1.2 — mirror of the app's assets/legal/privacy_policy.md)
     terms.astro        # Terms of service stub (4 sections)
@@ -116,17 +126,19 @@ public/
 ## Component Patterns
 
 ### Section background alternation
+In page order:
 - Hero: `bg-brand-navy`
-- Problem: `bg-brand-bg`
-- Features: `bg-white`
+- Situations: `bg-brand-bg`
+- HowItWorks: `bg-white`
+- Features: `bg-brand-bg`
 - Reminders: `bg-brand-navy`
-- HowItWorks: `bg-brand-bg`
-- Security: `bg-white`
+- Security and Founder: `bg-white`
 - Pricing: `bg-brand-bg`
 - FAQ: `bg-white`
+- BlogCarousel (English only): `bg-brand-bg`
 
 ### Section IDs for nav scroll links
-`#features`, `#reminders`, `#how-it-works`, `#security`, `#pricing`, `#faq`
+`#situations`, `#how-it-works`, `#features`, `#reminders`, `#security`, `#about`, `#pricing`, `#faq`
 
 ### CTA target
 All buttons and "Get Started" / "Log In" links use: `https://app.ekosha.co.in`
@@ -136,6 +148,9 @@ Define as a local constant `const APP_URL = 'https://app.ekosha.co.in'` in each 
 - FAQ accordion uses native `<details class="group">` / `<summary>` only
 - Nav has no mobile hamburger JS — mobile shows only logo + CTA button
 - `group-open:rotate-180` Tailwind variant handles chevron animation in FAQ
+- **Exception: motion.** `Motion.astro` ships one small inline script that starts `[data-play]` pictures once, when first
+  seen. Children use `m-leaf`, `m-fade` or `m-rise` with a `--d` delay. The finished picture must be the default markup, so
+  the page is complete without scripts or with reduced motion. No loops, nothing tied to scroll position, 2.5 s at most.
 - **Exception — analytics:** `src/components/Analytics.astro` ships a small bundled
   `posthog-js` script (loaded in `Layout.astro` `<head>`). This is the only intentional
   runtime JS beyond the pricing toggle.
@@ -163,7 +178,7 @@ Define as a local constant `const APP_URL = 'https://app.ekosha.co.in'` in each 
   Store → `play_store`, App Store → `app_store`) — this is the true website→app conversion, distinct
   from internal `/invite` navigation; `faq_opened {question, path}` on opening a FAQ `<details>`
   (labelled via `data-faq` in `FAQ.astro`); `section_viewed {section, path}` once per page when a
-  homepage section (`features`/`reminders`/`how-it-works`/`security`/`pricing`/`faq`) scrolls into view;
+  homepage section (`situations`/`how-it-works`/`features`/`reminders`/`security`/`about`/`pricing`/`faq`/`blog`) scrolls into view;
   `scroll_depth {percent, path}` at the 25/50/75/100% milestones;
   `ios_install_instructions_viewed {path}` when an iOS visitor on `/invite/` expands the optional Add-to-Home-Screen
   steps (the iOS install funnel). Campaign links follow the UTM naming guide in `README.md`. Attribution (UTM source/medium/
@@ -176,7 +191,7 @@ Define as a local constant `const APP_URL = 'https://app.ekosha.co.in'` in each 
   `.env.example`); empty key → analytics no-ops. Set in Netlify env vars.
 
 ### Hindi (/hi/)
-- Every page except the blog has a Hindi twin under `/hi/`: homepage, security, privacy, terms, delete-account, invite
+- Every page except the blog has a Hindi twin under `/hi/`: homepage, features, security, privacy, terms, delete-account, invite
   and 404. They are real static pages — no client-side translation, no translation API, no key.
 - **Component-based pages** (homepage sections, `SecurityPage.astro`, `InvitePage.astro`) take a `lang` prop
   (`'en' | 'hi'`) and hold English and Hindi copy side by side (`xxxEn` / `xxxHi`); list pairs are length-checked at
@@ -185,7 +200,8 @@ Define as a local constant `const APP_URL = 'https://app.ekosha.co.in'` in each 
   the English section numbering. They show `HindiLegalNotice` (the English version governs). **When you change a legal
   page, update both files in the same commit and keep the version/date lines identical.**
 - **Adding or changing copy: update both languages in the same commit.** Use the app's reviewed Hindi terms
-  (नॉमिनी, सह-स्वामी, साझा, नवीनीकरण, बकाया, म्यूचुअल फंड); see `ekosha_flutter_native/lib/l10n/app_hi.arb`.
+  (नॉमिनी, सह-स्वामी, साझा, नवीनीकरण, बकाया, म्यूचुअल फंड) and exact labels for app screens; elsewhere write
+  conversational Hindi per the foundation's `hindi-voice.md`. See `ekosha_flutter_native/lib/l10n/app_hi.arb`.
 - Hindi copy is a **draft pending native-speaker review** (legal pages: also legal review). Only the blog stays English
   — the Hindi nav label says "ब्लॉग (English)". Emails and push notifications are English in the app too.
 - `Layout.astro` takes `lang` and `alternates` (emits `hreflang` en-IN / hi-IN / x-default, `og:locale`, Noto Sans

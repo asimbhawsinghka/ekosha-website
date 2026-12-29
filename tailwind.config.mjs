@@ -6,6 +6,7 @@ import typography from '@tailwindcss/typography';
 const tokens = JSON.parse(readFileSync(new URL('./design/tokens.json', import.meta.url), 'utf-8'));
 const light = tokens.colors.light;
 const tones = tokens.colors.tones.light;
+const assetTints = tokens.colors.assetTints.light;
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -32,6 +33,10 @@ export default {
         // Calm semantic tones (EDL §3.1.3): foreground on soft container.
         tone: Object.fromEntries(
           Object.entries(tones).map(([name, v]) => [name, { fg: v.fg, bg: v.bg }]),
+        ),
+        // Asset-type tiles (EDL §3.7): glyph on its tint.
+        asset: Object.fromEntries(
+          Object.entries(assetTints).map(([name, v]) => [name, { fg: v.glyph, bg: v.tint }]),
         ),
       },
       fontFamily: {

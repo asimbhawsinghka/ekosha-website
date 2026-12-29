@@ -10,8 +10,8 @@ const isHi = lang === 'hi';
 const year = new Date().getFullYear();
 // The blog is English only; its Hindi label says so.
 const t = isHi
-  ? { heading: 'आज ही अपने परिवार की आर्थिक तैयारी शुरू करें।', sub: 'पहली संपत्ति जोड़ने में बस कुछ मिनट लगते हैं।', cta: 'मुफ़्त शुरू करें', logoAlt: 'eKosha लोगो', app: 'ऐप पाएँ', blog: 'ब्लॉग (English)', security: 'सुरक्षा', privacy: 'गोपनीयता नीति', terms: 'सेवा की शर्तें', del: 'खाता हटाएँ', rights: 'सर्वाधिकार सुरक्षित।' }
-  : { heading: "Start building your family's financial safety net today.", sub: 'Adding your first asset takes a few minutes.', cta: 'Get Started Free', logoAlt: 'eKosha logo', app: 'Get the App', blog: 'Blog', security: 'Security', privacy: 'Privacy Policy', terms: 'Terms of Service', del: 'Delete Account', rights: 'All rights reserved.' };
+  ? { heading: 'बस एक खाते से शुरुआत कीजिए।', sub: 'कुछ मिनट का काम है। बाकी सब इसी हफ़्ते हो, ऐसा ज़रूरी नहीं।', cta: 'मुफ़्त में शुरू करें', logoAlt: 'eKosha लोगो', app: 'ऐप पाएँ', blog: 'ब्लॉग (English)', security: 'सुरक्षा', privacy: 'गोपनीयता नीति', terms: 'सेवा की शर्तें', del: 'खाता हटाएँ', features: 'सुविधाएँ', rights: 'सर्वाधिकार सुरक्षित।' }
+  : { heading: 'Start with one account.', sub: "It takes a few minutes. The rest doesn't have to happen this week.", cta: 'Get started free', logoAlt: 'eKosha logo', app: 'Get the app', blog: 'Blog', security: 'Security', privacy: 'Privacy policy', terms: 'Terms of service', del: 'Delete account', features: 'Features', rights: 'All rights reserved.' };
 ---
 <footer class="bg-brand-navy">
 
@@ -21,7 +21,7 @@ const t = isHi
       <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">
         {t.heading}
       </h2>
-      <p class="text-white/60 text-lg mb-8 max-w-xl mx-auto">
+      <p class="text-white/75 text-lg mb-8 max-w-xl mx-auto">
         {t.sub}
       </p>
       <a
@@ -45,8 +45,9 @@ const t = isHi
       </a>
 
       <!-- Links -->
-      <nav class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-white/60">
+      <nav class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-white/75">
         <a href={localHref(lang, '/invite/')} data-cta="footer_get_app" class="hover:text-white transition-colors">{t.app}</a>
+        <a href={localHref(lang, '/features/')} class="hover:text-white transition-colors">{t.features}</a>
         <a href="/blog/" class="hover:text-white transition-colors">{t.blog}</a>
         <a href={localHref(lang, '/security/')} class="hover:text-white transition-colors">{t.security}</a>
         <a href={localHref(lang, '/privacy/')} class="hover:text-white transition-colors">{t.privacy}</a>
@@ -58,7 +59,7 @@ const t = isHi
       </nav>
 
       <!-- Copyright -->
-      <p class="text-white/40 text-xs">
+      <p class="text-white/65 text-xs">
         &copy; {year} eKosha. {t.rights}
       </p>
 

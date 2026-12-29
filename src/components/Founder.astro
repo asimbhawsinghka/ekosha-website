@@ -1,0 +1,42 @@
+---
+import type { Lang } from '../i18n/lang';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const t = lang === 'hi'
+  ? {
+      h2: 'eKosha के पीछे कौन है',
+      intro: 'Asim Bhawsinghka प्रोडक्ट मैनेजर हैं। दस साल से ज़्यादा समय से उनका काम रहा है बिखरे हुए डेटा को ऐसा बनाना कि लोग उसे आसानी से ढूँढ सकें और इस्तेमाल कर सकें।',
+      quote: 'घर का हिसाब अक्सर एक ही व्यक्ति रखता है, और सब कुछ उसी को याद रखना पड़ता है। eKosha इसलिए है कि ज़रूरत की चीज़ घर में कोई भी ढूँढ सके।',
+      role: 'संस्थापक, eKosha',
+    }
+  : {
+      h2: "Who's behind eKosha",
+      intro: 'Asim Bhawsinghka is a product manager. For more than ten years the job has been taking scattered data and making it easy for people to find and use.',
+      quote: "At home, keeping track of everything usually falls to one person and their memory. I'm building eKosha so the rest of the family can find things too.",
+      role: 'Founder, eKosha',
+    };
+---
+<section id="about" class="bg-white pb-20 lg:pb-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="border-t border-brand-line pt-16 grid lg:grid-cols-[1fr_1.6fr] gap-8 lg:gap-16">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy mb-3 tracking-tight">{t.h2}</h2>
+        <p class="text-brand-muted leading-relaxed">{t.intro}</p>
+      </div>
+      <figure>
+        <blockquote class="text-xl sm:text-2xl font-semibold text-brand-navy leading-relaxed border-l-4 border-brand-gold pl-6">
+          <p>{t.quote}</p>
+        </blockquote>
+        <figcaption class="mt-5 pl-7 text-brand-muted">
+          <span class="font-semibold text-brand-navy">Asim Bhawsinghka</span><br />{t.role}
+        </figcaption>
+        <p class="mt-5 pl-7 flex flex-wrap gap-x-6 gap-y-2 font-semibold">
+          <a href="mailto:support@ekosha.co.in" class="text-brand-navy underline decoration-brand-gold decoration-2 underline-offset-4 hover:text-brand-goldInk transition-colors">support@ekosha.co.in</a>
+        </p>
+      </figure>
+    </div>
+  </div>
+</section>

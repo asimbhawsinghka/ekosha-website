@@ -1,87 +1,90 @@
 ---
 import type { Lang } from '../i18n/lang';
+import { localHref } from '../i18n/lang';
+import AppScreen, { type ScreenName } from './AppScreen.astro';
+import ReadinessTree from './ReadinessTree.astro';
 
 interface Props {
   lang?: Lang;
 }
 const { lang = 'en' } = Astro.props;
 const isHi = lang === 'hi';
+
+// Five steps that group the app's seven Vault Setup items: bank | insurance, investments, retirement,
+// property | nominee | family share. The fifth step (dates) is not a setup item, so the tree stays full.
 const stepsEn = [
-  {
-    num: '01',
-    badgeBg: 'bg-brand-navy',
-    badgeText: 'text-white',
-    title: 'Add your assets',
-    body: 'Add bank accounts, investments, property and insurance in a couple of minutes each. Pick your branch or fund scheme from a list, or import a document or statement and review the pre-filled details.',
-  },
-  {
-    num: '02',
-    badgeBg: 'bg-brand-gold',
-    badgeText: 'text-brand-navy',
-    title: 'Choose who sees what',
-    body: 'Give family members access to the whole vault or only to the assets you pick. Each person can view only, or edit as well.',
-  },
-  {
-    num: '03',
-    badgeBg: 'bg-brand-navy',
-    badgeText: 'text-white',
-    title: 'Your family knows where to look',
-    body: 'If you are ever unavailable, your family can see what you own and where it is held. That is what they need to start a claim.',
-  },
+  { title: 'Start with one account', body: 'Your main savings account is a good first entry. Pick the bank and branch from a list and eKosha fills in the IFSC code.' },
+  { title: 'Add the rest as you find it', body: 'Insurance, investments, retirement savings, property. Upload a policy and eKosha suggests the details for you to check. A CAMS, KFintech, NSDL or CDSL statement can bring in several holdings together.' },
+  { title: 'Write down the nominees', body: "Note who is named on each asset, and you'll soon see where nobody is. The change itself still happens at the bank or insurer." },
+  { title: 'Share with someone close', body: 'Give your spouse the whole vault, or only the health policy. You decide if they can view it or edit it too. You can also take access back.' },
+  { title: 'Keep it up to date', body: "Add the due dates. You'll hear from eKosha 7 days before, then 3, then 1, and again on the day." },
 ];
 const stepsHi = [
-  {
-    num: '01',
-    badgeBg: 'bg-brand-navy',
-    badgeText: 'text-white',
-    title: 'अपनी संपत्तियाँ जोड़ें',
-    body: 'बैंक खाते, निवेश, अचल संपत्ति और बीमा हर एक कुछ ही मिनट में जोड़ें। सूची से अपनी शाखा या फंड स्कीम चुनें, या कोई दस्तावेज़ या स्टेटमेंट आयात करके पहले से भरा ब्योरा जाँच लें।',
-  },
-  {
-    num: '02',
-    badgeBg: 'bg-brand-gold',
-    badgeText: 'text-brand-navy',
-    title: 'तय करें कौन क्या देखे',
-    body: 'परिवारजनों को पूरे वॉल्ट या केवल आपकी चुनी हुई संपत्तियों तक पहुँच दें। हर व्यक्ति केवल देख सकता है, या बदलाव भी कर सकता है।',
-  },
-  {
-    num: '03',
-    badgeBg: 'bg-brand-navy',
-    badgeText: 'text-white',
-    title: 'परिवार को पता रहता है कहाँ देखना है',
-    body: 'अगर आप कभी उपलब्ध न हों, तो परिवार देख सकता है कि आपके पास क्या है और वह कहाँ रखा है। दावा शुरू करने के लिए उन्हें यही चाहिए।',
-  },
+  { title: 'एक खाते से शुरू करें', body: 'अपने मुख्य बचत खाते से शुरुआत कीजिए। सूची से बैंक और शाखा चुनिए, IFSC कोड eKosha भर देगा।' },
+  { title: 'बाकी चीज़ें जैसे-जैसे मिलें, जोड़ते जाएँ', body: 'बीमा, निवेश, रिटायरमेंट की बचत, प्रॉपर्टी। पॉलिसी अपलोड करें तो eKosha जानकारी भरकर दिखाता है, आप बस जाँच लें। CAMS, KFintech, NSDL या CDSL स्टेटमेंट से कई निवेश एक साथ जुड़ सकते हैं।' },
+  { title: 'नॉमिनी लिख लें', body: 'किस खाते या पॉलिसी में किसका नाम है, यह दर्ज करें। जहाँ किसी का नाम नहीं है, वह भी पता चल जाएगा। नॉमिनी बदलवाने के लिए बैंक या बीमा कंपनी के पास ही जाना होगा।' },
+  { title: 'किसी अपने के साथ साझा करें', body: 'पति या पत्नी को पूरा वॉल्ट दिखाएँ, या सिर्फ़ हेल्थ पॉलिसी। वे सिर्फ़ देखें या बदल भी सकें, यह आप तय करते हैं। साझा करना कभी भी बंद किया जा सकता है।' },
+  { title: 'जानकारी ताज़ा रखें', body: 'तारीख़ें जोड़ दें। eKosha 7 दिन पहले याद दिलाएगा, फिर 3 दिन, फिर 1 दिन पहले, और उस दिन भी।' },
 ];
+if (stepsHi.length !== stepsEn.length) throw new Error('Hindi steps out of sync with English');
 const steps = isHi ? stepsHi : stepsEn;
+
+// Leaves lit after each step, and before it.
+const LIT = [1, 5, 6, 7, 7];
+const SCREENS: ScreenName[] = ['bank', 'types', 'nominees', 'sharing', 'renewals'];
+
 const t = isHi
-  ? { h2: 'कुछ ही मिनट में शुरू करें', sub: 'eKosha हर परिवारजन के लिए सरल बनाया गया है, चाहे उन्हें तकनीक की कितनी भी जानकारी हो।' }
-  : { h2: 'Set Up in Minutes', sub: 'eKosha is designed to be simple for every family member, regardless of technical experience.' };
+  ? {
+      h2: 'पाँच कदम, और परिवार तैयार', sub: 'पहले बैंक खाते से लेकर रिमाइंडर तक, ऐप में यह सब ऐसा दिखता है।',
+      leaves: (n: number) => `सेटअप के 7 में से ${n} चरण पूरे`, full: 'सातों चरण पूरे',
+      endH: 'अब जो भी हो, आपका परिवार तैयार है।', endB: 'वे देख सकते हैं कि क्या-क्या है, कहाँ है और किसमें किसका नाम है।', cta: 'एक खाते से शुरू करें',
+    }
+  : {
+      h2: 'Five steps to a prepared family', sub: 'This is how it looks in the app, from the first bank account to the reminders.',
+      leaves: (n: number) => `${n} of 7 setup steps done`, full: 'All 7 setup steps done',
+      endH: 'Your family is prepared, whatever comes up.', endB: "They can see what you own, where it's held and who is named on it.", cta: 'Start with one account',
+    };
 ---
-<section id="how-it-works" class="bg-brand-bg py-24">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-5">
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-4 tracking-tight">
-        {t.h2}
-      </h2>
-      <p class="text-brand-muted max-w-2xl mx-auto text-lg">
-        {t.sub}
-      </p>
-    </div>
-    <!-- Gold rule -->
-    <div class="flex justify-center mb-14">
-      <div class="w-14 h-1 bg-brand-gold rounded-full"></div>
+<section id="how-it-works" class="bg-white py-20 lg:py-24">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-14">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-4 tracking-tight">{t.h2}</h2>
+      <p class="text-brand-muted text-lg">{t.sub}</p>
     </div>
 
-    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-10 max-w-5xl mx-auto">
-      {steps.map(s => (
-        <div class="text-center">
-          <div class={`w-16 h-16 rounded-full ${s.badgeBg} ${s.badgeText} text-2xl font-extrabold flex items-center justify-center mx-auto mb-6 shadow-md`}>
-            {s.num}
+    <ol>
+      {steps.map((s, i) => (
+        <li class="relative pl-14 sm:pl-20 pb-12 lg:pb-14" data-play>
+          <!-- Gold line joining the steps -->
+          <span class="absolute left-5 sm:left-6 top-0 bottom-0 w-0.5 -translate-x-1/2 bg-brand-gold" aria-hidden="true"></span>
+          <span class="absolute left-0 top-0 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-brand-navy text-white font-bold text-lg flex items-center justify-center ring-4 ring-white" aria-hidden="true">{i + 1}</span>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 items-start">
+            <div class="pt-1.5">
+              <h3 class="text-xl font-bold text-brand-navy mb-2">{s.title}</h3>
+              <p class="text-brand-muted leading-relaxed">{s.body}</p>
+              <p class="mt-4 flex items-center gap-2.5 text-sm font-semibold text-brand-navy">
+                <ReadinessTree lit={LIT[i]} from={i === 0 ? 0 : LIT[i - 1]} delay={0.9} class="w-12 h-12 shrink-0" />
+                {LIT[i] === 7 ? t.full : t.leaves(LIT[i])}
+              </p>
+            </div>
+
+            <AppScreen screen={SCREENS[i]} lang={lang} />
           </div>
-          <h3 class="text-xl font-bold text-brand-navy mb-3">{s.title}</h3>
-          <p class="text-brand-muted leading-relaxed">{s.body}</p>
-        </div>
+        </li>
       ))}
+    </ol>
+
+    <!-- The goal -->
+    <div class="rounded-2xl bg-brand-navy px-6 py-8 sm:px-10 sm:py-10 flex flex-col sm:flex-row items-center gap-6 sm:gap-10 text-center sm:text-left">
+      <ReadinessTree lit={7} onDark class="w-28 h-28 shrink-0" />
+      <div class="flex-1">
+        <h3 class="text-2xl font-extrabold text-white mb-2 tracking-tight">{t.endH}</h3>
+        <p class="text-white/75 leading-relaxed">{t.endB}</p>
+      </div>
+      <a href={localHref(lang, '/invite/')} data-cta="how_it_works_start" class="shrink-0 inline-flex items-center justify-center bg-brand-gold text-brand-navy font-bold px-7 py-3.5 rounded-xl hover:bg-opacity-90 transition-all">
+        {t.cta}
+      </a>
     </div>
   </div>
 </section>

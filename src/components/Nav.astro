@@ -11,12 +11,12 @@ const { lang = 'en', altHref } = Astro.props;
 const isHi = lang === 'hi';
 const APP_URL = 'https://app.ekosha.co.in';
 const labels = isHi
-  ? { features: 'सुविधाएँ', reminders: 'रिमाइंडर', how: 'कैसे काम करता है', security: 'सुरक्षा', pricing: 'मूल्य', blog: 'ब्लॉग (English)', login: 'लॉग इन', start: 'शुरू करें', logoAlt: 'eKosha लोगो', switchLabel: 'English', switchAria: 'Switch to English' }
-  : { features: 'Features', reminders: 'Reminders', how: 'How It Works', security: 'Security', pricing: 'Pricing', blog: 'Blog', login: 'Log In', start: 'Get Started', logoAlt: 'eKosha logo', switchLabel: 'हिन्दी', switchAria: 'हिन्दी में देखें' };
+  ? { features: 'सुविधाएँ', reminders: 'रिमाइंडर', how: 'कैसे काम करता है', security: 'सुरक्षा', pricing: 'कीमत', blog: 'ब्लॉग (English)', login: 'लॉग इन', start: 'शुरू करें', logoAlt: 'eKosha लोगो', switchLabel: 'English', switchAria: 'Switch to English' }
+  : { features: 'Features', reminders: 'Reminders', how: 'How it works', security: 'Security', pricing: 'Pricing', blog: 'Blog', login: 'Log in', start: 'Get started', logoAlt: 'eKosha logo', switchLabel: 'हिन्दी', switchAria: 'हिन्दी में देखें' };
 const navLinks = [
+  { label: labels.how, href: localHref(lang, '/#how-it-works') },
   { label: labels.features, href: localHref(lang, '/#features') },
   { label: labels.reminders, href: localHref(lang, '/#reminders') },
-  { label: labels.how, href: localHref(lang, '/#how-it-works') },
   { label: labels.security, href: localHref(lang, '/security/') },
   { label: labels.pricing, href: localHref(lang, '/#pricing') },
   { label: labels.blog, href: '/blog/' },
@@ -32,7 +32,7 @@ const navLinks = [
     </a>
 
     <!-- Desktop nav links -->
-    <ul class="hidden md:flex items-center gap-8">
+    <ul class="hidden md:flex items-center gap-4 lg:gap-8">
       {navLinks.map(link => (
         <li>
           <a
