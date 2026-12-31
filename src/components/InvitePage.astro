@@ -251,7 +251,18 @@ const APP_STORE_URL = 'https://apps.apple.com/app/id0000000000';
     // The token is for analytics attribution only — the backend's invite-acceptance
     // logic matches the recipient by email, so nothing here blocks or branches on it.
     const token = new URLSearchParams(window.location.search).get('token');
-    if (token) sessionStorage.setItem('invite_token', token);
+    if (token) {
+      try { sessionStorage.setItem('invite_token', token); } catch { /* storage blocked */ }
+      // Carry the token to the web app, which counts an opened invite from
+      // `/invite?token=…`. Only links to the app change; Play never gets it.
+      document.querySelectorAll('a[href]').forEach(function (link) {
+        if (link.hostname !== 'app.ekosha.co.in') return;
+        const url = new URL(link.href);
+        url.pathname = '/invite';
+        url.searchParams.set('token', token);
+        link.href = url.toString();
+      });
+    }
 
     // Desktop / non-redirected visitors: tag the Play badge with the same utm referrer.
     var playBadge = document.querySelector('[data-cta="invite_play_store"]');
