@@ -163,7 +163,11 @@ Define as a local constant `const APP_URL = 'https://app.ekosha.co.in'` in each 
   `posthog.register(...)`, matching the app's convention — `surface` (product area:
   `marketing-website` vs the app's `app`) and `platform` (runtime: the site is always `web`; the
   Flutter app sets `web`/`android`/`ios`). Filter/break-down any insight by `surface` and/or
-  `platform`.
+  `platform`. `environment` is always `production`, matching the app's label (nothing is sent from other hosts).
+- **Invite codes never reach PostHog:** `/invite/` passes `?token=` on to the web app's `/invite`, and `before_send` in
+  `Analytics.astro` removes it from every address in every event. Never send it to Play or as a property.
+- **Check:** `npm run test:analytics` builds the site and drives the real pages in Chromium (nothing leaves the machine).
+  Run it after touching `Analytics.astro` or `InvitePage.astro`; first time: `npx playwright install chromium`.
 - **Identity:** `persistence: 'localStorage+cookie'` with `cross_subdomain_cookie` shares the
   anonymous id via a first-party cookie on `.ekosha.co.in`, so the journey links to the web app
   at `app.ekosha.co.in`. `person_profiles: 'identified_only'` (anonymous visitors don't create

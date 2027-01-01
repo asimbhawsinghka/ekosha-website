@@ -11,6 +11,7 @@
     "lint": "eslint .",
     "og:image": "node scripts/generate-og-image.mjs",
     "blog:images": "node scripts/generate-blog-images.mjs",
+    "test:analytics": "node scripts/check-analytics.mjs",
     "check:tokens": "node scripts/check-design-tokens.mjs"
   },
   "dependencies": {
@@ -27,6 +28,7 @@
     "@eslint/js": "^10.0.1",
     "eslint": "^10.3.0",
     "eslint-plugin-astro": "^1.7.0",
+    "playwright": "1.63.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.59.3"
   }

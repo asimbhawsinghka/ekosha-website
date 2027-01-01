@@ -26,6 +26,23 @@ const phHost = import.meta.env.PUBLIC_POSTHOG_HOST ?? (phKey ? '/ingest' : 'http
     var onProductionHost = /^(www\.)?ekosha\.co\.in$/.test(window.location.hostname);
     window.__ekoshaTrackable = !looksLikeBot && onProductionHost;
 
+    // PostHog records full page and link addresses. Invite links carry a private
+    // code (`/invite/?token=…`), so it is taken out of every event, wherever the
+    // address appears (page, session entry, clicked link, heatmap keys).
+    function removeInviteToken(event) {
+      try {
+        ['properties', '$set', '$set_once'].forEach(function(part) {
+          if (!event || !event[part]) return;
+          const json = JSON.stringify(event[part]);
+          if (json.indexOf('token=') === -1) return;
+          event[part] = JSON.parse(json.replace(/([?&]token=)[^&#"\\\s]*/g, '$1removed'));
+        });
+        return event;
+      } catch {
+        return null; // never let an unchecked address through
+      }
+    }
+
     if (window.__ekoshaTrackable) posthog.init(phKey, {
       api_host: phHost,
       // localStorage+cookie so the anonymous id is stored in a cookie scoped to
@@ -44,12 +61,15 @@ const phHost = import.meta.env.PUBLIC_POSTHOG_HOST ?? (phKey ? '/ingest' : 'http
       enable_heatmaps: true,
       disable_session_recording: true,
       disable_surveys: true,
+      before_send: removeInviteToken,
     });
 
     // Label every event so website activity is distinguishable from the app's
     // surfaces within the shared PROD project. Two orthogonal axes, matching the
     // app: surface = product area, platform = runtime. Website is always web.
-    posthog.register({ surface: 'marketing-website', platform: 'web' });
+    // `environment` matches the app's label, so one filter covers both; it is
+    // always production because nothing is sent from any other host (see above).
+    posthog.register({ surface: 'marketing-website', platform: 'web', environment: 'production' });
     // Page language (`en` / `hi`) from <html lang="en-IN|hi-IN">, so website
     // activity splits by language like the app's `app_language`.
     posthog.register({
@@ -139,8 +159,11 @@ const phHost = import.meta.env.PUBLIC_POSTHOG_HOST ?? (phKey ? '/ingest' : 'http
     // viewport (rootMargin shrinks the observation box to the central 20%).
     // The previous `threshold: 0.4` required 40% of the SECTION to be visible
     // at once — impossible for sections taller than ~2.5 viewports (i.e. every
-    // section on mobile), so the event never fired in production.
-    if ('IntersectionObserver' in window) {
+    // section on mobile).
+    // This script runs in <head>, before the sections exist, so the lookup has to
+    // wait for the document; looking them up straight away found none.
+    function observeSections() {
+      if (!('IntersectionObserver' in window)) return;
       var seenSections = {};
       var sectionObserver = new IntersectionObserver(function(entries) {
         entries.forEach(function(entry) {
@@ -155,6 +178,11 @@ const phHost = import.meta.env.PUBLIC_POSTHOG_HOST ?? (phKey ? '/ingest' : 'http
         var el = document.getElementById(id);
         if (el) sectionObserver.observe(el);
       });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', observeSections);
+    } else {
+      observeSections();
     }
 
     // Scroll depth — how far down the page visitors read. Fires each of the
